@@ -12,9 +12,15 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build
+      - name: Install SDL2 (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+      - name: Install SDL2 (macOS)
+        if: runner.os == 'macOS'
+        run: brew install sdl2
+      - name: Build the terminal and window versions
         run: make
-      - name: Run the BASIC test battery
+      - name: Run the BASIC test battery and the window smoke test
         run: make test
 
   sanitizers:

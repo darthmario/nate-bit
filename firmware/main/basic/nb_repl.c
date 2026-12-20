@@ -55,7 +55,7 @@ NbProgram *nb_repl_program(NbRepl *r) { return r->prog; }
 
 void nb_repl_banner(NbRepl *r) {
     say(r->hal, "NATE-BIT BASIC " NB_VERSION "\n");
-    say(r->hal, "Desktop prototype. Type BYE to leave.\n\nREADY.\n");
+    say(r->hal, "Type BYE to leave.\n\nREADY.\n");
 }
 
 void nb_print_error(NbHal *hal, const NbProgram *prog, const NbError *err) {

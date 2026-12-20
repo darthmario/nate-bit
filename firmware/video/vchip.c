@@ -9,6 +9,7 @@
 #include <string.h>
 
 #include "../main/basic/nb.h"
+#include "font8x8.h"
 
 /* The built-in friends, 16x16. Letters pick colours from the palette:
  * . clear, k black, w white, r red, o orange, y yellow, g green, b blue,
@@ -141,9 +142,62 @@ void vchip_init(VChip *v) {
         uint32_t g = (uint32_t)(8 + i * 10);
         v->palette[232 + i] = g << 16 | g << 8 | g;
     }
-    v->fg = 1;
+    v->fg = 14;
     v->bg = 6;
+    v->text_paper = VCHIP_TEXT_CLEAR;
     memset(v->fb, v->bg, sizeof v->fb);
+    for (int r = 0; r < VCHIP_ROWS; r++)
+        for (int c = 0; c < VCHIP_COLS; c++) v->text_bg[r][c] = VCHIP_TEXT_CLEAR;
+}
+
+static void clear_text(VChip *v) {
+    memset(v->text, 0, sizeof v->text);
+    for (int r = 0; r < VCHIP_ROWS; r++)
+        for (int c = 0; c < VCHIP_COLS; c++) v->text_bg[r][c] = VCHIP_TEXT_CLEAR;
+    v->crow = v->ccol = 0;
+}
+
+static void scroll_text(VChip *v) {
+    memmove(v->text[0], v->text[1], sizeof v->text[0] * (VCHIP_ROWS - 1));
+    memmove(v->text_fg[0], v->text_fg[1], sizeof v->text_fg[0] * (VCHIP_ROWS - 1));
+    memmove(v->text_bg[0], v->text_bg[1], sizeof v->text_bg[0] * (VCHIP_ROWS - 1));
+    memset(v->text[VCHIP_ROWS - 1], 0, sizeof v->text[0]);
+    for (int c = 0; c < VCHIP_COLS; c++) v->text_bg[VCHIP_ROWS - 1][c] = VCHIP_TEXT_CLEAR;
+}
+
+static void newline(VChip *v) {
+    v->ccol = 0;
+    if (++v->crow >= VCHIP_ROWS) {
+        scroll_text(v);
+        v->crow = VCHIP_ROWS - 1;
+    }
+}
+
+void vchip_text(VChip *v, const char *s, int n) {
+    for (int i = 0; i < n; i++) {
+        unsigned char ch = (unsigned char)s[i];
+        if (ch == '\n') {
+            newline(v);
+        } else if (ch == '\r') {
+            v->ccol = 0;
+        } else if (ch == '\b') {
+            if (v->ccol > 0) v->ccol--;
+            else if (v->crow > 0) {
+                v->crow--;
+                v->ccol = VCHIP_COLS - 1;
+            }
+            v->text[v->crow][v->ccol] = 0;
+            v->text_bg[v->crow][v->ccol] = VCHIP_TEXT_CLEAR;
+        } else if (ch == '\a') {
+            /* bell: the sound side handles it */
+        } else {
+            if (v->ccol >= VCHIP_COLS) newline(v);
+            v->text[v->crow][v->ccol] = ch;
+            v->text_fg[v->crow][v->ccol] = v->fg;
+            v->text_bg[v->crow][v->ccol] = v->text_paper;
+            v->ccol++;
+        }
+    }
 }
 
 static void plot(VChip *v, int x, int y, int c) {
@@ -191,8 +245,16 @@ static void circle(VChip *v, int cx, int cy, int r, int c, bool fill) {
 void vchip_command(VChip *v, int cmd, const int32_t *a, int n) {
     int c = v->fg;
     switch (cmd) {
-    case NB_V_CLS: memset(v->fb, v->bg, sizeof v->fb); break;
+    case NB_V_CLS:
+        memset(v->fb, v->bg, sizeof v->fb);
+        clear_text(v);
+        break;
+    case NB_V_LOCATE:
+        v->crow = a[0] < 1 ? 0 : a[0] > VCHIP_ROWS ? VCHIP_ROWS - 1 : a[0] - 1;
+        v->ccol = a[1] < 1 ? 0 : a[1] > VCHIP_COLS ? VCHIP_COLS - 1 : a[1] - 1;
+        break;
     case NB_V_COLOR:
+        /* COLOR fg [, bg]: bg is the screen colour used by CLS */
         v->fg = (uint8_t)a[0];
         if (n > 1) v->bg = (uint8_t)a[1];
         break;
@@ -268,4 +330,23 @@ void vchip_render(const VChip *v, uint32_t *rgb) {
                     rgb[py * VCHIP_W + px] = v->palette[col];
             }
     }
+    /* text layer on top */
+    bool blink = v->cursor_on && (v->frame / 20) % 2 == 0;
+    for (int r = 0; r < VCHIP_ROWS; r++)
+        for (int c = 0; c < VCHIP_COLS; c++) {
+            unsigned char ch = v->text[r][c];
+            bool cur = blink && r == v->crow && c == v->ccol;
+            if (!ch && !cur && v->text_bg[r][c] == VCHIP_TEXT_CLEAR) continue;
+            const unsigned char *g = vchip_font[ch & 127];
+            uint32_t fg = v->palette[cur ? v->fg : v->text_fg[r][c]];
+            for (int y = 0; y < 8; y++) {
+                uint32_t *row = &rgb[(r * 8 + y) * VCHIP_W + c * 8];
+                for (int x = 0; x < 8; x++) {
+                    bool on = (g[y] >> x) & 1;
+                    if (cur) on = !on || ch == 0;
+                    if (on) row[x] = fg;
+                    else if (!cur && v->text_bg[r][c] != VCHIP_TEXT_CLEAR) row[x] = v->palette[v->text_bg[r][c] & 255];
+                }
+            }
+        }
 }

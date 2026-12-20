@@ -24,14 +24,16 @@ designed first for a young kid to play games on and, later, to learn to program 
 
 ## Status
 
-The desktop prototype of Nate-bit BASIC runs in a terminal. See
+Nate-bit BASIC runs on a computer today, in an emulator window with graphics, sound and
+controllers, or in a terminal. See
 [docs/basic-prototype.md](docs/basic-prototype.md) for what works, and
 [docs/design.md](docs/design.md) for the overall design.
 
 ```sh
 make && make test
-build/natebit                              # READY prompt
-build/natebit rom-drive/demos/hello.bas    # run a program
+build/natebit-sdl                          # emulator window (needs SDL2)
+build/natebit-sdl rom-drive/demos/catch.bas
+build/natebit rom-drive/demos/hello.bas    # terminal version
 ```
 
 ## License

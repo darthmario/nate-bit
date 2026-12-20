@@ -1,26 +1,45 @@
-# Nate-bit BASIC: desktop prototype
+# Nate-bit BASIC: desktop prototype and emulator
 
-This is step 1 of the plan in [design.md](design.md): the tokenizer, compiler and
-virtual machine running in a terminal on a laptop. It proves the dialect before
-any hardware exists.
+These are steps 1 and 2 of the plan in [design.md](design.md): the tokenizer,
+compiler and virtual machine, running in a terminal and in a window with live
+graphics, sound and controllers. They prove the dialect before any hardware exists.
 
 ![Screenshot of the hello demo](images/hello-demo.png)
 
 ## Building and running
 
 You need a C11 compiler and `make` (Linux or macOS; Windows through WSL or MSYS2).
+For the window you also need SDL2: `sudo apt install libsdl2-dev` on Debian or
+Ubuntu, `brew install sdl2` on a Mac. Without it, only the terminal version is built.
 
 ```sh
-make                 # builds build/natebit
+make                 # builds build/natebit, and build/natebit-sdl if SDL2 is there
 make test            # runs the test battery in tests/
-build/natebit        # the READY prompt
+build/natebit-sdl    # the emulator window at the READY prompt
+build/natebit-sdl rom-drive/demos/catch.bas
+build/natebit        # the same BASIC in a terminal
 build/natebit rom-drive/demos/guess.bas
-build/natebit --screenshot shot.ppm rom-drive/demos/hello.bas
 ```
 
-`--screenshot` saves the 320x240 screen (bitmap and sprites) as an image when the
-program ends. `--trace` logs every command sent to the video and sound chip.
-The SDL window with live graphics, sound and controllers is the next step.
+### The emulator window
+
+The window shows the 320x240 screen at 3x, with the text layer on top of sprites
+and graphics, 40 columns by 30 rows. BASIC runs on its own thread, as it will on
+its own chip; the window thread plays the part of the video chip.
+
+- **ESC** stops a running program. **F11** or **Alt+Enter** switches to full screen.
+- **Arrow keys** and **Space** (or **Z**) work as joystick 1, so games work
+  without a controller. Game controllers are picked up when plugged in; the first
+  one is also joystick 1, the next ones are 2 to 4.
+- Sound plays through the computer's speakers.
+
+### Terminal options
+
+- `--screenshot shot.ppm` saves the screen when the program ends (also on `natebit-sdl`).
+- `--wav out.wav` records the program's sound and music, letting a tune finish.
+- `--trace` logs every command sent to the video and sound chip.
+
+![Catch the stars demo](images/catch-demo.png)
 
 ## How it is built
 
@@ -33,7 +52,10 @@ The SDL window with live graphics, sound and controllers is the next step.
 | `nb_vm.c` | The stack machine that runs the bytecode |
 | `nb_program.c` | The program as typed, with or without line numbers |
 | `nb_repl.c` | The READY prompt: RUN, LIST, NEW, LOAD, SAVE, DIR and direct mode |
-| `firmware/video/vchip.c` | A model of the video chip: 320x240 in 256 colours, 64 sprites |
+| `firmware/video/vchip.c` | A model of the video chip: 320x240 in 256 colours, 64 sprites, 40x30 text layer |
+| `firmware/video/vsound.c` | The sound side: synth voices, sound effects and the MML music player |
+| `firmware/video/font8x8.h` | The 8x8 font (public domain, from font8x8 by Daniel Hepper) |
+| `emulator/sdl_main.c` | The emulator window: screen, keyboard, controllers, sound |
 | `emulator/term_main.c` | The terminal front end |
 
 There is no global state, so a later GUI can run more than one program at once.
@@ -68,11 +90,15 @@ to the video chip will plug in on hardware.
   `MOVE CAT TO x, y` or `MOVE 1, x, y`; `HIDE`, `SPRITEX()`, `SPRITEY()`, `HIT()`.
   The plain-English form numbers sprites for you in the order they are first named.
   Built-in pictures: `CAT DOG STAR HEART BALL`.
-- Sound commands are parsed and sent to the sound chip hook: `PLAY "mml" [, ...]`
-  (up to 4 parts), `PLAY SOUND COIN` or `SFX COIN`, `SOUND freq, frames`, `VOLUME`,
-  `STOPMUSIC`, `BEEP`. Built-in sounds: `BOING JUMP COIN ZAP CRASH`. The terminal
-  build is silent.
-- `JOY()`, `BUTTON()` and `KEY()` exist and read 0 until the SDL build has controllers.
+- Sound: `PLAY "mml" [, ...]` plays up to 4 parts in the background (melody, bass,
+  drums by default), `PLAY SOUND COIN` or `SFX COIN`, `SOUND freq, frames`, `VOLUME 0-15`,
+  `STOPMUSIC`, `BEEP`. Built-in sounds: `BOING JUMP COIN ZAP CRASH`.
+  MML: notes `C D E F G A B` with `#`/`+`/`-`, lengths and dots, `R` rest, `O` octave,
+  `<` `>`, `L` length, `T` tempo, `V` volume, `@0`-`@4` square, triangle, saw, noise, sine.
+- Input: `JOY(port)` gives 1 up, 2 down, 4 left, 8 right, 16 fire, added together;
+  `BUTTON(port)` is -1 while fire is held; `KEY(code)` is -1 while a key is held
+  (letters by their capital, `KEY(32)` space, 13 Enter, 128-131 the arrows up, down,
+  left, right). `INKEY$` returns the arrows as `CHR$(128)` to `CHR$(131)`.
 - `WAIT seconds` and `FRAME` (one 60 Hz frame). ESC/Ctrl-C stops a running program.
 - Friendly errors: `Oops! I don't know the word PRIMT on line 4. Did you mean PRINT?`
 
@@ -91,5 +117,5 @@ to the video chip will plug in on hardware.
 ## Not built yet
 
 The full-screen editor (`EDIT`), `RENUM`, `CONT`, file `OPEN`/`PRINT #`, tiles and
-scrolling, `TEXT`, `PAINT`, mouse input, the MML music player, and the C64 and
-Apple II modes. The SDL emulator comes next.
+scrolling, `TEXT`, `PAINT`, mouse input, the built-in instruments (`PIANO`, `FLUTE`...),
+loading sprite sheets and `.MML` files, and the C64 and Apple II modes.

@@ -12,24 +12,28 @@
  *   natebit -i game.bas          load a program, then go to READY
  *   natebit --screenshot out.ppm game.bas
  *   natebit --trace game.bas     log video and sound commands to stderr
+ *   natebit --wav out.wav game.bas   record the sound the program makes
  */
 #define _POSIX_C_SOURCE 200809L
-#include <dirent.h>
 #include <errno.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
 #include <termios.h>
 #include <time.h>
 #include <unistd.h>
 
 #include "../firmware/main/basic/nb.h"
 #include "../firmware/video/vchip.h"
+#include "../firmware/video/vsound.h"
+#include "host.h"
 
 typedef struct {
     VChip video;
+    VSound sound;
+    FILE *wav;
+    uint32_t wav_samples;
     bool tty_out, tty_in;
     bool trace;
     struct timespec start;
@@ -42,8 +46,37 @@ static void on_sigint(int sig) {
 }
 
 static void t_write(NbHal *h, const char *s, size_t n) {
-    (void)h;
+    Term *t = h->user;
     fwrite(s, 1, n, stdout);
+    vchip_text(&t->video, s, (int)n);
+}
+
+/* advance the sound model by some 60 Hz frames, recording if asked */
+static void sound_frames(Term *t, int frames) {
+    int16_t buf[VSOUND_RATE / 60];
+    while (frames-- > 0) {
+        vsound_render(&t->sound, buf, VSOUND_RATE / 60);
+        if (t->wav) {
+            fwrite(buf, 2, VSOUND_RATE / 60, t->wav);
+            t->wav_samples += VSOUND_RATE / 60;
+        }
+    }
+}
+
+static void wav_header(FILE *f, uint32_t samples) {
+    uint32_t bytes = samples * 2;
+    unsigned char h[44] = "RIFF....WAVEfmt ";
+    uint32_t v[] = {36 + bytes, 16, 1 | (1u << 16), VSOUND_RATE, VSOUND_RATE * 2, 2 | (16u << 16)};
+    memcpy(h + 4, &v[0], 4);
+    memcpy(h + 16, &v[1], 4);
+    memcpy(h + 20, &v[2], 4);
+    memcpy(h + 24, &v[3], 4);
+    memcpy(h + 28, &v[4], 4);
+    memcpy(h + 32, &v[5], 4);
+    memcpy(h + 36, "data", 4);
+    memcpy(h + 40, &bytes, 4);
+    fseek(f, 0, SEEK_SET);
+    fwrite(h, 1, 44, f);
 }
 
 static bool t_read_line(NbHal *h, char *buf, size_t cap) {
@@ -115,6 +148,7 @@ static int32_t t_query(NbHal *h, int cmd, const int32_t *a, int n) {
 
 static void t_sound(NbHal *h, int cmd, const int32_t *a, int n, const char *const *s, int ns) {
     Term *t = h->user;
+    vsound_command(&t->sound, cmd, a, n, s, ns);
     if (!t->trace) return;
     fprintf(stderr, "[sound] %d", cmd);
     for (int i = 0; i < n; i++) fprintf(stderr, " %ld", (long)a[i]);
@@ -130,8 +164,10 @@ static int32_t t_input(NbHal *h, int cmd, int32_t arg) {
 }
 
 static void t_wait(NbHal *h, int frames) {
-    (void)h;
+    Term *t = h->user;
     fflush(stdout);
+    t->video.frame += (uint32_t)frames;
+    sound_frames(t, frames);
     struct timespec ts = {0, 16666667L};
     while (frames-- > 0) nanosleep(&ts, NULL);
 }
@@ -143,72 +179,34 @@ static uint32_t t_millis(NbHal *h) {
     return (uint32_t)((now.tv_sec - t->start.tv_sec) * 1000 + (now.tv_nsec - t->start.tv_nsec) / 1000000);
 }
 
-static char *slurp(const char *path, size_t *len) {
-    FILE *f = fopen(path, "rb");
-    if (!f) return NULL;
-    size_t cap = 4096, n = 0;
-    char *buf = malloc(cap);
-    size_t r;
-    while (buf && (r = fread(buf + n, 1, cap - n, f)) > 0) {
-        n += r;
-        if (n == cap) buf = realloc(buf, cap *= 2);
-    }
-    fclose(f);
-    if (!buf) return NULL;
-    *len = n;
-    return buf;
-}
-
 static char *t_read_file(NbHal *h, const char *name, size_t *len) {
     (void)h;
-    return slurp(name, len);
+    return host_read_file(name, len);
 }
 
 static bool t_write_file(NbHal *h, const char *name, const char *data, size_t len) {
     (void)h;
-    FILE *f = fopen(name, "wb");
-    if (!f) return false;
-    bool ok = fwrite(data, 1, len, f) == len;
-    return fclose(f) == 0 && ok;
+    return host_write_file(name, data, len);
 }
 
 static void t_dir(NbHal *h) {
     (void)h;
-    DIR *d = opendir(".");
-    if (!d) return;
-    struct dirent *e;
-    while ((e = readdir(d))) {
-        size_t l = strlen(e->d_name);
-        if (l > 4 && strcasecmp(e->d_name + l - 4, ".bas") == 0) printf("%s\n", e->d_name);
-    }
-    closedir(d);
-}
-
-static bool save_ppm(const VChip *v, const char *path) {
-    static uint32_t rgb[VCHIP_W * VCHIP_H];
-    vchip_render(v, rgb);
-    FILE *f = fopen(path, "wb");
-    if (!f) return false;
-    fprintf(f, "P6\n%d %d\n255\n", VCHIP_W, VCHIP_H);
-    for (int i = 0; i < VCHIP_W * VCHIP_H; i++) {
-        unsigned char px[3] = {(unsigned char)(rgb[i] >> 16), (unsigned char)(rgb[i] >> 8), (unsigned char)rgb[i]};
-        fwrite(px, 1, 3, f);
-    }
-    return fclose(f) == 0;
+    host_dir(stdout);
 }
 
 static void usage(void) {
-    fputs("usage: natebit [-i] [--trace] [--screenshot file.ppm] [program.bas]\n", stderr);
+    fputs("usage: natebit [-i] [--trace] [--screenshot file.ppm] [--wav file.wav] [program.bas]\n", stderr);
 }
 
 int main(int argc, char **argv) {
     static Term term;
-    const char *file = NULL, *shot = NULL;
+    const char *file = NULL, *shot = NULL, *wavname = NULL;
     bool interactive = false;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-i") == 0) interactive = true;
         else if (strcmp(argv[i], "--trace") == 0) term.trace = true;
         else if (strcmp(argv[i], "--screenshot") == 0 && i + 1 < argc) shot = argv[++i];
+        else if (strcmp(argv[i], "--wav") == 0 && i + 1 < argc) wavname = argv[++i];
         else if (strcmp(argv[i], "--version") == 0) {
             puts("Nate-bit BASIC " NB_VERSION);
             return 0;
@@ -222,6 +220,15 @@ int main(int argc, char **argv) {
     term.tty_in = isatty(0);
     clock_gettime(CLOCK_MONOTONIC, &term.start);
     vchip_init(&term.video);
+    vsound_init(&term.sound);
+    if (wavname) {
+        term.wav = fopen(wavname, "wb");
+        if (!term.wav) {
+            fprintf(stderr, "natebit: can't write %s\n", wavname);
+            return 2;
+        }
+        wav_header(term.wav, 0);
+    }
 
     struct sigaction sa;
     memset(&sa, 0, sizeof sa);
@@ -249,7 +256,7 @@ int main(int argc, char **argv) {
     int status = 0;
     if (file && !interactive) {
         size_t len;
-        char *src = slurp(file, &len);
+        char *src = host_read_file(file, &len);
         if (!src) {
             fprintf(stderr, "natebit: can't read %s\n", file);
             return 2;
@@ -260,7 +267,7 @@ int main(int argc, char **argv) {
     } else {
         if (file) {
             size_t len;
-            char *src = slurp(file, &len);
+            char *src = host_read_file(file, &len);
             if (!src) {
                 fprintf(stderr, "natebit: can't read %s\n", file);
                 return 2;
@@ -278,7 +285,13 @@ int main(int argc, char **argv) {
     }
     if (term.tty_out) fputs("\x1b[0m", stdout);
     fflush(stdout);
-    if (shot && !save_ppm(&term.video, shot)) {
+    if (term.wav) {
+        /* let music that is still playing finish, up to a minute */
+        for (int i = 0; i < 3600 && vsound_busy(&term.sound); i++) sound_frames(&term, 1);
+        wav_header(term.wav, term.wav_samples);
+        fclose(term.wav);
+    }
+    if (shot && !host_save_ppm(&term.video, shot)) {
         fprintf(stderr, "natebit: can't write %s\n", shot);
         status = 2;
     }
