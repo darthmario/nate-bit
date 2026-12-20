@@ -1,0 +1,7 @@
+build/
+*.uf2
+*.elf
+*.bin
+*.o
+.vscode/
+.DS_Store
