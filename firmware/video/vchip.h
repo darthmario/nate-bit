@@ -48,6 +48,11 @@ void vchip_command(VChip *v, int cmd, const int32_t *args, int n);
 int32_t vchip_query(VChip *v, int cmd, const int32_t *args, int n);
 /* write text at the cursor: handles newline, backspace, wrapping and scrolling */
 void vchip_text(VChip *v, const char *s, int n);
+/* RGB565 colour for each palette entry, doubled into both halves of a
+ * word, as the HDMI output on the Pico wants it */
+void vchip_palette565(const VChip *v, uint32_t pal[256]);
+/* compose one row (0-239) as doubled RGB565 words, 320 of them */
+void vchip_render_line565(const VChip *v, int y, const uint32_t pal[256], uint32_t *out);
 /* compose bitmap and sprites into 0xRRGGBB pixels, VCHIP_W x VCHIP_H */
 void vchip_render(const VChip *v, uint32_t *rgb);
 

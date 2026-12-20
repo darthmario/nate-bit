@@ -11,6 +11,14 @@
 #include "../main/basic/nb.h"
 #include "font8x8.h"
 
+/* On the Pico the per-line renderer runs from RAM, not flash */
+#if defined(NATEBIT_PICO)
+#include "pico.h"
+#define HOT(f) __not_in_flash_func(f)
+#else
+#define HOT(f) f
+#endif
+
 /* The built-in friends, 16x16. Letters pick colours from the palette:
  * . clear, k black, w white, r red, o orange, y yellow, g green, b blue,
  * n brown, p pink, e grey. */
@@ -113,7 +121,7 @@ static const uint32_t base16[16] = {
     0xA1683C, 0x6D5412, 0xCB7E75, 0x626262, 0x898989, 0x9AE29B, 0x887ECB, 0xADADAD,
 };
 
-static int art_colour(char ch) {
+static inline int art_colour(char ch) {
     switch (ch) {
     case 'k': return 0;
     case 'w': return 1;
@@ -349,4 +357,45 @@ void vchip_render(const VChip *v, uint32_t *rgb) {
                 }
             }
         }
+}
+
+void vchip_palette565(const VChip *v, uint32_t pal[256]) {
+    for (int i = 0; i < 256; i++) {
+        uint32_t c = v->palette[i];
+        uint32_t p = ((c >> 8) & 0xF800) | ((c >> 5) & 0x07E0) | ((c >> 3) & 0x001F);
+        pal[i] = p | p << 16;
+    }
+}
+
+void HOT(vchip_render_line565)(const VChip *v, int y, const uint32_t pal[256], uint32_t *out) {
+    const uint8_t *row = v->fb[y];
+    for (int x = 0; x < VCHIP_W; x++) out[x] = pal[row[x]];
+    for (int i = VCHIP_SPRITES - 1; i >= 0; i--) {
+        const VSprite *s = &v->sprites[i];
+        if (!s->visible || y < s->y || y >= s->y + 16 || s->image < 1 || s->image >= NB_IMG_COUNT)
+            continue;
+        const char *art = sprite_art[s->image][y - s->y];
+        for (int c = 0; c < 16; c++) {
+            int px = s->x + c;
+            if (px < 0 || px >= VCHIP_W) continue;
+            int col = art_colour(art[c]);
+            if (col >= 0) out[px] = pal[col];
+        }
+    }
+    int r = y / 8, gy = y % 8;
+    bool blink = v->cursor_on && (v->frame / 20) % 2 == 0;
+    for (int c = 0; c < VCHIP_COLS; c++) {
+        unsigned char ch = v->text[r][c];
+        bool cur = blink && r == v->crow && c == v->ccol;
+        uint16_t bg = v->text_bg[r][c];
+        if (!ch && !cur && bg == VCHIP_TEXT_CLEAR) continue;
+        unsigned bits = vchip_font[ch & 127][gy];
+        if (cur) bits = ch ? (~bits & 0xFF) : 0xFF;
+        uint32_t fg = pal[cur ? v->fg : v->text_fg[r][c]];
+        uint32_t *o = out + c * 8;
+        for (int x = 0; x < 8; x++) {
+            if ((bits >> x) & 1) o[x] = fg;
+            else if (!cur && bg != VCHIP_TEXT_CLEAR) o[x] = pal[bg & 255];
+        }
+    }
 }

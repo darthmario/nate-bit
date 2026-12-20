@@ -25,7 +25,8 @@ designed first for a young kid to play games on and, later, to learn to program 
 ## Status
 
 Nate-bit BASIC runs on a computer today, in an emulator window with graphics, sound and
-controllers, or in a terminal. See
+controllers, or in a terminal. It also builds for a Raspberry Pi Pico 2 with HDMI out
+([docs/pico2.md](docs/pico2.md)), not yet tried on hardware. See
 [docs/basic-prototype.md](docs/basic-prototype.md) for what works, and
 [docs/design.md](docs/design.md) for the overall design.
 

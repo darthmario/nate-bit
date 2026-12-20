@@ -44,7 +44,12 @@ build/%.o: %.c $(HDR)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-test: build/natebit
+build/vchip_test: tests/unit/vchip_test.c $(VIDEO_SRC) $(HDR)
+	@mkdir -p build
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ tests/unit/vchip_test.c $(VIDEO_SRC) $(LDLIBS)
+
+test: build/natebit build/vchip_test
+	build/vchip_test
 	sh tests/run_tests.sh build/natebit
 	@if [ -x build/natebit-sdl ]; then sh tests/sdl_smoke.sh build/natebit-sdl; fi
 

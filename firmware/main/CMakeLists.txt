@@ -1,0 +1,59 @@
+# Nate-bit main chip firmware for the RP2350 (Raspberry Pi Pico 2)
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+#   cmake -B build -DPICO_SDK_PATH=/path/to/pico-sdk
+#   cmake --build build
+#
+# gives build/natebit.uf2 to drag onto the Pico 2 in BOOTSEL mode.
+
+cmake_minimum_required(VERSION 3.13)
+
+set(PICO_BOARD pico2 CACHE STRING "Board type")
+include(pico_sdk_import.cmake)
+
+project(natebit C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+pico_sdk_init()
+
+# Programs in rom-drive/demos are built into the firmware as the ROM: drive
+set(ROM_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../rom-drive/demos)
+file(GLOB ROM_FILES CONFIGURE_DEPENDS ${ROM_DIR}/*.bas)
+add_custom_command(
+    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/romfs.c
+    COMMAND ${CMAKE_COMMAND} -DOUT=${CMAKE_CURRENT_BINARY_DIR}/romfs.c
+            -DFILES="${ROM_FILES}" -P ${CMAKE_CURRENT_SOURCE_DIR}/pico/romfs.cmake
+    DEPENDS ${ROM_FILES} ${CMAKE_CURRENT_SOURCE_DIR}/pico/romfs.cmake
+)
+
+file(GLOB BASIC_SRC ${CMAKE_CURRENT_SOURCE_DIR}/basic/*.c)
+
+add_executable(natebit
+    pico/main.c
+    pico/dvi.c
+    ${BASIC_SRC}
+    ${CMAKE_CURRENT_SOURCE_DIR}/../video/vchip.c
+    ${CMAKE_CURRENT_BINARY_DIR}/romfs.c
+)
+
+target_include_directories(natebit PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/pico)
+
+target_compile_definitions(natebit PRIVATE
+    NATEBIT_PICO=1
+)
+target_compile_options(natebit PRIVATE -Wall -Wno-unused-parameter)
+
+target_link_libraries(natebit
+    pico_stdlib
+    pico_multicore
+    hardware_dma
+    hardware_irq
+)
+
+# printf with full %G support for PRINT
+pico_set_printf_implementation(natebit compiler)
+
+# the keyboard and text come over USB to start with
+pico_enable_stdio_usb(natebit 1)
+pico_enable_stdio_uart(natebit 0)
+
+pico_add_extra_outputs(natebit)
