@@ -33,6 +33,20 @@ its own chip; the window thread plays the part of the video chip.
   one is also joystick 1, the next ones are 2 to 4.
 - Sound plays through the computer's speakers.
 
+### Files: the ROM: drive and the SD card
+
+Both builds have the same two drives as the real machine. `ROM:` holds the demos in
+`rom-drive/demos`, built in. A folder on your computer stands in for the SD card: the
+folder you start in, or the one given with `--sd folder` (on both `natebit` and
+`natebit-sdl`). So `SAVE "rocket"` writes `rocket.bas` there as plain text, and
+`LOAD`, `RUN "rocket"` and `DIR` read it back, with the same names and messages as on
+the Pico 2 (see [pico2.md](pico2.md#the-sd-card)).
+
+```sh
+mkdir -p ~/natebit-sd
+build/natebit-sdl --sd ~/natebit-sd
+```
+
 ### Terminal options
 
 - `--screenshot shot.ppm` saves the screen when the program ends (also on `natebit-sdl`).

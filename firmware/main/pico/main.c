@@ -13,7 +13,8 @@
  * itself from core 0, without sound, so one Pico 2 is enough to start.
  *
  * To start with, the keyboard is a terminal on a computer connected by
- * USB, and text goes both there and to the screen.
+ * USB, and text goes both there and to the screen. Programs are saved on
+ * an SD card wired to SPI1 (pico/sdcard.c).
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,7 +28,10 @@
 #include "link.h"
 #include "pico/multicore.h"
 #include "pico/stdlib.h"
+#include "drive.h"
 #include "romfs.h"
+#include "sdcard.h"
+#include "sdfs.h"
 
 /* the screen: the one shown, or a copy of the video chip's when linked */
 static VChip video;
@@ -151,38 +155,18 @@ static void p_wait(NbHal *h, int frames) {
 
 static uint32_t p_millis(NbHal *h) { return to_ms_since_boot(get_absolute_time()); }
 
-static const RomFile *rom_find(const char *name) {
-    /* "ROM:" in front is optional, since ROM: is the only drive so far */
-    if (strncasecmp(name, "ROM:", 4) == 0) name += 4;
-    while (*name == '/') name++;
-    for (const RomFile *f = rom_files; f->name; f++)
-        if (strcasecmp(f->name, name) == 0) return f;
-    return NULL;
+/* the built-in ROM: drive and the SD card */
+static NbDrives drives = {.rom = rom_files};
+
+static char *p_read_file(NbHal *h, const char *name, size_t *len, char *why) {
+    return nbdrive_read(&drives, name, len, why);
 }
 
-static char *p_read_file(NbHal *h, const char *name, size_t *len) {
-    const RomFile *f = rom_find(name);
-    if (!f) return NULL;
-    char *copy = malloc(f->len + 1);
-    if (!copy) return NULL;
-    memcpy(copy, f->data, f->len + 1);
-    *len = f->len;
-    return copy;
+static bool p_write_file(NbHal *h, const char *name, const char *data, size_t len, char *why) {
+    return nbdrive_write(&drives, name, data, len, why);
 }
 
-static bool p_write_file(NbHal *h, const char *name, const char *data, size_t len) {
-    p_write(h, "The ROM: drive can't be changed, and the SD card isn't built yet.\n", 66);
-    return false;
-}
-
-static void p_dir(NbHal *h) {
-    p_write(h, "ROM:\n", 5);
-    for (const RomFile *f = rom_files; f->name; f++) {
-        p_write(h, "  ", 2);
-        p_write(h, f->name, strlen(f->name));
-        p_write(h, "\n", 1);
-    }
-}
+static void p_dir(NbHal *h, const char *drive) { nbdrive_dir(&drives, h, drive); }
 
 static uint32_t basic_stack[32 * 1024 / 4];
 
@@ -217,6 +201,8 @@ static void basic_main(void) {
 int main(void) {
     stdio_init_all();
     vchip_init(&video);
+    sdcard_setup();
+    drives.sd = sdfs_disk();
     linked = link_detect();
     if (linked) {
         link_start();

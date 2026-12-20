@@ -10,15 +10,15 @@
 #include <stddef.h>
 #include <stdio.h>
 
+#include "../firmware/main/drive/drive.h"
 #include "../firmware/video/vchip.h"
 
 /* whole file, caller frees; NULL if it can't be read */
 char *host_read_file(const char *path, size_t *len);
 bool host_write_file(const char *path, const char *data, size_t len);
-/* print the .bas files in the current folder */
-void host_dir(FILE *out);
-/* list them into a buffer, one per line; caller frees */
-char *host_dir_text(void);
+/* A folder on this computer standing in for the SD card. The folder
+ * isn't copied, so the pointer must stay valid. */
+NbDisk *host_sd_disk(const char *folder);
 bool host_save_ppm(const VChip *v, const char *path);
 
 #endif

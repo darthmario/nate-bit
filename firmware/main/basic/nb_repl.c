@@ -132,8 +132,8 @@ static void run_immediate(NbRepl *r, const char *line) {
     nb_code_free(code);
 }
 
-/* the file name after LOAD, SAVE or RUN: in quotes or a bare word */
-static bool file_arg(const char *s, char *name, size_t cap) {
+/* the word after LOAD, SAVE, RUN or DIR: in quotes or a bare word */
+static bool file_word(const char *s, char *name, size_t cap) {
     while (*s == ' ') s++;
     if (!*s) return false;
     size_t n = 0;
@@ -144,8 +144,16 @@ static bool file_arg(const char *s, char *name, size_t cap) {
         while (*s && *s != ' ' && n + 5 < cap) name[n++] = *s++;
     }
     name[n] = 0;
-    if (n == 0) return false;
-    if (!strchr(name, '.')) strcat(name, ".bas");
+    return n > 0;
+}
+
+/* a file name, with .bas added when it has no extension */
+static bool file_arg(const char *s, char *name, size_t cap) {
+    if (!file_word(s, name, cap)) return false;
+    const char *file = strrchr(name, ':');
+    file = file ? file + 1 : name;
+    if (!*file) return false; /* just a drive, like "SD:" */
+    if (!strchr(file, '.')) strcat(name, ".bas");
     return true;
 }
 
@@ -156,9 +164,11 @@ static bool load_file(NbRepl *r, const char *name) {
         return false;
     }
     size_t len;
-    char *src = h->read_file(h, name, &len);
+    char why[NB_WHY_CAP] = "";
+    char *src = h->read_file(h, name, &len, why);
     if (!src) {
-        sayf(h, "Oops! I can't find the file %s.\n", name);
+        if (why[0]) sayf(h, "Oops! %s\n", why);
+        else sayf(h, "Oops! I can't find the file %s.\n", name);
         return false;
     }
     nb_program_set_source(r->prog, src, len);
@@ -249,13 +259,17 @@ bool nb_repl_line(NbRepl *r, const char *line) {
             say(h, "Oops! There's no disk to save to.\n");
         } else {
             size_t len;
+            char why[NB_WHY_CAP] = "";
             char *src = nb_program_to_source(r->prog, &len);
-            if (!h->write_file(h, name, src, len)) sayf(h, "Oops! I couldn't save %s.\n", name);
-            else sayf(h, "Saved %s.\n", name);
+            if (h->write_file(h, name, src, len, why)) sayf(h, "Saved %s.\n", name);
+            else if (why[0]) sayf(h, "Oops! %s\n", why);
+            else sayf(h, "Oops! I couldn't save %s.\n", name);
             free(src);
         }
     } else if (word_is(line, "DIR", &rest) || word_is(line, "FILES", &rest)) {
-        if (h->dir) h->dir(h);
+        char drive[32];
+        if (!file_word(rest, drive, sizeof drive)) drive[0] = 0;
+        if (h->dir) h->dir(h, drive);
         else say(h, "Oops! There's no disk.\n");
     } else if (word_is(line, "EDIT", &rest)) {
         say(h, "The full-screen editor isn't built yet. Type numbered lines to change the program.\n");

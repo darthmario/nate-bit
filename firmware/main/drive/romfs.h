@@ -13,7 +13,7 @@ typedef struct {
     size_t len;
 } RomFile;
 
-/* ends with a NULL name */
+/* ends with a NULL name; generated from rom-drive/demos at build time */
 extern const RomFile rom_files[];
 
 #endif

@@ -37,6 +37,7 @@ need fixes.
 
 - A monitor or TV that takes 640x480 at 60 Hz over HDMI (almost all do).
 - A USB cable to a computer. For now the computer is the keyboard.
+- For `SAVE`: a microSD card breakout and a card. See [The SD card](#the-sd-card) below.
 
 ## Getting the firmware
 
@@ -66,6 +67,7 @@ cmake --build build/pico-video
    `screen /dev/tty.usbmodem* 115200` on a Mac or `minicom -D /dev/ttyACM0` on Linux.
    Whatever you type appears on the HDMI screen and in the terminal.
 4. Try `DIR`, then `RUN "catch"` or `RUN "hello"`. **ESC** or **Ctrl-C** stops a program.
+5. With an SD card in: type a program, `SAVE "rocket"`, then `NEW` and `LOAD "rocket"`.
 
 ## What works and what doesn't yet
 
@@ -73,10 +75,58 @@ cmake --build build/pico-video
   320x240 doubled to 640x480.
 - `FRAME` and `WAIT` keep time with the screen's 60 Hz.
 - The demos in `rom-drive/demos` are built in as the read-only `ROM:` drive.
+- `SAVE`, `LOAD`, `RUN "name"` and `DIR` on an SD card, if one is wired up.
 - With the video chip: `SOUND`, `PLAY`, `PLAY SOUND` and `VOLUME`. Music keeps playing
   while BASIC does other things.
-- Not yet: a real keyboard (USB host or the custom keyboard), the SD card (so `SAVE`
-  doesn't work), and controller ports (`JOY` reads 0).
+- Not yet: a real keyboard (USB host or the custom keyboard) and controller ports
+  (`JOY` reads 0).
+
+## The SD card
+
+Programs are saved on a microSD card as plain text `.bas` files, so you can also open
+and edit them on a computer. The card goes on the **main chip**, on SPI1:
+
+| Main chip | Card breakout pin | What it is |
+| --- | --- | --- |
+| GP8 | DO (also called MISO or DAT0) | data from the card |
+| GP9 | CS (also called DAT3) | chip select |
+| GP10 | CLK (or SCK) | clock |
+| GP11 | DI (also called MOSI or CMD) | data to the card |
+| 3V3 | 3V or VCC | power |
+| GND | GND | |
+
+Use a breakout that runs at 3.3 V, such as the Adafruit microSD breakout "3V only"
+(product 4682) or the SparkFun microSD Transflash breakout (BOB-00544). The cheap
+blue modules with a 5 V regulator on board need 5 V on VCC (take it from VBUS) and
+are less reliable at 3.3 V, so avoid them if you can. Keep the wires short; the card
+runs at 12.5 MHz.
+
+The card has to be formatted as **FAT32**. Cards up to 32 GB come that way. Bigger
+cards come as exFAT, which isn't supported, so format them as FAT32 on a computer
+first (on a Mac, Disk Utility calls it "MS-DOS (FAT)").
+
+How it behaves:
+
+- `SAVE "rocket"` writes `rocket.bas` on the card, replacing any old one. It writes a
+  new file first and then swaps it in, so pulling the card out halfway leaves the old
+  program safe.
+- `LOAD "rocket"` and `RUN "rocket"` look on the card first and then in `ROM:`. So if
+  you save your own `catch.bas`, yours is the one that loads. `LOAD "ROM:catch"`
+  always gets the built-in one, and `SD:` in front means only the card.
+- `DIR` lists the programs on both drives; `DIR "SD:"` or `DIR "ROM:"` just one.
+- Names can be long and have spaces (`SAVE "my space game"`), but not
+  `/ \ : * ? " < > |`. Upper and lower case count as the same name, as on FAT.
+- The card can be taken out and swapped at the READY prompt: it's checked again on
+  every `LOAD`, `SAVE` and `DIR`. Without a card you get "There's no SD card in the
+  slot." and `ROM:` still works.
+- Files are dated 1 January 2026 for now, since the board has no clock yet.
+
+The code is `firmware/main/pico/sdcard.c` (talking to the card over SPI),
+`firmware/main/drive/sdfs.c` (files, through [FatFs](https://elm-chan.org/fsw/ff/) R0.15a in
+`firmware/main/third_party/fatfs`) and `firmware/main/drive/drive.c` (drive names,
+`DIR` and the messages, shared with the emulator). `make test` checks the last two
+against a FAT32 disk in memory, including a full card, a locked card and swapping
+cards. The SPI part is the only piece that needs real hardware to check.
 
 ## Two boards: the video chip
 
@@ -123,8 +173,12 @@ The packets themselves are described in `firmware/link/nblink.h`.
 | File | What it does |
 | --- | --- |
 | `firmware/main/CMakeLists.txt` | The Pico SDK build |
-| `firmware/main/pico/main.c` | Platform hooks: USB text, the ROM: drive, timing |
+| `firmware/main/pico/main.c` | Platform hooks: USB text, the drives, timing |
 | `firmware/main/pico/link.c` | Main chip side of the SPI link |
+| `firmware/main/pico/sdcard.c` | The SD card over SPI1 (FatFs `disk_*` functions) |
+| `firmware/main/drive/drive.c` | `ROM:` and `SD:` names, `LOAD`/`SAVE`/`DIR`, messages |
+| `firmware/main/drive/sdfs.c` | Files on the card through FatFs |
+| `firmware/main/third_party/fatfs` | FatFs by ChaN (BSD-style licence), our `ffconf.h` |
 | `firmware/main/pico/romfs.cmake` | Builds `rom-drive/demos` into the firmware |
 | `firmware/link/nblink.c` | Link packets: the encoder and decoder, shared by both chips |
 | `firmware/video/CMakeLists.txt` | The video chip's Pico SDK build |

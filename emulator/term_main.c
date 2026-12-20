@@ -179,34 +179,35 @@ static uint32_t t_millis(NbHal *h) {
     return (uint32_t)((now.tv_sec - t->start.tv_sec) * 1000 + (now.tv_nsec - t->start.tv_nsec) / 1000000);
 }
 
-static char *t_read_file(NbHal *h, const char *name, size_t *len) {
-    (void)h;
-    return host_read_file(name, len);
+/* the built-in ROM: drive, and a folder standing in for the SD card */
+static NbDrives drives = {.rom = rom_files};
+
+static char *t_read_file(NbHal *h, const char *name, size_t *len, char *why) {
+    return nbdrive_read(&drives, name, len, why);
 }
 
-static bool t_write_file(NbHal *h, const char *name, const char *data, size_t len) {
-    (void)h;
-    return host_write_file(name, data, len);
+static bool t_write_file(NbHal *h, const char *name, const char *data, size_t len, char *why) {
+    return nbdrive_write(&drives, name, data, len, why);
 }
 
-static void t_dir(NbHal *h) {
-    (void)h;
-    host_dir(stdout);
-}
+static void t_dir(NbHal *h, const char *drive) { nbdrive_dir(&drives, h, drive); }
 
 static void usage(void) {
-    fputs("usage: natebit [-i] [--trace] [--screenshot file.ppm] [--wav file.wav] [program.bas]\n", stderr);
+    fputs("usage: natebit [-i] [--trace] [--sd folder] [--screenshot file.ppm] [--wav file.wav] [program.bas]\n"
+          "  --sd folder    use this folder as the SD card (default: the current folder)\n",
+          stderr);
 }
 
 int main(int argc, char **argv) {
     static Term term;
-    const char *file = NULL, *shot = NULL, *wavname = NULL;
+    const char *file = NULL, *shot = NULL, *wavname = NULL, *sd = ".";
     bool interactive = false;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-i") == 0) interactive = true;
         else if (strcmp(argv[i], "--trace") == 0) term.trace = true;
         else if (strcmp(argv[i], "--screenshot") == 0 && i + 1 < argc) shot = argv[++i];
         else if (strcmp(argv[i], "--wav") == 0 && i + 1 < argc) wavname = argv[++i];
+        else if (strcmp(argv[i], "--sd") == 0 && i + 1 < argc) sd = argv[++i];
         else if (strcmp(argv[i], "--version") == 0) {
             puts("Nate-bit BASIC " NB_VERSION);
             return 0;
@@ -216,6 +217,7 @@ int main(int argc, char **argv) {
         } else file = argv[i];
     }
 
+    drives.sd = host_sd_disk(sd);
     term.tty_out = isatty(1);
     term.tty_in = isatty(0);
     clock_gettime(CLOCK_MONOTONIC, &term.start);

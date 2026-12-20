@@ -6,19 +6,25 @@ CFLAGS  ?= -O2 -g
 CFLAGS  += -std=c11 -Wall -Wextra -Wno-unused-parameter
 LDLIBS  += -lm
 
-BASIC_SRC := $(wildcard firmware/main/basic/*.c)
+BASIC_SRC := $(wildcard firmware/main/basic/*.c) firmware/main/drive/drive.c
 VIDEO_SRC := firmware/video/vchip.c firmware/video/vsound.c
 TERM_SRC  := emulator/term_main.c emulator/host.c
+ROM_FILES := $(wildcard rom-drive/demos/*.bas)
+ROMFS_OBJ := build/romfs.o
 
 SRC := $(BASIC_SRC) $(VIDEO_SRC) $(TERM_SRC)
-OBJ := $(patsubst %.c,build/%.o,$(SRC))
-HDR := $(wildcard firmware/main/basic/*.h) $(wildcard firmware/video/*.h)
+OBJ := $(patsubst %.c,build/%.o,$(SRC)) $(ROMFS_OBJ)
+HDR := $(wildcard firmware/main/basic/*.h) $(wildcard firmware/main/drive/*.h) $(wildcard firmware/video/*.h)
+
+# FatFs, for the SD card test (the Pico build uses the same files)
+FATFS_DIR := firmware/main/third_party/fatfs
+FATFS_SRC := $(FATFS_DIR)/ff.c $(FATFS_DIR)/ffunicode.c firmware/main/drive/sdfs.c
 
 .PHONY: all test clean asan sdl
 
 SDL_CFLAGS := $(shell sdl2-config --cflags 2>/dev/null || pkg-config --cflags sdl2 2>/dev/null)
 SDL_LIBS   := $(shell sdl2-config --libs 2>/dev/null || pkg-config --libs sdl2 2>/dev/null)
-SDL_OBJ    := $(patsubst %.c,build/%.o,$(BASIC_SRC) $(VIDEO_SRC) emulator/host.c) build/emulator/sdl_main.o
+SDL_OBJ    := $(patsubst %.c,build/%.o,$(BASIC_SRC) $(VIDEO_SRC) emulator/host.c) $(ROMFS_OBJ) build/emulator/sdl_main.o
 
 # the terminal build always; the window build too when SDL2 is installed
 ifneq ($(SDL_LIBS),)
@@ -44,6 +50,19 @@ build/%.o: %.c $(HDR)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
+# the programs in rom-drive/demos, built in as the ROM: drive
+build/romfs.c: $(ROM_FILES) tools/mkromfs.sh
+	@mkdir -p build
+	sh tools/mkromfs.sh $@ $(ROM_FILES)
+
+build/romfs.o: build/romfs.c firmware/main/drive/romfs.h
+	$(CC) $(CFLAGS) -Ifirmware/main/drive -c -o $@ $<
+
+build/sd_test: tests/unit/sd_test.c tests/unit/ramdisk.c firmware/main/drive/drive.c $(FATFS_SRC) $(HDR) $(wildcard $(FATFS_DIR)/*.h)
+	@mkdir -p build
+	$(CC) $(CFLAGS) $(LDFLAGS) -I$(FATFS_DIR) -DNATEBIT_FATFS_MKFS=1 -o $@ tests/unit/sd_test.c tests/unit/ramdisk.c \
+		firmware/main/drive/drive.c $(FATFS_SRC) $(LDLIBS)
+
 build/vchip_test: tests/unit/vchip_test.c $(VIDEO_SRC) $(HDR)
 	@mkdir -p build
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ tests/unit/vchip_test.c $(VIDEO_SRC) $(LDLIBS)
@@ -52,9 +71,10 @@ build/link_test: tests/unit/link_test.c firmware/link/nblink.c firmware/link/nbl
 	@mkdir -p build
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ tests/unit/link_test.c firmware/link/nblink.c $(VIDEO_SRC) $(LDLIBS)
 
-test: build/natebit build/vchip_test build/link_test
+test: build/natebit build/vchip_test build/link_test build/sd_test
 	build/vchip_test
 	build/link_test
+	build/sd_test
 	sh tests/run_tests.sh build/natebit
 	@if [ -x build/natebit-sdl ]; then sh tests/sdl_smoke.sh build/natebit-sdl; fi
 
