@@ -88,7 +88,10 @@ static bool dma_pong = false;
 static uint v_scanline = 2;
 static bool vactive_cmdlist_posted = false;
 
+static void (*vblank_fn)(void);
+
 uint32_t dvi_frame_count(void) { return frames; }
+void dvi_on_vblank(void (*fn)(void)) { vblank_fn = fn; }
 
 static void __scratch_x("") dma_irq_handler(void) {
     uint ch_num = dma_pong ? DMACH_PONG : DMACH_PING;
@@ -106,6 +109,7 @@ static void __scratch_x("") dma_irq_handler(void) {
         if (v_scanline == 0) {
             frames++;
             screen->frame++;
+            if (vblank_fn) vblank_fn();
         } else if (v_scanline == 1) {
             /* pick up PALETTE changes and get the first row ready */
             vchip_palette565(screen, palette);

@@ -3,12 +3,17 @@
  * Copyright (C) 2026 The Nate-bit authors
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Step 3 of the plan: the same interpreter as the desktop build, on the
- * RP2350. Core 1 runs BASIC, on a 32 KB stack in main RAM since the
- * compiler recurses. Core 0 drives HDMI from the chip's own HSTX
- * peripheral, standing in for the video chip until the second RP2350
- * exists, and looks after USB. To start with, the keyboard is a terminal on a computer
- * connected by USB, and text goes both there and to the screen.
+ * The same interpreter as the desktop build, on the RP2350. Core 1 runs
+ * BASIC, on a 32 KB stack in main RAM since the compiler recurses.
+ *
+ * At power-on it looks for the video chip (a second Pico 2 running
+ * firmware/video). If it's there, drawing, text and sound go to it over
+ * SPI, and this chip keeps its own copy of the screen so SPRITEX, HIT and
+ * POINT are answered at once. If not, this chip makes the HDMI signal
+ * itself from core 0, without sound, so one Pico 2 is enough to start.
+ *
+ * To start with, the keyboard is a terminal on a computer connected by
+ * USB, and text goes both there and to the screen.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -16,13 +21,30 @@
 #include <strings.h>
 
 #include "../basic/nb.h"
+#include "../../link/nblink.h"
 #include "../../video/vchip.h"
 #include "dvi.h"
+#include "link.h"
 #include "pico/multicore.h"
 #include "pico/stdlib.h"
 #include "romfs.h"
 
+/* the screen: the one shown, or a copy of the video chip's when linked */
 static VChip video;
+static bool linked;
+static NbLinkTx tx;
+
+static void screen_text(const char *s, size_t n) {
+    if (linked) nblink_text(&tx, s, n);
+    else vchip_text(&video, s, (int)n);
+}
+
+static void screen_cursor(bool on) {
+    if (linked) nblink_cursor(&tx, on);
+    else video.cursor_on = on;
+}
+
+static uint32_t frame_count(void) { return linked ? link_frame_count() : dvi_frame_count(); }
 
 /* keys read while looking for ESC, kept for INKEY$ */
 #define KEYQ 64
@@ -56,14 +78,14 @@ static bool poll_keys(void) {
 }
 
 static void p_write(NbHal *h, const char *s, size_t n) {
-    vchip_text(&video, s, (int)n);
+    screen_text(s, n);
     fwrite(s, 1, n, stdout);
 }
 
 static bool p_read_line(NbHal *h, char *buf, size_t cap) {
     size_t len = 0;
     fflush(stdout);
-    video.cursor_on = true;
+    screen_cursor(true);
     for (;;) {
         int c = pop_key();
         if (c < 0) c = getchar_timeout_us(10000);
@@ -72,19 +94,19 @@ static bool p_read_line(NbHal *h, char *buf, size_t cap) {
         if (c == 8 || c == 127) {
             if (len > 0) {
                 len--;
-                vchip_text(&video, "\b", 1);
+                screen_text("\b", 1);
                 fputs("\b \b", stdout);
                 fflush(stdout);
             }
         } else if (c >= 32 && c < 127 && len + 1 < cap) {
             char ch = (char)c;
             buf[len++] = ch;
-            vchip_text(&video, &ch, 1);
+            screen_text(&ch, 1);
             putchar(ch);
             fflush(stdout);
         }
     }
-    video.cursor_on = false;
+    screen_cursor(false);
     buf[len] = 0;
     p_write(h, "\n", 1);
     return true;
@@ -97,7 +119,18 @@ static int p_inkey(NbHal *h) {
 
 static bool p_break(NbHal *h) { return poll_keys(); }
 
-static void p_video(NbHal *h, int cmd, const int32_t *a, int n) { vchip_command(&video, cmd, a, n); }
+static void p_video(NbHal *h, int cmd, const int32_t *a, int n) {
+    vchip_command(&video, cmd, a, n);
+    if (linked) nblink_video(&tx, cmd, a, n);
+}
+
+static void p_sound(NbHal *h, int cmd, const int32_t *a, int n, const char *const *s, int ns) {
+    if (linked && !nblink_sound(&tx, cmd, a, n, s, ns))
+        {
+        static const char msg[] = "That tune is too long to send to the sound chip.\n";
+        p_write(h, msg, sizeof msg - 1);
+    }
+}
 
 static int32_t p_query(NbHal *h, int cmd, const int32_t *a, int n) {
     return vchip_query(&video, cmd, a, n);
@@ -105,8 +138,8 @@ static int32_t p_query(NbHal *h, int cmd, const int32_t *a, int n) {
 
 static void p_wait(NbHal *h, int frames) {
     while (frames-- > 0) {
-        uint32_t f = dvi_frame_count();
-        while (dvi_frame_count() == f) {
+        uint32_t f = frame_count();
+        while (frame_count() == f) {
             if (poll_keys()) {
                 push_key(27);
                 return;
@@ -162,7 +195,7 @@ static void basic_main(void) {
         .video = p_video,
         .video_query = p_query,
         .input = NULL, /* controller ports come with the main board */
-        .sound = NULL, /* sound is the second chip's job */
+        .sound = p_sound, /* only with the video chip, which has the DAC */
         .wait_frames = p_wait,
         .millis = p_millis,
         .read_file = p_read_file,
@@ -170,6 +203,8 @@ static void basic_main(void) {
         .dir = p_dir,
     };
     NbRepl *repl = nb_repl_new(&hal);
+    /* on USB only, to help when checking the wiring */
+    printf(linked ? "(video chip found)\n" : "(no video chip: HDMI from this board, no sound)\n");
     nb_repl_banner(repl);
     char line[256];
     for (;;) {
@@ -182,7 +217,13 @@ static void basic_main(void) {
 int main(void) {
     stdio_init_all();
     vchip_init(&video);
+    linked = link_detect();
+    if (linked) {
+        link_start();
+        nblink_tx_init(&tx, link_send, NULL);
+        nblink_reset(&tx);
+    }
     multicore_launch_core1_with_stack(basic_main, basic_stack, sizeof basic_stack);
-    dvi_start(&video);
+    if (!linked) dvi_start(&video);
     for (;;) __wfi();
 }

@@ -213,9 +213,18 @@ static void plot(VChip *v, int x, int y, int c) {
 }
 
 static void hline(VChip *v, int x1, int x2, int y, int c) {
+    if (y < 0 || y >= VCHIP_H) return;
     if (x1 > x2) { int t = x1; x1 = x2; x2 = t; }
-    for (int x = x1; x <= x2; x++) plot(v, x, y, c);
+    if (x1 < 0) x1 = 0;
+    if (x2 >= VCHIP_W) x2 = VCHIP_W - 1;
+    for (int x = x1; x <= x2; x++) v->fb[y][x] = (uint8_t)c;
 }
+
+/* Coordinates far off screen are pulled in to this distance, so a wild
+ * LINE or CIRCLE can't overflow the maths or keep the chip busy for
+ * minutes drawing where no one can see. */
+#define FAR 16384
+static int near(int32_t a) { return a < -FAR ? -FAR : a > FAR ? FAR : (int)a; }
 
 static void line(VChip *v, int x1, int y1, int x2, int y2, int c) {
     int dx = abs(x2 - x1), sx = x1 < x2 ? 1 : -1;
@@ -267,13 +276,13 @@ void vchip_command(VChip *v, int cmd, const int32_t *a, int n) {
         if (n > 1) v->bg = (uint8_t)a[1];
         break;
     case NB_V_PLOT: plot(v, a[0], a[1], n > 2 ? a[2] & 255 : c); break;
-    case NB_V_LINE: line(v, a[0], a[1], a[2], a[3], n > 4 ? a[4] & 255 : c); break;
+    case NB_V_LINE: line(v, near(a[0]), near(a[1]), near(a[2]), near(a[3]), n > 4 ? a[4] & 255 : c); break;
     case NB_V_BOX: {
         int col = n > 4 ? a[4] & 255 : c;
-        int x1 = a[0], y1 = a[1], x2 = a[2], y2 = a[3];
+        int x1 = near(a[0]), y1 = near(a[1]), x2 = near(a[2]), y2 = near(a[3]);
         if (y1 > y2) { int t = y1; y1 = y2; y2 = t; }
         if (n > 5 && a[5]) {
-            for (int y = y1; y <= y2; y++) hline(v, x1, x2, y, col);
+            for (int y = y1 < 0 ? 0 : y1; y <= y2 && y < VCHIP_H; y++) hline(v, x1, x2, y, col);
         } else {
             hline(v, x1, x2, y1, col);
             hline(v, x1, x2, y2, col);
@@ -282,12 +291,12 @@ void vchip_command(VChip *v, int cmd, const int32_t *a, int n) {
         }
         break;
     }
-    case NB_V_CIRCLE: circle(v, a[0], a[1], a[2], n > 3 ? a[3] & 255 : c, n > 4 && a[4]); break;
+    case NB_V_CIRCLE: circle(v, near(a[0]), near(a[1]), near(a[2]), n > 3 ? a[3] & 255 : c, n > 4 && a[4]); break;
     case NB_V_PALETTE:
         v->palette[a[0] & 255] = (uint32_t)(a[1] & 255) << 16 | (uint32_t)(a[2] & 255) << 8 | (uint32_t)(a[3] & 255);
         break;
     case NB_V_SPRITE: {
-        VSprite *s = &v->sprites[(a[0] - 1) & 63];
+        VSprite *s = &v->sprites[((uint32_t)a[0] - 1u) & 63];
         s->x = (int16_t)a[1];
         s->y = (int16_t)a[2];
         if (n > 3) s->image = (uint8_t)a[3];
@@ -295,12 +304,12 @@ void vchip_command(VChip *v, int cmd, const int32_t *a, int n) {
         s->visible = true;
         break;
     }
-    case NB_V_SPRITE_SHOW: v->sprites[(a[0] - 1) & 63].visible = a[1] != 0; break;
+    case NB_V_SPRITE_SHOW: v->sprites[((uint32_t)a[0] - 1u) & 63].visible = a[1] != 0; break;
     case NB_V_SPRITE_MOVE:
-        v->sprites[(a[0] - 1) & 63].x = (int16_t)a[1];
-        v->sprites[(a[0] - 1) & 63].y = (int16_t)a[2];
+        v->sprites[((uint32_t)a[0] - 1u) & 63].x = (int16_t)a[1];
+        v->sprites[((uint32_t)a[0] - 1u) & 63].y = (int16_t)a[2];
         break;
-    case NB_V_SPRITE_IMAGE: v->sprites[(a[0] - 1) & 63].image = (uint8_t)a[1]; break;
+    case NB_V_SPRITE_IMAGE: v->sprites[((uint32_t)a[0] - 1u) & 63].image = (uint8_t)a[1]; break;
     default: break;
     }
 }
@@ -308,10 +317,10 @@ void vchip_command(VChip *v, int cmd, const int32_t *a, int n) {
 int32_t vchip_query(VChip *v, int cmd, const int32_t *a, int n) {
     (void)n;
     switch (cmd) {
-    case NB_Q_SPRITEX: return v->sprites[(a[0] - 1) & 63].x;
-    case NB_Q_SPRITEY: return v->sprites[(a[0] - 1) & 63].y;
+    case NB_Q_SPRITEX: return v->sprites[((uint32_t)a[0] - 1u) & 63].x;
+    case NB_Q_SPRITEY: return v->sprites[((uint32_t)a[0] - 1u) & 63].y;
     case NB_Q_HIT: {
-        const VSprite *p = &v->sprites[(a[0] - 1) & 63], *q = &v->sprites[(a[1] - 1) & 63];
+        const VSprite *p = &v->sprites[((uint32_t)a[0] - 1u) & 63], *q = &v->sprites[((uint32_t)a[1] - 1u) & 63];
         if (p == q || !p->visible || !q->visible) return 0;
         bool hit = abs(p->x - q->x) < VCHIP_SPRITE_SIZE && abs(p->y - q->y) < VCHIP_SPRITE_SIZE;
         return hit ? -1 : 0;
@@ -359,7 +368,7 @@ void vchip_render(const VChip *v, uint32_t *rgb) {
         }
 }
 
-void vchip_palette565(const VChip *v, uint32_t pal[256]) {
+void HOT(vchip_palette565)(const VChip *v, uint32_t pal[256]) {
     for (int i = 0; i < 256; i++) {
         uint32_t c = v->palette[i];
         uint32_t p = ((c >> 8) & 0xF800) | ((c >> 5) & 0x07E0) | ((c >> 3) & 0x001F);

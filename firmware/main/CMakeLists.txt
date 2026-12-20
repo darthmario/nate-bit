@@ -29,13 +29,18 @@ file(GLOB BASIC_SRC ${CMAKE_CURRENT_SOURCE_DIR}/basic/*.c)
 
 add_executable(natebit
     pico/main.c
-    pico/dvi.c
+    pico/link.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../video/pico/dvi.c
     ${BASIC_SRC}
     ${CMAKE_CURRENT_SOURCE_DIR}/../video/vchip.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../link/nblink.c
     ${CMAKE_CURRENT_BINARY_DIR}/romfs.c
 )
 
-target_include_directories(natebit PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/pico)
+target_include_directories(natebit PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/pico
+    ${CMAKE_CURRENT_SOURCE_DIR}/../video/pico
+)
 
 target_compile_definitions(natebit PRIVATE
     NATEBIT_PICO=1
@@ -47,6 +52,7 @@ target_link_libraries(natebit
     pico_multicore
     hardware_dma
     hardware_irq
+    hardware_spi
 )
 
 # printf with full %G support for PRINT

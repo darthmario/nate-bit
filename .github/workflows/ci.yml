@@ -40,12 +40,18 @@ jobs:
         run: |
           git clone --depth 1 -b 2.3.1 https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
           git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --depth 1 lib/tinyusb
-      - name: Build the Pico 2 firmware
+      - name: Build the main chip firmware
         run: |
           cmake -S firmware/main -B build/pico -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
           cmake --build build/pico -j4
-      - name: Keep the .uf2
+      - name: Build the video chip firmware
+        run: |
+          cmake -S firmware/video -B build/pico-video -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
+          cmake --build build/pico-video -j4
+      - name: Keep the .uf2 files
         uses: actions/upload-artifact@v4
         with:
           name: natebit-pico2-uf2
-          path: build/pico/natebit.uf2
+          path: |
+            build/pico/natebit.uf2
+            build/pico-video/natebit-video.uf2
