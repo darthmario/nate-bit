@@ -1,0 +1,18 @@
+# Turns the files in FILES into a C table of the read-only ROM: drive.
+# SPDX-License-Identifier: GPL-3.0-or-later
+set(code "/* generated from rom-drive/demos by romfs.cmake */\n#include <stddef.h>\n#include \"romfs.h\"\n\n")
+set(table "")
+set(i 0)
+separate_arguments(FILES)
+foreach(f ${FILES})
+    get_filename_component(name ${f} NAME)
+    file(READ ${f} hex HEX)
+    string(LENGTH "${hex}" hexlen)
+    math(EXPR len "${hexlen} / 2")
+    string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," bytes "${hex}")
+    string(APPEND code "static const char file${i}[] = {${bytes}0};\n")
+    string(APPEND table "    {\"${name}\", file${i}, ${len}},\n")
+    math(EXPR i "${i} + 1")
+endforeach()
+string(APPEND code "\nconst RomFile rom_files[] = {\n${table}    {NULL, NULL, 0},\n};\n")
+file(WRITE ${OUT} "${code}")

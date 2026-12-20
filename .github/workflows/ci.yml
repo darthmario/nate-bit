@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDL2 (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+      - name: Install SDL2 (macOS)
+        if: runner.os == 'macOS'
+        run: brew install sdl2
+      - name: Build the terminal and window versions
+        run: make
+      - name: Run the BASIC test battery and the window smoke test
+        run: make test
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with AddressSanitizer and run the tests
+        run: make asan
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the ARM compiler
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake
+      - name: Get the Pico SDK
+        run: |
+          git clone --depth 1 -b 2.3.1 https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --depth 1 lib/tinyusb
+      - name: Build the main chip firmware
+        run: |
+          cmake -S firmware/main -B build/pico -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
+          cmake --build build/pico -j4
+      - name: Build the video chip firmware
+        run: |
+          cmake -S firmware/video -B build/pico-video -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
+          cmake --build build/pico-video -j4
+      - name: Keep the .uf2 files
+        uses: actions/upload-artifact@v4
+        with:
+          name: natebit-pico2-uf2
+          path: |
+            build/pico/natebit.uf2
+            build/pico-video/natebit-video.uf2

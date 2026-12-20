@@ -1,0 +1,34 @@
+NATE-BIT BASIC 0.1.0
+Type BYE to leave.
+
+READY.
+10 PRINT "HELLO"
+20 X = 42
+30 PRINT "END"
+READY.
+HELLO
+END
+READY.
+ 42 
+READY.
+ 1  2  3 
+READY.
+10 PRINT "HELLO"
+30 PRINT "END"
+READY.
+30 PRINT "END"
+READY.
+Saved demo.bas.
+READY.
+READY.
+READY.
+READY.
+HELLO
+END
+READY.
+Oops! I don't know the word PRIMT. Did you mean PRINT?
+READY.
+Oops! Division by zero. You can't divide by 0.
+READY.
+The full-screen editor isn't built yet. Type numbered lines to change the program.
+READY.

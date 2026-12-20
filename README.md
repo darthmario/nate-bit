@@ -15,7 +15,8 @@ designed first for a young kid to play games on and, later, to learn to program 
 | Folder | Contents |
 | --- | --- |
 | `firmware/main` | Nate-bit BASIC interpreter and kernel for the main RP2350 (C, Pico SDK) |
-| `firmware/video` | Video and sound firmware for the second RP2350 |
+| `firmware/video` | Video and sound firmware for the second RP2350, shared with the emulator |
+| `firmware/link` | The SPI packets the main chip sends to the video chip |
 | `emulator` | Desktop build of the same code using SDL, for testing without hardware |
 | `rom-drive` | Programs and games that ship on the built-in `ROM:` drive |
 | `tests` | `.BAS` test programs with expected output |
@@ -24,7 +25,19 @@ designed first for a young kid to play games on and, later, to learn to program 
 
 ## Status
 
-Design stage. See [docs/design.md](docs/design.md).
+Nate-bit BASIC runs on a computer today, in an emulator window with graphics, sound and
+controllers, or in a terminal. It also builds for the real chips: one Raspberry Pi Pico 2 with HDMI out, or two
+Pico 2s with the second one as the video and sound chip
+([docs/pico2.md](docs/pico2.md)). Neither has been tried on hardware yet. See
+[docs/basic-prototype.md](docs/basic-prototype.md) for what works, and
+[docs/design.md](docs/design.md) for the overall design.
+
+```sh
+make && make test
+build/natebit-sdl                          # emulator window (needs SDL2)
+build/natebit-sdl rom-drive/demos/catch.bas
+build/natebit rom-drive/demos/hello.bas    # terminal version
+```
 
 ## License
 

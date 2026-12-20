@@ -1,0 +1,17 @@
+' Nova's first program, the plain-English way
+CLS
+PRINT "HELLO, NOVA!"
+SHOW CAT AT 100, 120
+SHOW DOG AT 200, 120
+SHOW STAR AT 150, 40
+PLAY SOUND COIN
+
+' a sunny sky, drawn with the classic keywords
+CIRCLE 280, 40, 20, 7, 1
+BOX 0, 200, 319, 239, 5, 1
+FOR x = 20 TO 300 STEP 40
+  LINE x, 200, x + 10, 190, 13
+NEXT
+
+PRINT "THE CAT IS AT"; SPRITEX(CAT); ","; SPRITEY(CAT)
+IF HIT(CAT, DOG) THEN PRINT "THEY BUMPED!" ELSE PRINT "THEY ARE FRIENDS"

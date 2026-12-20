@@ -1,0 +1,10 @@
+NEW
+y = 3
+z$ = "cat"
+PRINT y; z$
+DIM a(2): a(1) = 7
+w = y * 2
+PRINT y; z$; a(1); w
+CLEAR
+PRINT y; "["; z$; "]"
+BYE

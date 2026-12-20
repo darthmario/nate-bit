@@ -1,0 +1,25 @@
+;
+; Nate-bit: I2S output for the sound DAC (PCM5102A or similar)
+; SPDX-License-Identifier: GPL-3.0-or-later
+;
+; Each 32-bit word from the FIFO is one stereo sample: left in the top
+; 16 bits, right in the bottom 16. Side-set drives the clocks, bit 0 BCK
+; and bit 1 LRCK, so LRCK is the pin after BCK. Two instructions make one
+; bit clock, so the state machine runs at 64 times the sample rate.
+; Same shape as the audio_i2s program in pico-extras.
+;
+.program i2s
+.side_set 2
+                       ;        /--- LRCK
+                       ;        |/-- BCK
+left_bit:               ;        ||
+    out pins, 1         side 0b00
+    jmp x-- left_bit        side 0b01
+    out pins, 1         side 0b10
+    set x, 14           side 0b11
+right_bit:
+    out pins, 1         side 0b10
+    jmp x-- right_bit       side 0b11
+    out pins, 1         side 0b00
+public entry_point:
+    set x, 14           side 0b01
