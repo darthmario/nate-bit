@@ -3,7 +3,8 @@
 #
 #   tests/basic/NAME.bas  a program; NAME.out is its expected output and
 #                         NAME.in, if present, is typed in for INPUT
-#   tests/repl/NAME.in    lines typed at the READY prompt; NAME.out expected
+#   tests/repl/NAME.in    lines typed at the READY prompt; NAME.out expected.
+#                         Each starts in an empty folder, its SD card.
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 NATEBIT=${1:-build/natebit}
@@ -39,7 +40,10 @@ done
 for f in "$DIR"/repl/*.in; do
     [ -f "$f" ] || continue
     base=${f%.in}
-    (cd "$tmp" && "$NATEBIT" < "$f" > "$tmp/out" 2>&1)
+    sd="$tmp/sd-$(basename "$base")"
+    mkdir "$sd"
+    # the free space on the SD card changes, so leave it out
+    (cd "$sd" && "$NATEBIT" < "$f" 2>&1 | sed 's/programs*, [0-9]* [KMG]B free$/programs, N free/' > "$tmp/out")
     check "${f#$DIR/}" "$base.out"
 done
 

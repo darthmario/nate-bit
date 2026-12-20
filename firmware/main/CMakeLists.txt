@@ -27,9 +27,17 @@ add_custom_command(
 
 file(GLOB BASIC_SRC ${CMAKE_CURRENT_SOURCE_DIR}/basic/*.c)
 
+# FatFs for the SD card; settings in third_party/fatfs/ffconf.h
+set(FATFS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fatfs)
+
 add_executable(natebit
     pico/main.c
     pico/link.c
+    pico/sdcard.c
+    drive/drive.c
+    drive/sdfs.c
+    ${FATFS_DIR}/ff.c
+    ${FATFS_DIR}/ffunicode.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../video/pico/dvi.c
     ${BASIC_SRC}
     ${CMAKE_CURRENT_SOURCE_DIR}/../video/vchip.c
@@ -39,6 +47,8 @@ add_executable(natebit
 
 target_include_directories(natebit PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/pico
+    ${CMAKE_CURRENT_SOURCE_DIR}/drive
+    ${FATFS_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/../video/pico
 )
 

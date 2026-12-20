@@ -106,12 +106,15 @@ struct NbHal {
     /* block until the given number of 60 Hz frames have passed */
     void (*wait_frames)(NbHal *h, int frames);
     uint32_t (*millis)(NbHal *h);
-    /* optional: file access for LOAD/SAVE (NULL = not available) */
-    char *(*read_file)(NbHal *h, const char *name, size_t *len);
-    bool (*write_file)(NbHal *h, const char *name, const char *data, size_t len);
-    /* optional: list files for DIR */
-    void (*dir)(NbHal *h);
+    /* optional: file access for LOAD/SAVE (NULL = not available). On
+     * failure, why (NB_WHY_CAP bytes) may get a friendly reason. */
+    char *(*read_file)(NbHal *h, const char *name, size_t *len, char *why);
+    bool (*write_file)(NbHal *h, const char *name, const char *data, size_t len, char *why);
+    /* optional: list files for DIR; drive is what followed DIR, unquoted */
+    void (*dir)(NbHal *h, const char *drive);
 };
+
+#define NB_WHY_CAP 96
 
 /* ------------------------------------------------------------------ */
 /* Errors                                                              */

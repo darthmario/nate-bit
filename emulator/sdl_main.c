@@ -185,21 +185,18 @@ static uint32_t e_millis(NbHal *h) {
     return SDL_GetTicks() - e->start;
 }
 
-static char *e_read_file(NbHal *h, const char *name, size_t *len) {
-    (void)h;
-    return host_read_file(name, len);
+/* the built-in ROM: drive, and a folder standing in for the SD card */
+static NbDrives drives = {.rom = rom_files};
+
+static char *e_read_file(NbHal *h, const char *name, size_t *len, char *why) {
+    return nbdrive_read(&drives, name, len, why);
 }
 
-static bool e_write_file(NbHal *h, const char *name, const char *data, size_t len) {
-    (void)h;
-    return host_write_file(name, data, len);
+static bool e_write_file(NbHal *h, const char *name, const char *data, size_t len, char *why) {
+    return nbdrive_write(&drives, name, data, len, why);
 }
 
-static void e_dir(NbHal *h) {
-    char *t = host_dir_text();
-    if (t) e_write(h, t, strlen(t));
-    free(t);
-}
+static void e_dir(NbHal *h, const char *drive) { nbdrive_dir(&drives, h, drive); }
 
 static int basic_thread(void *arg) {
     Emu *e = arg;
@@ -313,7 +310,8 @@ static uint8_t read_pad(SDL_GameController *p) {
 }
 
 static void usage(void) {
-    fputs("usage: natebit-sdl [--echo] [--frames N] [--screenshot file.ppm] [--type TEXT] [program.bas]\n"
+    fputs("usage: natebit-sdl [--echo] [--frames N] [--sd folder] [--screenshot file.ppm] [--type TEXT] [program.bas]\n"
+          "  --sd folder    use this folder as the SD card (default: the current folder)\n"
           "  --echo         also print the screen's text to the terminal\n"
           "  --frames N     quit after N frames (for tests)\n"
           "  --screenshot   save the screen when quitting\n"
@@ -324,19 +322,21 @@ static void usage(void) {
 int main(int argc, char **argv) {
     static Emu emu;
     Emu *e = &emu;
-    const char *shot = NULL;
+    const char *shot = NULL, *sd = ".";
     long max_frames = -1;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--echo") == 0) e->echo = true;
         else if (strcmp(argv[i], "--frames") == 0 && i + 1 < argc) max_frames = strtol(argv[++i], NULL, 10);
         else if (strcmp(argv[i], "--screenshot") == 0 && i + 1 < argc) shot = argv[++i];
         else if (strcmp(argv[i], "--type") == 0 && i + 1 < argc) e->type = argv[++i];
+        else if (strcmp(argv[i], "--sd") == 0 && i + 1 < argc) sd = argv[++i];
         else if (argv[i][0] == '-') {
             usage();
             return 2;
         } else e->file = argv[i];
     }
 
+    drives.sd = host_sd_disk(sd);
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER) != 0) {
         /* sound or controllers missing is fine; no video is not */
         if (SDL_Init(SDL_INIT_VIDEO) != 0) {

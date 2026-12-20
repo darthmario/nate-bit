@@ -1,0 +1,18 @@
+DIR "ROM:"
+DIR
+10 PRINT "MY ROCKET"
+SAVE "rocket"
+SAVE "SD:Space Game"
+NEW
+LOAD "ROCKET"
+LIST
+RUN "sd:space game"
+DIR "SD:"
+SAVE "ROM:rocket"
+SAVE "what?"
+LOAD "nothing"
+LOAD "SD:hello"
+LOAD "hello"
+LIST
+DIR "B:"
+SAVE
