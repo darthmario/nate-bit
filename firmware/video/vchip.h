@@ -1,0 +1,41 @@
+/*
+ * Nate-bit video chip model
+ * Copyright (C) 2026 The Nate-bit authors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Portable C model of what the second RP2350 does with the commands it
+ * receives: a 320x240 bitmap in 256 colours plus 64 sprites. The desktop
+ * build uses it directly; the real video firmware will share this code and
+ * add HDMI output, tiles and the text layer.
+ */
+#ifndef NATEBIT_VCHIP_H
+#define NATEBIT_VCHIP_H
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#define VCHIP_W 320
+#define VCHIP_H 240
+#define VCHIP_SPRITES 64
+#define VCHIP_SPRITE_SIZE 16
+
+typedef struct {
+    int16_t x, y;
+    uint8_t image;
+    bool visible;
+} VSprite;
+
+typedef struct {
+    uint8_t fb[VCHIP_H][VCHIP_W];
+    uint32_t palette[256]; /* 0xRRGGBB */
+    VSprite sprites[VCHIP_SPRITES];
+    uint8_t fg, bg;
+} VChip;
+
+void vchip_init(VChip *v);
+void vchip_command(VChip *v, int cmd, const int32_t *args, int n);
+int32_t vchip_query(VChip *v, int cmd, const int32_t *args, int n);
+/* compose bitmap and sprites into 0xRRGGBB pixels, VCHIP_W x VCHIP_H */
+void vchip_render(const VChip *v, uint32_t *rgb);
+
+#endif

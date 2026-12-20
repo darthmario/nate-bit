@@ -24,7 +24,15 @@ designed first for a young kid to play games on and, later, to learn to program 
 
 ## Status
 
-Design stage. See [docs/design.md](docs/design.md).
+The desktop prototype of Nate-bit BASIC runs in a terminal. See
+[docs/basic-prototype.md](docs/basic-prototype.md) for what works, and
+[docs/design.md](docs/design.md) for the overall design.
+
+```sh
+make && make test
+build/natebit                              # READY prompt
+build/natebit rom-drive/demos/hello.bas    # run a program
+```
 
 ## License
 

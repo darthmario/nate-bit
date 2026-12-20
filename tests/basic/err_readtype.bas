@@ -1,0 +1,2 @@
+READ a
+DATA hello
