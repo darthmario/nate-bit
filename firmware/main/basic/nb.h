@@ -103,6 +103,8 @@ struct NbHal {
     int32_t (*video_query)(NbHal *h, int cmd, const int32_t *args, int n);
     void (*sound)(NbHal *h, int cmd, const int32_t *args, int n, const char *const *strs, int nstr);
     int32_t (*input)(NbHal *h, int cmd, int32_t arg);
+    /* optional: the eight program lights, one bit each; bit 7 is the leftmost */
+    void (*lights)(NbHal *h, uint8_t bits);
     /* block until the given number of 60 Hz frames have passed */
     void (*wait_frames)(NbHal *h, int frames);
     uint32_t (*millis)(NbHal *h);

@@ -63,7 +63,7 @@ typedef struct {
     KbdTransfer transfer;
     KbdEmit emit;
     void *ctx;
-    uint8_t lights; /* the eight program lights; bit 7 is the leftmost */
+    volatile uint8_t lights; /* sent with every scan: the eight program lights; bit 7 is the leftmost */
 
     volatile bool connected;
     uint8_t bad_scans;

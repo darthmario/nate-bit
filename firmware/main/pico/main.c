@@ -181,6 +181,8 @@ static int32_t p_input(NbHal *h, int cmd, int32_t arg) {
     return 0;
 }
 
+static void p_lights(NbHal *h, uint8_t bits) { keyboard.lights = bits; }
+
 static void p_wait(NbHal *h, int frames) {
     while (frames-- > 0) {
         uint32_t f = frame_count();
@@ -220,6 +222,7 @@ static void basic_main(void) {
         .video = p_video,
         .video_query = p_query,
         .input = p_input,
+        .lights = p_lights,
         .sound = p_sound, /* only with the video chip, which has the DAC */
         .wait_frames = p_wait,
         .millis = p_millis,

@@ -163,6 +163,11 @@ static int32_t t_input(NbHal *h, int cmd, int32_t arg) {
     return 0; /* no controllers in the terminal */
 }
 
+static void t_lights(NbHal *h, uint8_t bits) {
+    Term *t = h->user;
+    if (t->trace) fprintf(stderr, "[lights] %d\n", bits);
+}
+
 static void t_wait(NbHal *h, int frames) {
     Term *t = h->user;
     fflush(stdout);
@@ -247,6 +252,7 @@ int main(int argc, char **argv) {
         .video_query = t_query,
         .sound = t_sound,
         .input = t_input,
+        .lights = t_lights,
         .wait_frames = t_wait,
         .millis = t_millis,
         .read_file = t_read_file,

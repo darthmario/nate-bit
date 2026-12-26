@@ -152,7 +152,7 @@ working with or without it, and you can use both at once.
   [basic-prototype.md](basic-prototype.md).
 - START, SELECT, OPTION, HELP, INS, DEL and END don't do anything at READY yet, but
   programs can read them.
-- The eight program lights stay off for now.
+- `LIGHTS 170` sets the eight program lights, one bit each. They start off.
 
 ## Two boards: the video chip
 

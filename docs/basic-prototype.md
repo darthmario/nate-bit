@@ -116,6 +116,10 @@ to the video chip will plug in on hardware.
   left, right). `INKEY$` returns the arrows as `CHR$(128)` to `CHR$(131)`.
   More codes for both: 8 BACK, 9 TAB, 132 END, 133 INS, 134 DEL, 135 START, 136 SELECT,
   137 OPTION, 138 HELP. For `KEY` only: 139 SHIFT, 140 CTRL, 141 ALT, 142 FN, 143 CAPS.
+- `LIGHTS n` sets the eight program lights, one bit each: 128 is the leftmost and 1 the
+  rightmost, so `LIGHTS 170` lights every other one, `LIGHTS 255` all and `LIGHTS 0`
+  none. They stay as they are until the next `LIGHTS`. The emulator shows them under
+  the screen.
 - `WAIT seconds` and `FRAME` (one 60 Hz frame). ESC/Ctrl-C stops a running program.
 - Friendly errors: `Oops! I don't know the word PRIMT on line 4. Did you mean PRINT?`
 
