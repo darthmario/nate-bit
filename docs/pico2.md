@@ -130,7 +130,7 @@ cards. The SPI part is the only piece that needs real hardware to check.
 
 ## The keyboard
 
-The 68-key Nate-bit keyboard board (`hardware/keyboard`) plugs into the **main chip**.
+The 68-key Nate-bit keyboard board ([`hardware/keyboard`](../hardware/keyboard)) plugs into the **main chip**.
 **Not yet tried on a real keyboard:** `make test` runs the code against a simulated one.
 
 | Main chip | Keyboard J1 pin | What it is |
