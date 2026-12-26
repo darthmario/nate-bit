@@ -1,6 +1,7 @@
 # Nate-bit BASIC and ROM design
 
-The full design is still being worked out in a shared document; the key decisions so far are below.
+A short summary. The numbered steps other notes mention are in the [roadmap](roadmap.md), the reasons are in
+[decisions](decisions.md), and every page is listed in [Nate-bit notes](home.md).
 
 Key decisions (2026-12-20):
 
