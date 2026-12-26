@@ -5,3 +5,6 @@ build/
 *.o
 .vscode/
 .DS_Store
+__pycache__/
+*.kicad_prl
+*-backups/
