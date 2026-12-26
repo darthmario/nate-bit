@@ -11,9 +11,9 @@
  "partMaterial": "PETG",
  "partMade": {
   "formedBy": "",
-  "others": "drxh4gv2166136261:1ugzm,25itz,2eat5,3dyba,5gjkq,5m1lo,62ece,9a5l5,cie9w 6vwtm r0v4s 0.0131 12500 127.3 0 105 -0.9,cs47c,de69b,ew7kc,fbzql,gkhcv,gnus4,l53rs,nblem,ojlhd,rvfg0 k9vx8 s2frj 0.231 1340000 0 79 104 20.4,ryhdy,tjjem,wklvu,ym16s",
+  "others": "d1ej4kvy2166136261:1ugzm,25itz,2eat5,3dyba,5gjkq,5m1lo,62ece,9a5l5,cie9w 6vwtm r0v4s 0.0131 12500 127.3 0 105 -0.9,cs47c,de69b,ew7kc,fbzql,gkhcv,gnus4,l53rs,nblem,ojlhd,rvfg0 o46z5 s2frj 0.23 1340000 0 79 104 20.4,ryhdy,tjjem,wklvu,ym16s",
   "touchedWhenRun": [1,1,1,0,0],
-  "ranOn": "drxh4gv2166136261z 929498948 344675337 [0,0,1] 2894569582 10"
+  "ranOn": "d1ej4kvy2166136261z 1560275765 344675337 [0,0,1] 3576009792 71"
  },
  "partBox": [
   [-158,0,0],
@@ -48,7 +48,7 @@
   {
    "name": "Slap",
    "faces": [
-    "posts flat [0,-0.1,0.99] from [-107,49.27,13.4] to [-91,55.24,14.03] 0t7z-lbb2-93-udvc-9nxz-@2lna"
+    "posts flat [0,-0.1,0.99] from [-106,49.77,13.46] to [-92,54.74,13.98] 0t7z-lbb2-93-udvc-9nxz-@2lna"
    ],
    "newtons": [0,0,-150],
    "supports": false
@@ -56,7 +56,7 @@
   {
    "name": "Slap two",
    "faces": [
-    "posts flat [0,-0.1,0.99] from [-107,87.16,17.39] to [-91,93.13,18.01] 0t7z-kr0e-93-pasx-tvti-@2lna"
+    "posts flat [0,-0.1,0.99] from [-106,87.66,17.44] to [-92,92.63,17.96] 0t7z-kr0e-93-pasx-tvti-@2lna"
    ],
    "newtons": [0,0,-150],
    "supports": false

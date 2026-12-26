@@ -51,6 +51,8 @@ Swapping leaves nothing to peel off.
 | Item | Size |
 | --- | --- |
 | Keyboard board | 289 x 148 mm, 1.6 mm thick |
+| Keyboard cable | 6-pin JST XH connector on the keyboard board's back edge, 33 mm left of center |
+| Support posts | Eight under the keyboard board, 14 x 5 mm, so keep parts and solder joints clear of them |
 | Main board | 236 x 43.5 mm, at the back |
 | Lights | 8 red 5 mm program LEDs in a row, and a power LED |
 | Controller ports | One DE-9 on each side |
@@ -65,6 +67,6 @@ The target was 2 times the strength needed, in PETG.
 | Test | Load | Result |
 | --- | --- | --- |
 | Child leans on the hood | 20 kg | about 2.4 times, an estimated pass |
-| Hard slaps on the keys | two at 150 N | about 2.1 times, an estimated pass with little to spare |
+| Hard slaps on the keys | two at 150 N | about 2.2 times, an estimated pass with little to spare |
 
 A poor print could still break under either load. The simulations leave out heat, drops, repeated loads and the screws.
