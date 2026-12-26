@@ -33,7 +33,7 @@ part "Tray" {
   columns = extrude(column_plan, 45, down: true)
   // Posts that hold the middle of the board up when keys are bashed
   frame post_plane = place(origin: [0, oy + 13.7 * sin(tilt), oz - 13.7 * cos(tilt)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
-  sketch post_plan on post_plane { posts = repeat(rect(16, 6, corner: 2.9), at: grid(center: [0, 57.15], count: [4, 2], step: [66, 38.1])) }
+  sketch post_plan on post_plane { posts = repeat(rect(14, 5, corner: 2.4), at: grid(center: [0, 57.15], count: [4, 2], step: [66, 38.1])) }
   posts = extrude(post_plan, 45, down: true)
   // Columns that take the hood screws
   sketch hood_column_plan on xy(0) { columns = repeat(circle(d: 10), at: [[-149.5, 156.5], [149.5, 156.5], [-149.5, 198], [149.5, 198], [-14, 158], [14, 158]]) + repeat(rect(8, 10), at: [[-152.5, 156.5], [152.5, 156.5], [-152.5, 198], [152.5, 198]]) }

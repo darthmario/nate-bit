@@ -11,9 +11,9 @@
  "partMaterial": "PETG",
  "partMade": {
   "formedBy": "",
-  "others": "drxh4gv2166136261:1ugzm,25itz,2eat5,3dyba,5gjkq,5m1lo,62ece,9a5l5,cie9w,cs47c,de69b,ew7kc,fbzql,gkhcv,gnus4,l53rs,nblem,ojlhd,rvfg0 d0jj8 6qp79 0.461 2680000 79 0 104 20.4,ryhdy 4s8og t17ra 0.0685 1340000 79 20 76.2 24,tjjem,wklvu,ym16s",
+  "others": "d1ej4kvy2166136261:1ugzm,25itz,2eat5,3dyba,5gjkq,5m1lo,62ece,9a5l5,cie9w,cs47c,de69b,ew7kc,fbzql,gkhcv,gnus4,l53rs,nblem,ojlhd,rvfg0 zzlf9 6qp79 0.459 2680000 79 0 104 20.4,ryhdy 4s8og t17ra 0.0685 1340000 79 20 76.2 24,tjjem,wklvu,ym16s",
   "touchedWhenRun": [1,1,1,1,1,1,0,0,0,0],
-  "ranOn": "drxh4gv2166136261z 485552061 2205470790 [0,0,1] 93883203 6"
+  "ranOn": "d1ej4kvy2166136261z 485552061 2205470790 [0,0,1] 93883203 87"
  },
  "partBox": [
   [-158,142.42,30],

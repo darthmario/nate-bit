@@ -3,7 +3,7 @@ part "Keyboard board" {
   material "FR4" (density: 0.00185 g/mm3)
   color "#121c30"
   bought
-  // rough: the board is not designed yet. 289 x 148 mm with 64 MX-size switches is the space the case leaves for it
+  // rough: simple blocks for the routed 289 x 148 mm board with 68 MX-size switches. Stabilizers and small parts are left out
   sketch board_plan on xy(-13.6) { board = rect(289, 148, center: [0, 64.5], corner: 3) }
   board = extrude(board_plan, 1.6)
   // Holes the case screws pass through
@@ -83,7 +83,14 @@ part "Keyboard board" {
   sketch plate_plan on xy(-8.5) {
     main = rect(287, 97, center: [0, 47.6])
     console = rect(116, 21.5, center: [85.7, 116])
+    neck = rect(64, 9.5, center: [94, 100.85])
   }
   plates = extrude(plate_plan, 1.5)
+  // 6-pin JST XH connector for the cable to the main board, opening toward the back
+  sketch connector_plan on xy(-12.1) { connector = rect(17.5, 11.5, center: [-33, 132.75]) }
+  connector = extrude(connector_plan, 6.2)
+  // Space for the plug and the bend of its cable
+  sketch cable_plan on xy(-11.5) { cable = rect(15, 10.2, center: [-33, 143.4]) }
+  cable = extrude(cable_plan, 5)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
