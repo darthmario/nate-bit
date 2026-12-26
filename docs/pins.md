@@ -44,7 +44,7 @@ These are set in `firmware/video/pico/main.c`, with HDMI in `firmware/video/pico
 ## Not decided
 
 The controller ports have no pins yet. When they get some, add them here. The case leaves room for one DE-9 socket on each
-side.
+side. [Custom controller](controller.md) has a proposal, not yet agreed.
 
 ## See also
 
