@@ -1,0 +1,13 @@
+partdown 2
+part "Space bar" {
+  material "ABS"
+  color "#1c6a94"
+  bought
+  // rough: stand-in for standard keycaps on MX-size switches
+  sketch plan on xy(-1) {
+    k0 = rect(118.013, 18, center: [-11.906, 9.525], corner: 1.5)
+  }
+  // Keycap bodies, narrower at the top
+  caps = extrude(plan, 9.5, draft: 11 deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

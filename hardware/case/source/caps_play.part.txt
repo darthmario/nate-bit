@@ -1,0 +1,20 @@
+partdown 2
+part "Play keycaps" {
+  material "ABS"
+  color "#2fa3b3"
+  bought
+  // rough: stand-in for standard keycaps on MX-size switches
+  sketch plan on xy(-1) {
+    k0 = rect(18, 18, center: [95.25, 9.525], corner: 1.5)
+    k1 = rect(18, 18, center: [114.3, 9.525], corner: 1.5)
+    k2 = rect(18, 18, center: [133.35, 9.525], corner: 1.5)
+    k3 = rect(18, 18, center: [114.3, 28.575], corner: 1.5)
+    k4 = rect(41.813, 18, center: [121.444, 47.625], corner: 1.5)
+    k5 = rect(27.525, 18, center: [71.438, 116.025], corner: 1.5)
+    k6 = rect(27.525, 18, center: [100.012, 116.025], corner: 1.5)
+    k7 = rect(27.525, 18, center: [128.588, 116.025], corner: 1.5)
+  }
+  // Keycap bodies, narrower at the top
+  caps = extrude(plan, 9.5, draft: 11 deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

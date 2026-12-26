@@ -1,0 +1,11 @@
+partdown 2
+part "Power light" {
+  material "ABS"
+  color "#ff4a36"
+  bought
+  // A 5 mm red LED, fitted from below
+  sketch plan on xy(-5) { light = circle(d: 5, center: [2, 116]) }
+  light = extrude(plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

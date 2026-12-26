@@ -1,0 +1,11 @@
+partdown 2
+part "Name lettering" {
+  material "PETG"
+  color "#dfe1e3"
+  made by print(walls: 4, infill: 20, multicolor: true, piece: "nameplate")
+  // Printed in one piece with the nameplate, so no letter can come loose
+  sketch plan on xy(6.4) { letters = text("NATE-BIT", height: 7.4, font: bold, at: [-26.5, 0.5], align: center) }
+  letters = extrude(plan, 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 7], z: [0, 0, 1])
+}

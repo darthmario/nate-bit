@@ -1,0 +1,113 @@
+{
+ "title": "Child leans on hood",
+ "format": "2.127",
+ "target": 2,
+ "maxDeflection_mm": 4,
+ "body": "hood_left",
+ "dependsOn": [
+  "tray_left",
+  "bezel_left"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "drxh4gv2166136261:1ugzm,25itz,2eat5,3dyba,5gjkq,5m1lo,62ece,9a5l5,cie9w,cs47c,de69b,ew7kc,fbzql,gkhcv,gnus4,l53rs,nblem,ojlhd,rvfg0 d0jj8 6qp79 0.461 2680000 79 0 104 20.4,ryhdy 4s8og t17ra 0.0685 1340000 79 20 76.2 24,tjjem,wklvu,ym16s",
+  "touchedWhenRun": [1,1,1,1,1,1,0,0,0,0],
+  "ranOn": "drxh4gv2166136261z 485552061 2205470790 [0,0,1] 93883203 6"
+ },
+ "partBox": [
+  [-158,142.42,30],
+  [0,208,50]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Side screw",
+   "faces": [
+    "bosses flat [0,0,-1] from [-154.3,151.7,30] to [-144.7,161.3,30] 0t7z-kx01-64-qwhw-owfu-@twiy"
+   ]
+  },
+  {
+   "name": "Corner screw",
+   "faces": [
+    "bosses flat [0,0,-1] from [-154.3,193.2,30] to [-144.7,202.8,30] 0t7z-b6gb-64-wmmp-owfu-@twiy"
+   ]
+  },
+  {
+   "name": "Middle screw",
+   "faces": [
+    "bosses flat [0,0,-1] from [-18.8,153.2,30] to [-9.2,162.8,30] 0t7z-xghk-64-wmmp-qwhw-@twiy"
+   ]
+  },
+  {
+   "name": "On the tray",
+   "faces": [
+    "block flat [0,0.1,-0.99] from [-158,142.73,33.98] to [0,208,40.85] 0t7z-lpm3-7-@82t0"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-158,-95]
+   }
+  },
+  {
+   "name": "On the bezel",
+   "faces": [
+    "tongue_room flat [0,0.1,-0.99] from [-144.5,142.42,36.97] to [0,145.9,37.33] 0t7z-lpm3-101-@fmga"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-144.5,-135]
+   }
+  },
+  {
+   "name": "On the bezel too",
+   "faces": [
+    "tongue_room flat [0,0.1,-0.99] from [-144.5,142.42,36.97] to [0,145.9,37.33] 0t7z-lpm3-101-@fmga"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-59,-49]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Knee 1",
+   "faces": [
+    "slots flat [-1,0,0] from [-115.8,168.7,44.4] to [-115.8,179.3,50] 0t7z-7eng-100-vk06-rglv-@ndk8"
+   ],
+   "spot": [-115.8,171.5,50],
+   "newtons": [0,0,-49.03325],
+   "supports": false
+  },
+  {
+   "name": "Knee 2",
+   "faces": [
+    "block flat [0,0,1] from [-156,150.49,50] to [0,206,50] 0t7z-lpm3-82-@pb36"
+   ],
+   "spot": [-84.8,171.5,50],
+   "newtons": [0,0,-49.03325],
+   "supports": false
+  },
+  {
+   "name": "Knee 3",
+   "faces": [
+    "slots concave [0,0,-1] from [-118.2,186.5,44.4] to [-115.8,187.7,50] 0t7z-s4zp-150-smrf-ssx7-@jtdf"
+   ],
+   "spot": [-117,186.5,49.4],
+   "newtons": [0,0,-49.03325],
+   "supports": false
+  },
+  {
+   "name": "Knee 4",
+   "faces": [
+    "block flat [0,0,1] from [-156,150.49,50] to [0,206,50] 0t7z-lpm3-82-@pb36"
+   ],
+   "spot": [-84.8,186.5,50],
+   "newtons": [0,0,-49.03325],
+   "supports": false
+  }
+ ]
+}

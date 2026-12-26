@@ -1,0 +1,3026 @@
+{
+  "keycapProfileId": "kam",
+  "printType": "dyesub",
+  "keyboard": "customlayout",
+  "language": null,
+  "name": "Nate-bit keyboard",
+  "author": null,
+  "mods": [],
+  "extensions": [],
+  "layers": [],
+  "layoutKeys": [
+    {
+      "id": "nb00",
+      "x": -7.5,
+      "y": 2.0,
+      "sizeId": "1.25u",
+      "rowNumber": 4,
+      "labelId": "ctrl"
+    },
+    {
+      "id": "nb01",
+      "x": -6.25,
+      "y": 2.0,
+      "sizeId": "1.25u",
+      "rowNumber": 4,
+      "labelId": "alt"
+    },
+    {
+      "id": "nb02",
+      "x": -5.0,
+      "y": 2.0,
+      "sizeId": "1.25u",
+      "rowNumber": 4,
+      "labelId": "fn"
+    },
+    {
+      "id": "nb03",
+      "x": -3.75,
+      "y": 2.0,
+      "sizeId": "6.25ux",
+      "rowNumber": 4,
+      "labelId": "space"
+    },
+    {
+      "id": "nb04",
+      "x": 2.5,
+      "y": 2.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "ins"
+    },
+    {
+      "id": "nb05",
+      "x": 3.5,
+      "y": 2.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "del"
+    },
+    {
+      "id": "nb06",
+      "x": 4.5,
+      "y": 2.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "arrow-left"
+    },
+    {
+      "id": "nb07",
+      "x": 5.5,
+      "y": 2.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "arrow-down"
+    },
+    {
+      "id": "nb08",
+      "x": 6.5,
+      "y": 2.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "arrow-right"
+    },
+    {
+      "id": "nb09",
+      "x": -7.5,
+      "y": 1.0,
+      "sizeId": "2u",
+      "rowNumber": 4,
+      "labelId": "shift"
+    },
+    {
+      "id": "nb10",
+      "x": -5.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "Z"
+    },
+    {
+      "id": "nb11",
+      "x": -4.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "X"
+    },
+    {
+      "id": "nb12",
+      "x": -3.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "C"
+    },
+    {
+      "id": "nb13",
+      "x": -2.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "V"
+    },
+    {
+      "id": "nb14",
+      "x": -1.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "B"
+    },
+    {
+      "id": "nb15",
+      "x": -0.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "N"
+    },
+    {
+      "id": "nb16",
+      "x": 0.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "M"
+    },
+    {
+      "id": "nb17",
+      "x": 1.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "comma"
+    },
+    {
+      "id": "nb18",
+      "x": 2.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "dot"
+    },
+    {
+      "id": "nb19",
+      "x": 3.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "slash"
+    },
+    {
+      "id": "nb20",
+      "x": 4.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "shift"
+    },
+    {
+      "id": "nb21",
+      "x": 5.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "arrow-up"
+    },
+    {
+      "id": "nb22",
+      "x": 6.5,
+      "y": 1.0,
+      "sizeId": "1u",
+      "rowNumber": 4,
+      "labelId": "end"
+    },
+    {
+      "id": "nb23",
+      "x": -7.5,
+      "y": 0.0,
+      "sizeId": "1.75u",
+      "rowNumber": 3,
+      "labelId": "caps-lock"
+    },
+    {
+      "id": "nb24",
+      "x": -5.75,
+      "y": 0.0,
+      "sizeId": "1u",
+      "rowNumber": 3,
+      "labelId": "A"
+    },
+    {
+      "id": "nb25",
+      "x": -4.75,
+      "y": 0.0,
+      "sizeId": "1u",
+      "rowNumber": 3,
+      "labelId": "S"
+    },
+    {
+      "id": "nb26",
+      "x": -3.75,
+      "y": 0.0,
+      "sizeId": "1u",
+      "rowNumber": 3,
+      "labelId": "D"
+    },
+    {
+      "id": "nb27",
+      "x": -2.75,
+      "y": 0.0,
+      "sizeId": "1uh",
+      "rowNumber": 3,
+      "labelId": "F"
+    },
+    {
+      "id": "nb28",
+      "x": -1.75,
+      "y": 0.0,
+      "sizeId": "1u",
+      "rowNumber": 3,
+      "labelId": "G"
+    },
+    {
+      "id": "nb29",
+      "x": -0.75,
+      "y": 0.0,
+      "sizeId": "1u",
+      "rowNumber": 3,
+      "labelId": "H"
+    },
+    {
+      "id": "nb30",
+      "x": 0.25,
+      "y": 0.0,
+      "sizeId": "1uh",
+      "rowNumber": 3,
+      "labelId": "J"
+    },
+    {
+      "id": "nb31",
+      "x": 1.25,
+      "y": 0.0,
+      "sizeId": "1u",
+      "rowNumber": 3,
+      "labelId": "K"
+    },
+    {
+      "id": "nb32",
+      "x": 2.25,
+      "y": 0.0,
+      "sizeId": "1u",
+      "rowNumber": 3,
+      "labelId": "L"
+    },
+    {
+      "id": "nb33",
+      "x": 3.25,
+      "y": 0.0,
+      "sizeId": "1u",
+      "rowNumber": 3,
+      "labelId": "semicolon"
+    },
+    {
+      "id": "nb34",
+      "x": 4.25,
+      "y": 0.0,
+      "sizeId": "1u",
+      "rowNumber": 3,
+      "labelId": "apostrophe"
+    },
+    {
+      "id": "nb35",
+      "x": 5.25,
+      "y": 0.0,
+      "sizeId": "2.25u",
+      "rowNumber": 3,
+      "labelId": "enter"
+    },
+    {
+      "id": "nb36",
+      "x": -7.5,
+      "y": -1.0,
+      "sizeId": "1.5u",
+      "rowNumber": 2,
+      "labelId": "tab"
+    },
+    {
+      "id": "nb37",
+      "x": -6.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "Q"
+    },
+    {
+      "id": "nb38",
+      "x": -5.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "W"
+    },
+    {
+      "id": "nb39",
+      "x": -4.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "E"
+    },
+    {
+      "id": "nb40",
+      "x": -3.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "R"
+    },
+    {
+      "id": "nb41",
+      "x": -2.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "T"
+    },
+    {
+      "id": "nb42",
+      "x": -1.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "Y"
+    },
+    {
+      "id": "nb43",
+      "x": 0.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "U"
+    },
+    {
+      "id": "nb44",
+      "x": 1.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "I"
+    },
+    {
+      "id": "nb45",
+      "x": 2.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "O"
+    },
+    {
+      "id": "nb46",
+      "x": 3.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "P"
+    },
+    {
+      "id": "nb47",
+      "x": 4.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "bracket-left"
+    },
+    {
+      "id": "nb48",
+      "x": 5.0,
+      "y": -1.0,
+      "sizeId": "1u",
+      "rowNumber": 2,
+      "labelId": "bracket-right"
+    },
+    {
+      "id": "nb49",
+      "x": 6.0,
+      "y": -1.0,
+      "sizeId": "1.5u",
+      "rowNumber": 2,
+      "labelId": "esc"
+    },
+    {
+      "id": "nb50",
+      "x": -7.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "esc"
+    },
+    {
+      "id": "nb51",
+      "x": -6.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "1"
+    },
+    {
+      "id": "nb52",
+      "x": -5.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "2"
+    },
+    {
+      "id": "nb53",
+      "x": -4.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "3"
+    },
+    {
+      "id": "nb54",
+      "x": -3.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "4"
+    },
+    {
+      "id": "nb55",
+      "x": -2.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "5"
+    },
+    {
+      "id": "nb56",
+      "x": -1.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "6"
+    },
+    {
+      "id": "nb57",
+      "x": -0.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "7"
+    },
+    {
+      "id": "nb58",
+      "x": 0.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "8"
+    },
+    {
+      "id": "nb59",
+      "x": 1.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "9"
+    },
+    {
+      "id": "nb60",
+      "x": 2.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "0"
+    },
+    {
+      "id": "nb61",
+      "x": 3.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "dash"
+    },
+    {
+      "id": "nb62",
+      "x": 4.5,
+      "y": -2.0,
+      "sizeId": "1u",
+      "rowNumber": 1,
+      "labelId": "equal"
+    },
+    {
+      "id": "nb63",
+      "x": 5.5,
+      "y": -2.0,
+      "sizeId": "2u",
+      "rowNumber": 1,
+      "labelId": "backspace"
+    },
+    {
+      "id": "nb64",
+      "x": 1.5,
+      "y": -3.591,
+      "sizeId": "1.5u",
+      "rowNumber": 1,
+      "labelId": "esc"
+    },
+    {
+      "id": "nb65",
+      "x": 3.0,
+      "y": -3.591,
+      "sizeId": "1.5u",
+      "rowNumber": 1,
+      "labelId": "esc"
+    },
+    {
+      "id": "nb66",
+      "x": 4.5,
+      "y": -3.591,
+      "sizeId": "1.5u",
+      "rowNumber": 1,
+      "labelId": "esc"
+    },
+    {
+      "id": "nb67",
+      "x": 6.0,
+      "y": -3.591,
+      "sizeId": "1.5u",
+      "rowNumber": 1,
+      "labelId": "esc"
+    }
+  ],
+  "keys": {
+    "nb00": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "CTRL",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb01": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "ALT",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb02": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "FN",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb03": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb04": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "INS",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb05": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "DEL",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb06": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "id": "zaxy",
+          "vectId": 1197,
+          "colorId": "GR002",
+          "vectDef": "M530 248C542 261 546 280 538 296L457 458L1056 458C1079 458 1098 476 1098 499C1098 522 1079 540 1056 540L457 540L538 702C546 718 543 737 531 749C518 762 499 765 483 757L38 535C24 528 15 513 15 497C15 481 24 466 38 459L483 236C499 228 519 231 532 244Z",
+          "vectScale": 31.5,
+          "vectViewbox": "0 0 1111 1000",
+          "vectCollectionId": "323694ae-d835-48a6-bcce-cd89106894d2"
+        }
+      ]
+    },
+    "nb07": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "id": "zaxy",
+          "vectId": 1198,
+          "colorId": "GR002",
+          "vectDef": "M224 523C235 512 253 509 268 516L414 589L414 50C414 29 431 12 452 12C473 12 490 29 490 49L490 588L635 515C650 508 668 511 680 522C691 534 694 551 687 565L487 965C480 977 467 985 453 985C439 985 426 977 420 964L220 564C212 549 215 531 227 519Z",
+          "vectScale": 31.5,
+          "vectViewbox": "0 0 900 1000",
+          "vectCollectionId": "323694ae-d835-48a6-bcce-cd89106894d2"
+        }
+      ]
+    },
+    "nb08": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "id": "zaxy",
+          "vectId": 1195,
+          "colorId": "GR002",
+          "vectDef": "M582 751C569 739 566 719 574 703L655 541L56 541C33 541 15 522 15 499C15 476 34 457 57 457L656 457L575 295C567 279 570 259 583 246C596 233 616 230 632 238L1077 461C1091 468 1100 482 1100 497C1100 513 1091 527 1077 534L632 756C616 764 597 761 584 748Z",
+          "vectScale": 31.5,
+          "vectViewbox": "0 0 1111 1000",
+          "vectCollectionId": "323694ae-d835-48a6-bcce-cd89106894d2"
+        }
+      ]
+    },
+    "nb09": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "SHIFT",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb10": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "Z",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb11": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "X",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb12": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "C",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb13": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "V",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb14": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "B",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb15": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "N",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb16": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "M",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb17": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": ",",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "<",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb18": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": ".",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": ">",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb19": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "/",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "?",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb20": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "SHF",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb21": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "id": "zaxy",
+          "vectId": 1194,
+          "colorId": "GR002",
+          "vectDef": "M677 476C665 488 648 491 634 483L489 410L489 950C489 970 472 987 452 987C432 987 415 970 415 949L415 409L269 482C255 490 238 487 227 475C215 464 212 446 220 431L420 31C426 18 439 10 453 10C467 10 480 18 487 30L687 430C694 444 691 461 680 472Z",
+          "vectScale": 31.5,
+          "vectViewbox": "0 0 900 1000",
+          "vectCollectionId": "323694ae-d835-48a6-bcce-cd89106894d2"
+        }
+      ]
+    },
+    "nb22": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "END",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb23": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "CAPS",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb24": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "A",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb25": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "S",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb26": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "D",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb27": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "F",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb28": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "G",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb29": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "H",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb30": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "J",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb31": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "K",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb32": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "L",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb33": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": ";",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": ":",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb34": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "'",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "\"",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb35": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "ENTER",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb36": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "TAB",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb37": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "Q",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb38": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "W",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb39": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "E",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb40": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "R",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb41": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "T",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb42": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "Y",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb43": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "U",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb44": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "I",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb45": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "O",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb46": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 7,
+          "y": -2.1,
+          "id": "uZbA",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "P",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": -2.1,
+          "id": "CGCC",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -7,
+          "y": 3,
+          "id": "TW2F",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "XLTW",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 5.8,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb47": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "[",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "{",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb48": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "]",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "}",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb49": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "BRK",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb50": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "ESC",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb51": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "1",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "!",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb52": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "2",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "@",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb53": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "3",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "#",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb54": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "4",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "$",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb55": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "5",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "%",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb56": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "6",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "^",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb57": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "7",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "&",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb58": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "8",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "*",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb59": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "9",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "(",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb60": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "0",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": ")",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb61": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "-",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "_",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb62": {
+      "colorId": "BL044",
+      "layers": [
+        {
+          "x": 6.7,
+          "y": 2.8,
+          "id": "lJ31",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "=",
+          "textFontId": 26
+        },
+        {
+          "x": 6.7,
+          "y": -2.4,
+          "id": "UIl3",
+          "lockX": "left",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "+",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": 2.8,
+          "id": "XRRT",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        },
+        {
+          "x": -6.7,
+          "y": -2.4,
+          "id": "Y2V4",
+          "lockX": "right",
+          "colorId": "GR002",
+          "textSize": 4.6,
+          "textLabel": "",
+          "textFontId": 26
+        }
+      ]
+    },
+    "nb63": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "BACK",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb64": {
+      "colorId": "RD003",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "START",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb65": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "SELECT",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb66": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "OPTION",
+          "textFontId": 25
+        }
+      ]
+    },
+    "nb67": {
+      "colorId": "BL017",
+      "layers": [
+        {
+          "x": 5.4,
+          "id": "yzyM",
+          "lockX": "left",
+          "alignX": "left",
+          "colorId": "GR002",
+          "textSize": 3.3,
+          "textLabel": "HELP",
+          "textFontId": 25
+        }
+      ]
+    }
+  },
+  "keyTemplates": {
+    "nb00": "eGIz",
+    "nb01": "eGIz",
+    "nb02": "eGIz",
+    "nb03": "cPpy",
+    "nb04": "eGIz",
+    "nb05": "eGIz",
+    "nb06": "BmhE",
+    "nb07": "BmhE",
+    "nb08": "BmhE",
+    "nb09": "eGIz",
+    "nb10": "cPpy",
+    "nb11": "cPpy",
+    "nb12": "cPpy",
+    "nb13": "cPpy",
+    "nb14": "cPpy",
+    "nb15": "cPpy",
+    "nb16": "cPpy",
+    "nb17": "VLMW",
+    "nb18": "VLMW",
+    "nb19": "VLMW",
+    "nb20": "eGIz",
+    "nb21": "BmhE",
+    "nb22": "eGIz",
+    "nb23": "eGIz",
+    "nb24": "cPpy",
+    "nb25": "cPpy",
+    "nb26": "cPpy",
+    "nb27": "cPpy",
+    "nb28": "cPpy",
+    "nb29": "cPpy",
+    "nb30": "cPpy",
+    "nb31": "cPpy",
+    "nb32": "cPpy",
+    "nb33": "VLMW",
+    "nb34": "VLMW",
+    "nb35": "eGIz",
+    "nb36": "eGIz",
+    "nb37": "cPpy",
+    "nb38": "cPpy",
+    "nb39": "cPpy",
+    "nb40": "cPpy",
+    "nb41": "cPpy",
+    "nb42": "cPpy",
+    "nb43": "cPpy",
+    "nb44": "cPpy",
+    "nb45": "cPpy",
+    "nb46": "cPpy",
+    "nb47": "VLMW",
+    "nb48": "VLMW",
+    "nb49": "eGIz",
+    "nb50": "eGIz",
+    "nb51": "VLMW",
+    "nb52": "VLMW",
+    "nb53": "VLMW",
+    "nb54": "VLMW",
+    "nb55": "VLMW",
+    "nb56": "VLMW",
+    "nb57": "VLMW",
+    "nb58": "VLMW",
+    "nb59": "VLMW",
+    "nb60": "VLMW",
+    "nb61": "VLMW",
+    "nb62": "VLMW",
+    "nb63": "eGIz",
+    "nb64": "eGIz",
+    "nb65": "eGIz",
+    "nb66": "eGIz",
+    "nb67": "eGIz"
+  },
+  "designUrl": "kam-default"
+}

@@ -1,0 +1,25 @@
+partdown 2
+part "Modifier keycaps" {
+  material "ABS"
+  color "#2fa3b3"
+  bought
+  // rough: stand-in for standard keycaps on MX-size switches
+  sketch plan on xy(-1) {
+    k0 = rect(22.762, 18, center: [-130.969, 9.525], corner: 1.5)
+    k1 = rect(22.762, 18, center: [-107.156, 9.525], corner: 1.5)
+    k2 = rect(22.762, 18, center: [-83.344, 9.525], corner: 1.5)
+    k3 = rect(18, 18, center: [57.15, 9.525], corner: 1.5)
+    k4 = rect(18, 18, center: [76.2, 9.525], corner: 1.5)
+    k5 = rect(37.05, 18, center: [-123.825, 28.575], corner: 1.5)
+    k6 = rect(18, 18, center: [95.25, 28.575], corner: 1.5)
+    k7 = rect(18, 18, center: [133.35, 28.575], corner: 1.5)
+    k8 = rect(32.288, 18, center: [-126.206, 47.625], corner: 1.5)
+    k9 = rect(27.525, 18, center: [-128.588, 66.675], corner: 1.5)
+    k10 = rect(27.525, 18, center: [128.587, 66.675], corner: 1.5)
+    k11 = rect(18, 18, center: [-133.35, 85.725], corner: 1.5)
+    k12 = rect(37.05, 18, center: [123.825, 85.725], corner: 1.5)
+  }
+  // Keycap bodies, narrower at the top
+  caps = extrude(plan, 9.5, draft: 11 deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

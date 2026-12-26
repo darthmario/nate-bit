@@ -1,0 +1,11 @@
+partdown 2
+part "Program lights" {
+  material "ABS"
+  color "#8e2620"
+  bought
+  // Eight 5 mm red LEDs on the keyboard board, shown unlit. Programs switch them on and off
+  sketch plan on xy(-5) { lights = repeat(circle(d: 5), at: [[-118, 116], [-104, 116], [-90, 116], [-76, 116], [-62, 116], [-48, 116], [-34, 116], [-20, 116]]) }
+  lights = extrude(plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

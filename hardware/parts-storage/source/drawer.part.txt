@@ -1,0 +1,87 @@
+partdown 3
+part "Drawer" {
+  material "PLA"
+  color "#24406e"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+
+  param clear = 27.5 mm in 20..90 mm "Height of its bay"
+  param across: count = 4 in 2..4 "Grid cells across"
+  param deep: count = 4 in 1..5 "Grid cells deep"
+  param wall = 1.6 mm in 1.2..3 mm "Wall"
+  param slack = 0.8 mm in 0.3..1 mm "Gap above the drawer"
+
+  let cell = 42 mm
+  let body_w = across * cell + 0.4 mm + 2 * wall
+  let grid_d = deep * cell + 0.4 mm
+  let body_d = grid_d + wall
+  let tail = 18 mm
+  let full_h = clear - slack
+  let low_h = max(14 mm, clear * 0.5)
+  let panel_w = body_w + 4.8 mm
+  let panel_h = clear + 3 mm - 0.6 mm
+  let mid = [0, 0.2 mm + deep * cell / 2]
+
+  // The floor, thick enough to hold the grid sockets.
+  sketch floor_plan on xy {
+    tray = rect(body_w, body_d, center: [0, body_d / 2])
+    tail_a = rect(5 mm, tail + 4 mm, center: [body_w / 2 - 2.5 mm, body_d + tail / 2 - 2 mm])
+    outline = tray + tail_a + mirror(tail_a, across: y)
+  }
+  tray = extrude(floor_plan, 5.4 mm)
+
+  // Sides are low in the middle, so the bins are easy to reach.
+  // why: the tails at the back stay inside the cabinet, so the last row of bins comes clear of it.
+  sketch side_plan on yz(body_w / 2 - wall) { side = polygon([[-1 mm, 0], [body_d + tail, 0], [body_d + tail, full_h], [body_d - 6 mm, full_h], [body_d - 6 mm - (full_h - low_h), low_h], [full_h - low_h, low_h], [0, full_h], [-1 mm, full_h]]) }
+  right_side = extrude(side_plan, wall)
+  left_side = mirror(right_side, across: yz)
+
+  sketch back_plan on xy { back = rect(body_w, wall, center: [0, body_d - wall / 2]) }
+  back_wall = extrude(back_plan, low_h)
+
+  // The front panel covers the rails around its bay.
+  sketch panel_plan on xz { panel = rect(panel_w, panel_h, center: [0, panel_h / 2], corner: 1.5 mm) }
+  panel = extrude(panel_plan, 2.4 mm)
+
+  // Pull with a lip to hook a finger over. Its slanted underside prints without supports.
+  let pull_z = panel_h / 2 + 7 mm
+  sketch pull_plan on yz { pull = polygon([[-1 mm, pull_z], [-11.5 mm, pull_z], [-12.7 mm, pull_z + 2.2 mm], [-15 mm, pull_z + 2.2 mm], [-15 mm, pull_z - 3 mm], [-1 mm, pull_z - 17 mm]]) }
+  pull = extrude(pull_plan, 46 mm, both: true)
+
+  // Shallow recesses for 12 mm label tape or a strip of paper.
+  sketch label_plan on xz(2.4 mm) {
+    label_a = rect(54 mm, 13 mm, center: [56 mm, panel_h / 2], corner: 1 mm)
+    labels = label_a + mirror(label_a, across: y)
+  }
+  labels = cut(label_plan, depth: 0.6 mm)
+
+  // Gridfinity sockets, in three steps from the top down.
+  sketch socket_top on xy(5.4 mm) { cells = repeat(rect(41.5 mm, 41.5 mm, corner: 3.75 mm), at: grid(center: mid, count: [across, deep], step: [cell, cell])) }
+  socket_upper = cut(socket_top, depth: 1.9 mm, draft: 45 deg)
+  sketch socket_mid on xy(3.5 mm) { cells = repeat(rect(37.7 mm, 37.7 mm, corner: 1.85 mm), at: grid(center: mid, count: [across, deep], step: [cell, cell])) }
+  socket_middle = cut(socket_mid, depth: 1.8 mm)
+  sketch socket_low on xy(1.7 mm) { cells = repeat(rect(37.7 mm, 37.7 mm, corner: 1.85 mm), at: grid(center: mid, count: [across, deep], step: [cell, cell])) }
+  socket_lower = cut(socket_low, depth: 0.7 mm, draft: 45 deg)
+
+  // Round windows save plastic and let you push a bin up from below.
+  let x0 = 0 mm - (across - 1) * cell / 2
+  let y0 = 0.2 mm + cell / 2
+  window_a = hole(tray.bottom, at: [[x0, 0 mm - y0], [x0, 0 mm - y0 - 2 * cell]], d: 28 mm)
+  window_b = hole(tray.bottom, at: [[x0 + 2 * cell, 0 mm - y0], [x0 + 2 * cell, 0 mm - y0 - 2 * cell]], d: 28 mm)
+  window_c = hole(tray.bottom, at: [[x0 + cell, 0 mm - y0], [x0 + cell, 0 mm - y0 - 2 * cell], [x0 + 3 * cell, 0 mm - y0], [x0 + 3 * cell, 0 mm - y0 - 2 * cell]], d: 28 mm)
+  window_d = hole(tray.bottom, at: grid(center: [0, 0 mm - y0 - 2 * cell], count: [4, 2], step: [cell, 2 * cell]), d: 28 mm)
+
+  // why: the cabinet's stops ride in these grooves and catch the solid last 20 mm.
+  sketch groove_plan on xy(1.3 mm) {
+    groove_a = rect(2.6 mm, body_d - 2.5 mm, center: [body_w / 2 - 2.3 mm, (body_d - 2 mm) / 2 + 0.25 mm])
+    grooves = groove_a + mirror(groove_a, across: y)
+  }
+  grooves = cut(groove_plan, depth: 1.3 mm)
+
+  frame print_bed = place(tray.bottom, at: [0, 0 mm - body_d / 2])
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame cells_a = axis(window_a, at: tray.bottom, x: [1, 0, 0])
+  frame cells_b = axis(window_b, at: tray.bottom, x: [1, 0, 0])
+  frame cells_c = axis(window_c, at: tray.bottom, x: [1, 0, 0])
+  frame cells_d = axis(window_d, at: tray.bottom, x: [1, 0, 0])
+}

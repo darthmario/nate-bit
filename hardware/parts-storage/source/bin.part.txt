@@ -1,0 +1,49 @@
+partdown 3
+part "Bin" {
+  material "PLA"
+  color "#2f9c95"
+  made by print(walls: 2, infill: 10)
+  or made by print(walls: 2, infill: 10), material "PETG"
+
+  param nx: count = 1 in 1..4 "Cells wide"
+  param ny: count = 1 in 1..4 "Cells deep"
+  param units: count = 3 in 2..12 "Height in 7 mm units"
+  param lanes: count = 1 in 1..4 "Lanes side by side"
+  param wall = 1.2 mm in 0.8..2.4 mm "Wall"
+  param ledge = 10 mm in 6..14 mm "Label shelf"
+
+  let cell = 42 mm
+  let w = nx * cell - 0.5 mm
+  let d = ny * cell - 0.5 mm
+  let h = units * 7 mm
+  let floor_z = 5.75 mm
+  let mid = [(nx - 1) * cell / 2, (ny - 1) * cell / 2]
+  let lane_w = (w - 2 * wall - (lanes - 1) * wall) / lanes
+
+  // The box itself.
+  sketch box_plan on xy(4.75 mm) { outline = rect(w, d, center: mid, corner: 3.75 mm) }
+  box = extrude(box_plan, h - 4.75 mm)
+
+  // Gridfinity feet, one per cell, in three steps from the top down.
+  sketch foot_top on xy(4.75 mm) { feet = repeat(rect(41.5 mm, 41.5 mm, corner: 3.75 mm), at: grid(center: mid, count: [nx, ny], step: [cell, cell])) }
+  foot_upper = extrude(foot_top, 2.15 mm, down: true, draft: 45 deg)
+  sketch foot_mid on xy(2.6 mm) { feet = repeat(rect(37.2 mm, 37.2 mm, corner: 1.6 mm), at: grid(center: mid, count: [nx, ny], step: [cell, cell])) }
+  foot_middle = extrude(foot_mid, 1.8 mm, down: true)
+  sketch foot_low on xy(0.8 mm) { feet = repeat(rect(37.2 mm, 37.2 mm, corner: 1.6 mm), at: grid(center: mid, count: [nx, ny], step: [cell, cell])) }
+  foot_lower = extrude(foot_low, 0.8 mm, down: true, draft: 45 deg)
+
+  // The space inside, split into lanes.
+  sketch space_plan on xy(h) { lane_row = repeat(rect(lane_w, d - 2 * wall, corner: 2.5 mm), at: grid(center: mid, count: [lanes, 1], step: [lane_w + wall, d])) }
+  space = cut(space_plan, depth: h - floor_z)
+
+  // Rounded floor edges make small parts easy to scoop out.
+  scoop = fillet(edges(space.floor, space.walls), 2.4 mm)
+
+  // A label shelf at the back. It slants underneath, so it prints without supports.
+  let back_y = mid[1] + d / 2
+  sketch ledge_plan on yz(mid[0]) { ledge = polygon([[back_y - 0.6 mm, h], [back_y - wall - ledge, h], [back_y - wall - ledge, h - 0.8 mm], [back_y - 0.6 mm, h - 1.4 mm - ledge]]) }
+  label_shelf = extrude(ledge_plan, w - 2 * wall + 0.4 mm, both: true)
+
+  frame print_bed = place(foot_lower.end.near([0, 0, 0]), at: [0, 0])
+  frame foot = place(origin: [0, 0, -1 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,118 @@
+partdown 2
+part "Tray" {
+  material "PETG"
+  color "#d9d8d2"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param half: count = 0 in 0..1 "0 left half, 1 right half"
+  param width: length = 316 "Width"
+  param depth: length = 208 "Depth"
+  param wall: length = 3 in 2.4..4 "Wall"
+  param tilt: angle = 6 in 4..8 "Keyboard slope"
+  param front_height: length = 22 in 22..30 "Height at the front edge"
+  let oy = 13 * cos(tilt)
+  let oz = front_height + 13 * sin(tilt)
+  // Height of the sloped rim at a distance y from the front
+  let rim_at = formula(y, is: oz + (y - oy) * tan(tilt) - 3 / cos(tilt))
+
+  // Side profile: low at the front, rising with the keyboard
+  sketch profile on yz { side = polygon([[0, 0], [depth, 0], [depth, rim_at(depth)], [0, rim_at(0)]]) }
+  block = extrude(profile, width, both: true)
+  // Rounded corners all round
+  sketch plan on xy { outline = rect(width, depth, center: [0, depth / 2], corner: 6) }
+  corners = cut(plan, outside: true)
+  foot_edge = chamfer(edges(block.side(side.edge[0])), 1.5)
+  hollow = shell(open: block.side(side.edge[2]), wall: wall)
+
+  // Screw columns under the keyboard, square to its slope
+  frame seat_plane = place(origin: [0, oy + 13.6 * sin(tilt), oz - 13.6 * cos(tilt)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
+  sketch column_plan on seat_plane {
+    columns = repeat(circle(d: 10), at: [[-140, -5.5], [-54, -5.5], [32, -5.5], [48, -5.5], [140, -5.5], [-140, 100.9], [-54, 100.9], [32, 100.9], [48, 100.9], [140, 100.9], [-140, 134], [-54, 134], [32, 134], [48, 134], [140, 134]])
+    webs = repeat(rect(10, 7, center: [0, -9]), at: [[-140, 0], [-54, 0], [32, 0], [48, 0], [140, 0]])
+  }
+  columns = extrude(column_plan, 45, down: true)
+  // Posts that hold the middle of the board up when keys are bashed
+  frame post_plane = place(origin: [0, oy + 13.7 * sin(tilt), oz - 13.7 * cos(tilt)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
+  sketch post_plan on post_plane { posts = repeat(rect(16, 6, corner: 2.9), at: grid(center: [0, 57.15], count: [4, 2], step: [66, 38.1])) }
+  posts = extrude(post_plan, 45, down: true)
+  // Columns that take the hood screws
+  sketch hood_column_plan on xy(0) { columns = repeat(circle(d: 10), at: [[-149.5, 156.5], [149.5, 156.5], [-149.5, 198], [149.5, 198], [-14, 158], [14, 158]]) + repeat(rect(8, 10), at: [[-152.5, 156.5], [152.5, 156.5], [-152.5, 198], [152.5, 198]]) }
+  hood_columns = extrude(hood_column_plan, 30)
+  // Posts for the main board
+  sketch board_post_plan on xy(0) { posts = repeat(circle(d: 8), at: [[-112, 160], [112, 160], [-112, 196], [112, 196], [-40, 160], [40, 160], [-40, 196], [40, 196]]) }
+  board_posts = extrude(board_post_plan, 8)
+  // Bosses for the screws that hold the feet
+  sketch foot_boss_plan on xy(0) { bosses = repeat(circle(d: 9), at: [[-127, 33], [-83, 33], [83, 33], [127, 33], [-127, 177], [-83, 177], [83, 177], [127, 177]]) }
+  foot_bosses = extrude(foot_boss_plan, 7.7)
+  // Thicker floor over the feet
+  sketch pad_plan on xy(1) { pads = repeat(rect(72, 22, corner: 4), at: [[-105, 33], [105, 33], [-105, 177], [105, 177]]) }
+  foot_pads = extrude(pad_plan, 4.6)
+  // why: floor ribs. Without them the floor broke in a test with a hard slap on the keys
+  sketch long_rib_plan on yz { rib = polygon([[2, 1], [147.5, 1], [147.5, 18.9], [20, 6.3], [2, 4.4]]) }
+  long_rib = extrude(long_rib_plan, 4, both: true)
+  long_ribs = repeat(long_rib, at: [[0, 0, 0], [-99, 0, 0], [-33, 0, 0], [33, 0, 0], [99, 0, 0]])
+  sketch cross_rib_plan on xy(1) { ribs = repeat(rect(312, 4), at: [[0, 52.3]]) }
+  cross_rib = extrude(cross_rib_plan, 8.6)
+  sketch cross_rib_plan_2 on xy(1) { ribs = repeat(rect(312, 3), at: [[0, 90.1]]) }
+  cross_rib_2 = extrude(cross_rib_plan_2, 12.4)
+  sketch cross_rib_plan_3 on xy(1) { ribs = rect(312, 3, center: [0, 114.5]) }
+  cross_rib_3 = extrude(cross_rib_plan_3, 14.8)
+  sketch cross_rib_plan_4 on xy(1) { ribs = rect(312, 3, center: [0, 148.5]) }
+  cross_rib_4 = extrude(cross_rib_plan_4, 18)
+  // Rib where the two halves bolt together
+  sketch rib_plan on yz { rib = polygon([[20, 1], [203, 1], [203, 6], [150.5, 6], [150.5, 19], [137, 18.5], [20, 6.3]]) }
+  seam_rib = extrude(rib_plan, 6, both: true)
+  // Slots that hold the back panel
+  sketch rail_plan on xy(1) {
+    right_rail = polygon([[93, 200.2], [102, 200.2], [102, 206], [97.6, 206], [97.6, 202.7], [93, 202.7]])
+    rails = right_rail + mirror(right_rail, across: y)
+  }
+  rails = extrude(rail_plan, 34)
+  underside = cut(below: xy(0))
+
+  // Screw holes, open from below
+  frame screw_plane = place(origin: [0, oy + 13.5 * sin(tilt), oz - 13.5 * cos(tilt)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
+  sketch screw_plan on screw_plane { holes = repeat(circle(d: 3.4), at: [[-140, -5.5], [-54, -5.5], [32, -5.5], [48, -5.5], [140, -5.5], [-140, 100.9], [-54, 100.9], [32, 100.9], [48, 100.9], [140, 100.9], [-140, 134], [-54, 134], [32, 134], [48, 134], [140, 134]]) }
+  screw_holes = cut(screw_plan, depth: 60)
+  frame head_plane = place(origin: [0, oy + 17.2 * sin(tilt), oz - 17.2 * cos(tilt)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
+  sketch head_plan on head_plane { holes = repeat(circle(d: 6.4), at: [[-140, -5.5], [-54, -5.5], [32, -5.5], [48, -5.5], [140, -5.5], [-140, 100.9], [-54, 100.9], [32, 100.9], [48, 100.9], [140, 100.9], [-140, 134], [-54, 134], [32, 134], [48, 134], [140, 134]]) }
+  screw_heads = cut(head_plan, depth: 60)
+  sketch hood_screw_plan on xy(31) { holes = repeat(circle(d: 3.4), at: [[-149.5, 156.5], [149.5, 156.5], [-149.5, 198], [149.5, 198], [-14, 158], [14, 158]]) }
+  hood_screws = cut(hood_screw_plan, depth: 40)
+  sketch hood_head_plan on xy(26) { holes = repeat(circle(d: 6.4), at: [[-149.5, 156.5], [149.5, 156.5], [-149.5, 198], [149.5, 198], [-14, 158], [14, 158]]) }
+  hood_heads = cut(hood_head_plan, depth: 30)
+  // Heat-set inserts for the main board
+  sketch insert_plan on xy(8) { holes = repeat(circle(d: 4), at: [[-112, 160], [112, 160], [-112, 196], [112, 196], [-40, 160], [40, 160], [-40, 196], [40, 196]]) }
+  board_inserts = cut(insert_plan, depth: 6)
+  // Bolts through the seam rib
+  sketch bolt_plan on yz { holes = repeat(circle(d: 3.4), at: [[75, 7.6], [122, 10], [141.5, 12]]) }
+  seam_bolts = cut(bolt_plan, depth: 9, both: true)
+
+  // Window for the swappable back panel
+  sketch window_plan on xz(-204) { window = rect(184, 60, center: [0, 38]) }
+  back_window = cut(window_plan, depth: 6)
+  // Controller ports, one player on each side
+  sketch port_plan on yz(159) {
+    port = polygon([[169.4, 17], [185.2, 17], [186.7, 27], [167.9, 27]], corner: 2)
+    screws = repeat(circle(d: 3.2), at: [[164.8, 22], [189.8, 22]])
+  }
+  right_port = cut(port_plan, depth: 6)
+  left_port = mirror(right_port, across: yz)
+  // Shallow groove all round for the red pinstripe
+  sketch stripe_plan on xy(7.4) { band = rect(width + 2, depth + 2, center: [0, depth / 2]) - rect(width - 1.2, depth - 1.2, center: [0, depth / 2], corner: 5.4) }
+  stripe_groove = cut(stripe_plan, depth: 2.4)
+  // Cooling slots under the main board
+  sketch slot_plan on xy { slots = repeat(slot(from: [0, 166], to: [0, 184], width: 2.4), at: row(from: [47, 0], to: [67, 0], count: 5)) + repeat(slot(from: [0, 166], to: [0, 184], width: 2.4), at: row(from: [-67, 0], to: [-47, 0], count: 5)) + repeat(slot(from: [0, 166], to: [0, 184], width: 2.4), at: row(from: [9, 0], to: [33, 0], count: 5)) + repeat(slot(from: [0, 166], to: [0, 184], width: 2.4), at: row(from: [-33, 0], to: [-9, 0], count: 5)) }
+  floor_slots = cut(slot_plan)
+  // Shallow seats for the soft feet
+  sketch feet_plan on xy(1.2) { feet = repeat(rect(62.4, 12.4, corner: 6), at: [[-105, 33], [105, 33], [-105, 177], [105, 177]]) }
+  feet_seats = cut(feet_plan, depth: 3)
+  sketch foot_screw_plan on xy(6.6) { holes = repeat(circle(d: 4), at: [[-127, 33], [-83, 33], [83, 33], [127, 33], [-127, 177], [-83, 177], [83, 177], [127, 177]]) }
+  foot_inserts = cut(foot_screw_plan, depth: 8)
+
+  // Two halves, so each fits a 220 mm bed
+  halves = split(by: yz(0), half: half)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck = place(origin: [0, oy + 0 * sin(tilt), oz - 0 * cos(tilt)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

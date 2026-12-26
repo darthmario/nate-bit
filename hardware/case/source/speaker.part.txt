@@ -1,0 +1,13 @@
+partdown 2
+part "Speaker" {
+  material "1018 steel"
+  color "#6f7276"
+  bought
+  // rough: a common 40 mm round speaker, up to 18 mm deep
+  sketch rim_plan on xy(37.2) { rim = circle(d: 40, center: [-100, 179]) }
+  rim = extrude(rim_plan, 3.2)
+  sketch magnet_plan on xy(22) { magnet = circle(d: 24, center: [-100, 179]) }
+  magnet = extrude(magnet_plan, 16)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

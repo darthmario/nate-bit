@@ -1,0 +1,77 @@
+partdown 3
+part "Cabinet" {
+  material "PLA"
+  color "#d5d4cd"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+
+  param bays: count = 3 in 1..5 "Drawers in this cabinet"
+  param clear = 27.5 mm in 20..90 mm "Height inside each bay"
+  param inner_w = 172.4 mm in 90..190 mm "Width inside"
+  param inner_d = 188.5 mm in 60..230 mm "Depth inside"
+  param wall = 2 mm in 1.6..4 mm "Side wall"
+  param back = 1.6 mm in 1.2..4 mm "Back wall"
+  param slide_gap = 0.3 mm in 0.15..0.5 mm "Gap in the stacking slides"
+
+  let rail_h = 3 mm
+  let rail_w = 5.5 mm
+  let base_h = 5 mm
+  let skin = 1.6 mm
+  let pitch = clear + rail_h
+  let height = base_h + bays * pitch
+  let width = inner_w + 2 * wall
+  let track_x = 62 mm
+
+  // The outside of the cabinet, open side at y = 0.
+  sketch outline_plan on xz(0 mm - inner_d - back) { outline = rect(width, height, center: [0, height / 2], corner: 3 mm) }
+  body = extrude(outline_plan, inner_d + back)
+
+  // The middle is open from top to bottom, so only side rails carry the drawers.
+  sketch middle_plan on xz { middle = rect(inner_w - 2 * rail_w, height - base_h - skin, center: [0, (height + base_h - skin) / 2]) }
+  middle = cut(middle_plan, depth: inner_d)
+
+  // The floor is thin between the two stacking tracks, to save plastic.
+  sketch floor_plan on xz { thin = rect(2 * track_x - 24 mm, base_h, center: [0, skin + base_h / 2]) }
+  thin_floor = cut(floor_plan, depth: inner_d)
+
+  // One full-width bay for each drawer.
+  sketch bays_plan on xz { bay_row = repeat(rect(inner_w, clear, center: [0, base_h + clear / 2]), at: grid(center: [0, (bays - 1) * pitch / 2], count: [1, bays], step: [pitch, pitch])) }
+  bay_space = cut(bays_plan, depth: inner_d)
+
+  // why: extra headroom at the mouth lets a drawer lift over its stop.
+  sketch mouth_plan on xz { mouth_row = repeat(rect(inner_w, clear + 1 mm, center: [0, base_h + clear / 2 + 0.5 mm]), at: grid(center: [0, (bays - 1) * pitch / 2], count: [1, bays], step: [pitch, pitch])) }
+  mouth = cut(mouth_plan, depth: 18 mm)
+
+  // Small stops on the rails that keep a drawer from sliding right out.
+  sketch stop_plan on yz(83.5 mm - 0.8 mm) { stops = repeat(polygon([[2.6 mm, base_h - 0.5 mm], [2.6 mm, base_h], [3.5 mm, base_h + 0.9 mm], [4.5 mm, base_h + 0.9 mm], [4.5 mm, base_h - 0.5 mm]]), at: grid(center: [0, (bays - 1) * pitch / 2], count: [1, bays], step: [pitch, pitch])) }
+  right_stops = extrude(stop_plan, 1.6 mm)
+  left_stops = mirror(right_stops, across: yz)
+
+  // Dovetail tracks on the roof, for the cabinet above.
+  sketch track_plan on xz(0 mm - inner_d - back) { tracks = polygon([[track_x - 4 mm, height - 1 mm], [track_x + 4 mm, height - 1 mm], [track_x + 4 mm, height], [track_x + 6 mm, height + 2.8 mm], [track_x - 6 mm, height + 2.8 mm], [track_x - 4 mm, height]])
+    both = tracks + mirror(tracks, across: y) }
+  roof_tracks = extrude(track_plan, inner_d + back - 8 mm)
+
+  // Matching slots underneath, closed at the front so the front stays clean.
+  let g = slide_gap
+  sketch slot_plan on xz(-7.7 mm) { slots = polygon([[track_x - 4 mm - g, -1 mm], [track_x + 4 mm + g, -1 mm], [track_x + 4 mm + g, 0], [track_x + 6.2 mm + g, 3.1 mm], [track_x - 6.2 mm - g, 3.1 mm], [track_x - 4 mm - g, 0]])
+    both = slots + mirror(slots, across: y) }
+  base_slots = cut(slot_plan, depth: inner_d + back - 7.7 mm)
+
+  // Screw holes, so the bottom cabinet can be fixed to the shelf and won't tip with heavy drawers open.
+  shelf_screws = hole(body.bottom, at: grid(center: [0, 0 mm - inner_d / 2], count: [2, 2], step: [70 mm, 110 mm]), d: 4.5 mm, depth: 3 mm)
+
+  // Honeycomb sides save plastic and let you see what's inside.
+  let hex = clear - 10 mm
+  let hex_step = hex * 1.155 + 5 mm
+  let hexes = floor((inner_d - 32 mm + 5 mm) / hex_step)
+  sketch side_plan on yz { comb = repeat(ngon(6, across: hex, center: [0, 0]), at: grid(center: [inner_d / 2 + 4 mm, base_h + clear / 2 + (bays - 1) * pitch / 2], count: [hexes, bays], step: [hex_step, pitch])) }
+  side_comb = cut(side_plan)
+
+  frame print_bed = place(body.back, at: [0, height / 2])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame roof = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame bay_1 = place(origin: [0, 0, base_h], z: [0, -1, 0], x: [1, 0, 0])
+  frame bay_2 = place(origin: [0, 0, base_h + pitch], z: [0, -1, 0], x: [1, 0, 0])
+  frame bay_3 = place(origin: [0, 0, base_h + 2 * pitch], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -20,7 +20,7 @@ designed first for a young kid to play games on and, later, to learn to program 
 | `emulator` | Desktop build of the same code using SDL, for testing without hardware |
 | `rom-drive` | Programs and games that ship on the built-in `ROM:` drive |
 | `tests` | `.BAS` test programs with expected output |
-| `hardware` | Schematics, PCB and case files |
+| [`hardware`](hardware) | Case, keycaps and parts storage. Circuit boards will go here too |
 | `docs` | Design documents |
 
 ## Status

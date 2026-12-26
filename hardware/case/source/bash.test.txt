@@ -1,0 +1,65 @@
+{
+ "title": "Check bashing",
+ "format": "2.127",
+ "target": 2,
+ "maxDeflection_mm": 4,
+ "body": "tray_left",
+ "dependsOn": [
+  "feet",
+  "tray_right"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "drxh4gv2166136261:1ugzm,25itz,2eat5,3dyba,5gjkq,5m1lo,62ece,9a5l5,cie9w 6vwtm r0v4s 0.0131 12500 127.3 0 105 -0.9,cs47c,de69b,ew7kc,fbzql,gkhcv,gnus4,l53rs,nblem,ojlhd,rvfg0 k9vx8 s2frj 0.231 1340000 0 79 104 20.4,ryhdy,tjjem,wklvu,ym16s",
+  "touchedWhenRun": [1,1,1,0,0],
+  "ranOn": "drxh4gv2166136261z 929498948 344675337 [0,0,1] 2894569582 10"
+ },
+ "partBox": [
+  [-158,0,0],
+  [0,208,40.85]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Front foot",
+   "faces": [
+    "feet_seats flat [0,0,-1] from [-136.2,26.8,1.2] to [-73.8,39.2,1.2] 0t7z-m3x4-93-5e03-@qglu"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Back foot",
+   "faces": [
+    "feet_seats flat [0,0,-1] from [-136.2,170.8,1.2] to [-73.8,183.2,1.2] 0t7z-o4ff-93-lb1p-@qglu"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Other half",
+   "faces": [
+    "halves flat [1,0,0] from [0,0,0] to [0,208,19.3] 0t7z-lpm3-54-@zqma"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Slap",
+   "faces": [
+    "posts flat [0,-0.1,0.99] from [-107,49.27,13.4] to [-91,55.24,14.03] 0t7z-lbb2-93-udvc-9nxz-@2lna"
+   ],
+   "newtons": [0,0,-150],
+   "supports": false
+  },
+  {
+   "name": "Slap two",
+   "faces": [
+    "posts flat [0,-0.1,0.99] from [-107,87.16,17.39] to [-91,93.13,18.01] 0t7z-kr0e-93-pasx-tvti-@2lna"
+   ],
+   "newtons": [0,0,-150],
+   "supports": false
+  }
+ ]
+}
