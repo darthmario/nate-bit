@@ -1,0 +1,14 @@
+Quantity,Part,Part number,Goes at
+68,"MX-style switch, light linear, 5-pin (PCB mount)",any brand,SW1 SW2 SW3 SW4 SW5 SW6 SW7 SW8 SW9 SW10 SW11 SW12 SW13 SW14 SW15 SW16 SW17 SW18 SW19 SW20 SW21 SW22 SW23 SW24 SW25 SW26 SW27 SW28 SW29 SW30 SW31 SW32 SW33 SW34 SW35 SW36 SW37 SW38 SW39 SW40 SW41 SW42 SW43 SW44 SW45 SW46 SW47 SW48 SW49 SW50 SW51 SW52 SW53 SW54 SW55 SW56 SW57 SW58 SW59 SW60 SW61 SW62 SW63 SW64 SW65 SW66 SW67 SW68
+68,"Diode 1N4148, DO-35, through-hole",1N4148,D1 D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19 D20 D21 D22 D23 D24 D25 D26 D27 D28 D29 D30 D31 D32 D33 D34 D35 D36 D37 D38 D39 D40 D41 D42 D43 D44 D45 D46 D47 D48 D49 D50 D51 D52 D53 D54 D55 D56 D57 D58 D59 D60 D61 D62 D63 D64 D65 D66 D67 D68
+3,"Screw-in PCB-mount stabilizer, 2u (SHIFT, ENTER, BACKSPACE)",Cherry-style,ST1 ST2 ST3
+1,"Screw-in PCB-mount stabilizer, 6.25u (space bar)",Cherry-style,ST4
+9,"LED, red, 5 mm, with a 5 mm tall spacer",any brand,D101 D102 D103 D104 D105 D106 D107 D108 D109
+9,"Resistor 330 ohm, 1/4 W, 6.3 mm body",,R1 R2 R3 R4 R5 R6 R7 R8 R9
+3,"Shift register, DIP-16 (HC, not HCT or LS)",SN74HC595N,U1 U2 U3
+1,"Shift register, DIP-16 (HC, not HCT or LS)",SN74HC165N,U4
+4,"Ceramic capacitor 100 nF, 5 mm lead spacing",,C1 C2 C3 C4
+1,"Ceramic capacitor 10 uF, 10 V or more, 5 mm lead spacing, under 8 mm tall",,C5
+7,"Resistor 10k, 1/4 W, 6.3 mm body",,R10 R11 R12 R13 R14 R15 R16
+1,"Resistor 100 ohm, 1/4 W, 6.3 mm body",,R17
+1,"JST XH 6-pin side-entry header, 2.5 mm",S6B-XH-A,J1
