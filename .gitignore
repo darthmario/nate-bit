@@ -8,3 +8,7 @@ build/
 __pycache__/
 *.kicad_prl
 *-backups/
+# Obsidian: share the link settings, keep each person's layout to themselves
+.obsidian/*
+!.obsidian/app.json
+.trash/
