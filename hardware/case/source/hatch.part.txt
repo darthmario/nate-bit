@@ -1,0 +1,27 @@
+partdown 2
+part "Nameplate" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 20, multicolor: true, piece: "nameplate")
+  param width: length = 114 "Width"
+  param length: length = 52 "Front to back"
+  param height: length = 7 "Height"
+  // A black control panel that covers the seam in the hood
+  sketch plan on xy { outline = rect(width, length, corner: 5) }
+  block = extrude(plan, height, draft: 12 deg)
+  soft_top = chamfer(edges(block.top, block.sides), 0.8)
+  hollow = shell(open: block.bottom, wall: 2.4)
+  sketch boss_plan on xy { bosses = repeat(circle(d: 9), at: grid(center: [0, 0], count: [2, 2], step: [90, 34])) }
+  bosses = extrude(boss_plan, height - 1.5)
+  sketch insert_plan on xy(5.8) { holes = repeat(circle(d: 4), at: grid(center: [0, 0], count: [2, 2], step: [90, 34])) }
+  inserts = cut(insert_plan, depth: 7)
+  // Opening for the disc, which is held in from below
+  disc_hole = hole(block.top, at: [24, 0], d: 40.5)
+  // Lettering, filled with silver and red plastic
+  sketch name_plan on xy(height) { name = text("NATE-BIT", height: 7.4, font: bold, at: [-26.5, 0.5], align: center) }
+  name = cut(name_plan, depth: 0.6)
+  sketch small_plan on xy(height) { small = text("HOME COMPUTER", height: 3.6, font: bold, at: [-26.5, -8.5], align: center) }
+  small = cut(small_plan, depth: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, height], z: [0, 0, 1])
+}

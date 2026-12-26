@@ -1,0 +1,74 @@
+partdown 2
+part "Hood" {
+  material "PETG"
+  color "#d9d8d2"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param half: count = 0 in 0..1 "0 left half, 1 right half"
+  param width: length = 316 "Width"
+  param depth: length = 208 "Depth"
+  param top: length = 50 in 48..60 "Height of the top"
+  param wall: length = 3 in 2.4..4 "Wall"
+  param tilt: angle = 6 in 4..8 "Keyboard slope"
+  param front_height: length = 22 in 22..30 "Height at the front edge"
+  let oy = 13 * cos(tilt)
+  let oz = front_height + 13 * sin(tilt)
+  // Height of the sloped rim at a distance y from the front
+  let rim_at = formula(y, is: oz + (y - oy) * tan(tilt) - 3 / cos(tilt))
+  // A point v up the keyboard slope and h above the bezel
+  let on_deck = formula(v, h, is: [oy + v * cos(tilt) - h * sin(tilt), oz + v * sin(tilt) + h * cos(tilt)])
+  let step_foot = on_deck(130.2, 0)
+
+  // Side profile: a leaning riser behind the keys and a flat top
+  sketch profile on yz { side = polygon([on_deck(130.2, -3), step_foot, [step_foot[0] + (top - step_foot[1]) * tan(25 deg), top], [depth, top], [depth, rim_at(depth)]]) }
+  block = extrude(profile, width, both: true)
+  sketch plan on xy { outline = rect(width, depth, center: [0, depth / 2], corner: 6) }
+  corners = cut(plan, outside: true)
+  top_edge = chamfer(edges(block.side(side.edge[2])), 2)
+  hollow = shell(open: block.side(side.edge[4]), wall: wall)
+  // Thicker top where the slots weaken it
+  sketch thick_plan on xy(top - 5.6) { pads = rect(92, 50, center: [-99.5, 177.5]) + rect(92, 50, center: [99.5, 177.5]) }
+  thick_top = extrude(thick_plan, 3.1)
+  // Slots: sound on the left, warm air on the right. Too narrow for fingers
+  sketch slot_plan on xy(top) {
+    short = slot(from: [0, 168.7], to: [0, 179.3], width: 2.4) + slot(from: [0, 187.7], to: [0, 198.3], width: 2.4)
+    right_slots = repeat(short, at: row(from: [61, 0], to: [138, 0], count: 12))
+    slots = right_slots + mirror(right_slots, across: y)
+  }
+  slots = cut(slot_plan, depth: wall + 4)
+  // Fine ribbing across the top
+  sketch fine_plan on xy(top) {
+    right_lines = repeat(slot(from: [0, 163.5], to: [0, 202.5], width: 1.4), at: row(from: [61, 0], to: [138, 0], count: 23))
+    lines = right_lines + mirror(right_lines, across: y)
+  }
+  fine_ribbing = cut(fine_plan, depth: 0.6)
+  // Room for the back edge of the bezel
+  sketch tongue_plan on yz { gap = polygon([on_deck(129, -4), on_deck(129, 0), on_deck(139.6, 0), on_deck(139.6, -4)]) }
+  tongue_room = cut(tongue_plan, depth: 289, both: true)
+  // Bosses for the hood screws
+  sketch boss_plan on xy(30) { bosses = repeat(circle(d: 9.6), at: [[-149.5, 156.5], [149.5, 156.5], [-149.5, 198], [149.5, 198], [-14, 158], [14, 158]]) }
+  bosses = extrude(boss_plan, top - 32)
+  // Webs that tie the outer bosses to the side walls
+  sketch web_plan on xy(41) { webs = repeat(rect(7, 8.6), at: [[-153, 197], [153, 197]]) }
+  webs = extrude(web_plan, top - 43)
+  sketch front_web_plan on xy(37.2) { webs = repeat(rect(9, 14), at: [[-152, 159], [152, 159]]) }
+  front_webs = extrude(front_web_plan, top - 39.2)
+  sketch insert_plan on xy(38) { holes = repeat(circle(d: 4), at: [[-149.5, 156.5], [149.5, 156.5], [-149.5, 198], [149.5, 198], [-14, 158], [14, 158]]) }
+  inserts = cut(insert_plan, depth: 9)
+  // why: without the ribs and the solid bands over them, the slotted top broke in a test with a child leaning on it
+  sketch rib_plan on xy(top - 9.5) { ribs = repeat(rect(114, 5), at: [[-99, 163], [99, 163], [-99, 183.5], [99, 183.5]]) + repeat(rect(4, 54), at: [[-120.5, 175], [-106.5, 175], [-92.5, 175], [-78.5, 175], [78.5, 175], [92.5, 175], [106.5, 175], [120.5, 175]]) }
+  ribs = extrude(rib_plan, 7)
+  // Seat for a 40 mm speaker, under the ribs
+  sketch speaker_plan on xy(top - 12.5) { seat = circle(d: 46, center: [-100, 179]) - circle(d: 41, center: [-100, 179]) }
+  speaker_seat = extrude(speaker_plan, 10)
+  // Screws up into the hatch, which ties the halves together
+  sketch hatch_screw_plan on xy(top) { holes = repeat(circle(d: 3.4), at: grid(center: [0, 178], count: [2, 2], step: [90, 34])) }
+  hatch_screws = cut(hatch_screw_plan, depth: 20)
+  sketch hatch_head_plan on xy(top - wall) { heads = repeat(circle(d: 7), at: grid(center: [0, 178], count: [2, 2], step: [90, 34])) }
+  hatch_heads = cut(hatch_head_plan, depth: 10)
+  halves = split(by: yz(0), half: half)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hatch_seat = place(origin: [0, 178, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame disc_seat = place(origin: [24, 178, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, top], z: [0, 0, 1])
+}

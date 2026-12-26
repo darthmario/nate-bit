@@ -1,0 +1,25 @@
+partdown 2
+part "Disc" {
+  material "PETG"
+  color "#a9a8a3"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param d: length = 40 "Diameter"
+  // A flange under the hatch keeps the disc from being pulled out
+  sketch flange_plan on xy { flange = circle(d: d + 3.6) }
+  flange = extrude(flange_plan, 4.3)
+  sketch disc_plan on xy { disc = circle(d: d) }
+  disc = extrude(disc_plan, 7.8)
+  soft_top = chamfer(edges(disc.top, disc.sides), 0.8)
+  // Sixteen directions round a dial, like the old game controllers
+  sketch art_plan on disc.top {
+    ring = circle(d: 21) - circle(d: 19)
+    rays = spin(slot(from: [13.5, 0], to: [16.5, 0], width: 1.4), count: 16)
+  }
+  art = cut(art_plan, depth: 0.8)
+  // Hollow underneath, to save plastic
+  sketch core_plan on xy(4.5) { core = circle(d: d - 8) }
+  core = cut(core_plan, depth: 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 7.8], z: [0, 0, 1])
+}

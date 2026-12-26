@@ -1,0 +1,11 @@
+partdown 2
+part "Small lettering" {
+  material "PETG"
+  color "#d23a2e"
+  made by print(walls: 4, infill: 20, multicolor: true, piece: "nameplate")
+  // Printed in one piece with the nameplate, so no letter can come loose
+  sketch plan on xy(6.4) { letters = text("HOME COMPUTER", height: 3.6, font: bold, at: [-26.5, -8.5], align: center) }
+  letters = extrude(plan, 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 7], z: [0, 0, 1])
+}

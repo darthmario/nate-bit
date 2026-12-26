@@ -1,0 +1,38 @@
+partdown 2
+part "Keyboard bezel" {
+  material "PETG"
+  color "#16294a"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param half: count = 0 in 0..1 "0 left piece, 1 right piece"
+  param width: length = 316 "Width"
+  param thick: length = 3 in 2.4..4 "Thickness"
+
+  // Drawn flat. The tray gives it its slope
+  sketch plan on xy(-thick) {
+    deck = rect(width, 143, center: [0, 58.5], corner: [6, 6, 0, 0])
+    tongue = rect(288, 20, center: [0, 129])
+    keys = rect(289, 98.25, center: [0, 47.625], corner: 2)
+    console = rect(117.5, 22, center: [85.75, 116], corner: 2)
+    outline = deck + tongue - keys - console
+  }
+  deck = extrude(plan, thick)
+  // Soft outer edge
+  outer_edge = chamfer(edges(deck.top, deck.side(outline.deck.left) + deck.side(outline.deck.right) + deck.side(outline.deck.bottom), convex), 1.5)
+  // No sharp edge where fingers slip off the keys
+  opening_edges = chamfer(edges(deck.top, deck.side(outline.keys.bottom) + deck.side(outline.keys.top) + deck.side(outline.keys.left) + deck.side(outline.keys.right) + deck.side(outline.console.bottom) + deck.side(outline.console.top) + deck.side(outline.console.left) + deck.side(outline.console.right)), 0.6)
+  // Bosses for heat-set inserts. They also clamp the keyboard board
+  sketch boss_plan on xy(-12) { bosses = repeat(circle(d: 8), at: [[-140, -5.5], [-54, -5.5], [32, -5.5], [48, -5.5], [140, -5.5], [-140, 100.9], [-54, 100.9], [32, 100.9], [48, 100.9], [140, 100.9], [-140, 134], [-54, 134], [32, 134], [48, 134], [140, 134]]) }
+  bosses = extrude(boss_plan, 9.5)
+  sketch insert_plan on xy(-4) { holes = repeat(circle(d: 4), at: [[-140, -5.5], [-54, -5.5], [32, -5.5], [48, -5.5], [140, -5.5], [-140, 100.9], [-54, 100.9], [32, 100.9], [48, 100.9], [140, 100.9], [-140, 134], [-54, 134], [32, 134], [48, 134], [140, 134]]) }
+  inserts = cut(insert_plan, depth: 9)
+  // Eight program lights between two trim lines, then the power light. The LEDs go in from below, so they can't be pulled out
+  sketch line_plan on deck.top { lines = repeat(slot(from: [-126, 108.5], to: [-12, 108.5], width: 1.6), at: [[0, 0], [0, 15]]) }
+  trim_lines = cut(line_plan, depth: 0.8)
+  light = hole(deck.top, at: [2, 116], d: 5.2)
+  program_lights = hole(deck.top, at: [[-118, 116], [-104, 116], [-90, 116], [-76, 116], [-62, 116], [-48, 116], [-34, 116], [-20, 116]], d: 5.2)
+  // The seam lands in the console opening, away from the tray's seam
+  halves = split(by: yz(40), half: half)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

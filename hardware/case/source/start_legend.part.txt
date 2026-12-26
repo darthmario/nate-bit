@@ -1,0 +1,13 @@
+partdown 2
+part "Key legends" {
+  material "ABS"
+  color "#eef3f2"
+  bought
+  // rough: stand-in for the printing on the keycaps
+  sketch plan on xy(8.51) {
+    t0 = text("START", height: 2.6, font: bold, at: [42.862, 114.725], align: center)
+  }
+  // Printed legends
+  marks = extrude(plan, 0.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

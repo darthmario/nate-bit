@@ -1,0 +1,13 @@
+partdown 2
+part "Start key" {
+  material "ABS"
+  color "#d23a2e"
+  bought
+  // rough: stand-in for standard keycaps on MX-size switches
+  sketch plan on xy(-1) {
+    k0 = rect(27.525, 18, center: [42.862, 116.025], corner: 1.5)
+  }
+  // Keycap bodies, narrower at the top
+  caps = extrude(plan, 9.5, draft: 11 deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,9 @@
+{"title":"Try it","about":"Open the drawers and take out a bin","show":"world","format":"4.159","physics":8,"result":"simulated",
+ "place":"workbench",
+ "design":{"at":[0,0,0],"hollow":["servo_drawer","cable_drawer","resistor_drawer","transistor_drawer","cap_drawer","servo_bins","board_bins","small_bins_a"],"flexible":["cabinet","deep_cabinet"],"fixed":true},
+ "joints":{"open_cables":{"friction":"0.6 N"},"open_servos":{"friction":"0.6 N","start":0},"open_caps":{"friction":"0.6 N"},"open_transistors":{"friction":"0.6 N"},"open_resistors":{"friction":"0.6 N","start":0}},
+ "grips":{"resistor_drawer":{"kind":"pinch","at":[0,"-13 mm","20 mm"],"from":[0,-1,0],"thumb":[0,0,1]},"transistor_drawer":{"kind":"pinch","at":[0,"-13 mm","20 mm"],"from":[0,-1,0],"thumb":[0,0,1]},"servo_drawer":{"kind":"pinch","at":[0,"-13 mm","30 mm"],"from":[0,-1,0],"thumb":[0,0,1]}},
+ "camera":{"from":["28 deg","26 deg"],"at":[0,"-10 mm","110 mm"],"span":"620 mm"},
+ "scenes":[{"title":"Open the drawers","duration":"8 s","expect":["joint of open_resistors over 140 mm","joint of open_servos over 140 mm"],"inputs":["cabinet.bays = 3","deep_cabinet.bays = 2"],
+  "steps":[{"t":"0.6 s","for":"1.5 s","drive":"open_resistors","to":"150 mm","grip":"resistor_drawer","button":"Open resistors"},
+   {"t":"3 s","for":"1.5 s","drive":"open_servos","to":"150 mm","grip":"servo_drawer","button":"Open servos"}]}]}

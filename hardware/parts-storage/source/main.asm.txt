@@ -1,0 +1,48 @@
+partdown 3
+assembly "Parts drawer tower" {
+  // The deep cabinet, for bulky parts, stands at the bottom.
+  use deep_cabinet = part("cabinet.part", bays: 2, clear: 48.5 mm)
+  use cabinet = part("cabinet.part")
+  joint stand = fixed(world, deep_cabinet.foot, same_way: true)
+  joint stack = fixed(deep_cabinet.roof, cabinet.foot, same_way: true)
+
+  // One drawer for each kind of part, from the bottom up.
+  use cable_drawer = part("drawer.part", clear: 48.5 mm)
+  use servo_drawer = part("drawer.part", clear: 48.5 mm)
+  use cap_drawer = part("drawer.part")
+  use transistor_drawer = part("drawer.part")
+  use resistor_drawer = part("drawer.part")
+  joint open_cables = prismatic(deep_cabinet.bay_1, cable_drawer.slide, same_way: true, limit: 0..163 mm, at: 0 mm)
+  joint open_servos = prismatic(deep_cabinet.bay_2, servo_drawer.slide, same_way: true, limit: 0..163 mm, at: 0 mm)
+  joint open_caps = prismatic(cabinet.bay_1, cap_drawer.slide, same_way: true, limit: 0..163 mm, at: 0 mm)
+  joint open_transistors = prismatic(cabinet.bay_2, transistor_drawer.slide, same_way: true, limit: 0..163 mm, at: 0 mm)
+  joint open_resistors = prismatic(cabinet.bay_3, resistor_drawer.slide, same_way: true, limit: 0..163 mm, at: 0 mm)
+
+  // Bins that drop into the drawers' grids.
+  use cable_bins = part("bin.part", nx: 4, ny: 2, units: 6, copies: 2)
+  joint cables_in = fixed(cable_drawer.cells_a, cable_bins.foot, same_way: true)
+  use servo_bins = part("bin.part", nx: 2, ny: 2, units: 6, copies: 2)
+  use board_bins = part("bin.part", nx: 2, ny: 2, units: 6, copies: 2)
+  joint servos_in = fixed(servo_drawer.cells_a, servo_bins.foot, same_way: true)
+  joint boards_in = fixed(servo_drawer.cells_b, board_bins.foot, same_way: true)
+  use cap_bins_a = part("bin.part", ny: 2, copies: 2)
+  use cap_bins_b = part("bin.part", ny: 2, copies: 2)
+  use cap_bins_c = part("bin.part", ny: 2, copies: 4)
+  joint caps_in_a = fixed(cap_drawer.cells_a, cap_bins_a.foot, same_way: true)
+  joint caps_in_b = fixed(cap_drawer.cells_b, cap_bins_b.foot, same_way: true)
+  joint caps_in_c = fixed(cap_drawer.cells_c, cap_bins_c.foot, same_way: true)
+  use small_bins_a = part("bin.part", copies: 2)
+  use small_bins_b = part("bin.part", copies: 2)
+  use small_bins_c = part("bin.part", copies: 4)
+  use small_bins_d = part("bin.part", copies: 8)
+  joint small_in_a = fixed(transistor_drawer.cells_a, small_bins_a.foot, same_way: true)
+  joint small_in_b = fixed(transistor_drawer.cells_b, small_bins_b.foot, same_way: true)
+  joint small_in_c = fixed(transistor_drawer.cells_c, small_bins_c.foot, same_way: true)
+  joint small_in_d = fixed(transistor_drawer.cells_d, small_bins_d.foot, same_way: true)
+  use resistor_bins_a = part("bin.part", ny: 2, lanes: 2, copies: 2)
+  use resistor_bins_b = part("bin.part", ny: 2, lanes: 2, copies: 2)
+  use resistor_bins_c = part("bin.part", ny: 2, lanes: 2, copies: 4)
+  joint resistors_in_a = fixed(resistor_drawer.cells_a, resistor_bins_a.foot, same_way: true)
+  joint resistors_in_b = fixed(resistor_drawer.cells_b, resistor_bins_b.foot, same_way: true)
+  joint resistors_in_c = fixed(resistor_drawer.cells_c, resistor_bins_c.foot, same_way: true)
+}

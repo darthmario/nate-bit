@@ -1,0 +1,14 @@
+partdown 2
+part "Soft foot" {
+  material "TPU"
+  color "#3a3b3e"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "TPU"
+  // why: screwed on, not glued, because a loose foot is a choking hazard
+  sketch plan on xy { outline = rect(62, 12, corner: 5.9) }
+  foot = extrude(plan, 4.2, down: true)
+  soft_edge = chamfer(edges(foot.bottom, foot.sides), 0.6)
+  screws = hole(foot.bottom, at: [[-22, 0], [22, 0]], d: 3.4, counterbore_d: 7.4, counterbore_depth: 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

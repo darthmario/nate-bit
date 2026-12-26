@@ -1,0 +1,11 @@
+partdown 2
+part "Red pinstripe" {
+  material "ABS"
+  color "#d23a2e"
+  bought
+  // Red vinyl pinstripe tape in the groove. A filament change at these layers gives the same look
+  sketch plan on xy(5) { band = rect(316, 208, center: [0, 104], corner: 6) - rect(314.8, 206.8, center: [0, 104], corner: 5.4) }
+  band = extrude(plan, 2.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}

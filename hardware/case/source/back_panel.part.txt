@@ -1,0 +1,35 @@
+partdown 2
+part "Back panel" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // rough: the openings follow a guessed main board. Reprint only this panel once the board is laid out
+  // Inner flange, held in the tray's slots
+  sketch flange_plan on xz(-205) { flange = rect(194, 36.8, center: [0, 21.6]) }
+  flange = extrude(flange_plan, 2)
+  sketch face_plan on xz(-208) { face = rect(183.4, 32, center: [0, 24.2]) }
+  face = extrude(face_plan, 4)
+  sketch opening_plan on xz(-200) {
+    power = rect(10.4, 4.6, center: [-78, 11.8], corner: 2)
+    switch_hole = circle(d: 12.2, center: [-52, 20])
+    tv = rect(16.4, 7, center: [-26, 13], corner: 1)
+    sound = circle(d: 7, center: [2, 13])
+    card = rect(14, 3.4, center: [27, 11.6], corner: 1)
+    usb = rect(15, 16.6, center: [52, 18], corner: 0.6)
+    reset = circle(d: 2.6, center: [78, 13])
+  }
+  openings = cut(opening_plan, depth: 10)
+  sketch label_plan on face.back {
+    l0 = text("POWER", height: 3.6, font: bold, at: [78, 31.5], align: center)
+    l1 = text("ON", height: 3.6, font: bold, at: [52, 31.5], align: center)
+    l2 = text("TV", height: 3.6, font: bold, at: [26, 31.5], align: center)
+    l3 = text("SOUND", height: 3.6, font: bold, at: [-2, 31.5], align: center)
+    l4 = text("SD", height: 3.6, font: bold, at: [-27, 31.5], align: center)
+    l5 = text("USB", height: 3.6, font: bold, at: [-52, 31.5], align: center)
+    l6 = text("RESET", height: 3.6, font: bold, at: [-78, 31.5], align: center)
+  }
+  labels = cut(label_plan, depth: 0.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 203, 20], z: [0, -1, 0])
+}
