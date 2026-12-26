@@ -13,7 +13,7 @@ CASE = json.load(open(os.path.join(ROOT, "..", "keycaps", "key-positions.json"))
 BOARD = dict(x0=-144.5, x1=144.5, v0=-9.5, v1=138.5, r=3.0)
 SCREWS = CASE["case_screws_3.4mm_clearance"]
 # Case posts that hold the middle of the board up from below: length, depth, corner radius
-POST_SIZE = (16, 6, 2.9)
+POST_SIZE = (14, 5, 2.4)
 POSTS = [(x, v) for x in (-99, -33, 33, 99) for v in (38.1, 76.2)]
 
 STAB = {2: 11.938, 2.25: 11.938, 6.25: 50.0}
