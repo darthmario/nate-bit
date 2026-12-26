@@ -149,7 +149,7 @@ existing games would work unchanged. The keypad, all 16 directions and the overl
 
 ```basic
 OVERLAY "catch"
-KEYLABEL 1, "JUMP", RED
+KEYLABEL 1, "JUMP", 2 : REM 2 is red
 IF KEYPAD(1) = 1 THEN PRINT "JUMP!"
 D = DISC(1)
 ```
