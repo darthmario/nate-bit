@@ -34,6 +34,8 @@ add_executable(natebit
     pico/main.c
     pico/link.c
     pico/sdcard.c
+    pico/kbdpins.c
+    keyboard/keyboard.c
     drive/drive.c
     drive/sdfs.c
     ${FATFS_DIR}/ff.c
@@ -60,6 +62,7 @@ target_compile_options(natebit PRIVATE -Wall -Wno-unused-parameter)
 target_link_libraries(natebit
     pico_stdlib
     pico_multicore
+    hardware_clocks
     hardware_dma
     hardware_irq
     hardware_spi
@@ -68,7 +71,7 @@ target_link_libraries(natebit
 # printf with full %G support for PRINT
 pico_set_printf_implementation(natebit compiler)
 
-# the keyboard and text come over USB to start with
+# text goes to USB as well as the screen, and keys can come from there
 pico_enable_stdio_usb(natebit 1)
 pico_enable_stdio_uart(natebit 0)
 

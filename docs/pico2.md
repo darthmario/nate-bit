@@ -36,7 +36,7 @@ need fixes.
   | 18 | D1+ | 19 | D1- |
 
 - A monitor or TV that takes 640x480 at 60 Hz over HDMI (almost all do).
-- A USB cable to a computer. For now the computer is the keyboard.
+- A USB cable to a computer. Until the [keyboard](#the-keyboard) is built, you type there.
 - For `SAVE`: a microSD card breakout and a card. See [The SD card](#the-sd-card) below.
 
 ## Getting the firmware
@@ -78,8 +78,8 @@ cmake --build build/pico-video
 - `SAVE`, `LOAD`, `RUN "name"` and `DIR` on an SD card, if one is wired up.
 - With the video chip: `SOUND`, `PLAY`, `PLAY SOUND` and `VOLUME`. Music keeps playing
   while BASIC does other things.
-- Not yet: a real keyboard (USB host or the custom keyboard) and controller ports
-  (`JOY` reads 0).
+- The Nate-bit keyboard, if it's wired up. Its arrows and Space (or Z) are joystick 1.
+- Not yet: USB keyboards and controller ports.
 
 ## The SD card
 
@@ -127,6 +127,32 @@ The code is `firmware/main/pico/sdcard.c` (talking to the card over SPI),
 `DIR` and the messages, shared with the emulator). `make test` checks the last two
 against a FAT32 disk in memory, including a full card, a locked card and swapping
 cards. The SPI part is the only piece that needs real hardware to check.
+
+## The keyboard
+
+The 68-key Nate-bit keyboard board (`hardware/keyboard`) plugs into the **main chip**.
+**Not yet tried on a real keyboard:** `make test` runs the code against a simulated one.
+
+| Main chip | Keyboard J1 pin | What it is |
+| --- | --- | --- |
+| 3V3 | 1 | power, 3.3 V only |
+| GND | 2 | |
+| GP20 | 3 | SCK, clock |
+| GP21 | 4 | MOSI, columns and lights |
+| GP22 | 5 | LATCH |
+| GP26 | 6 | MISO, the keys |
+
+It's found by itself, at power-on or if you plug it in later. Typing over USB keeps
+working with or without it, and you can use both at once.
+
+- **ESC**, **BRK** or **CTRL+C** stops a program. **CAPS** switches capitals on and off.
+- `` ` `` is FN+ESC, `~` is FN+SHIFT+ESC, `\` is FN+/ and `|` is FN+SHIFT+/.
+- Holding a key types it again after 0.4 seconds, except ENTER, ESC, BRK and the top row.
+- Any number of keys can be held at once. `KEY(code)` sees them all; the codes are in
+  [basic-prototype.md](basic-prototype.md).
+- START, SELECT, OPTION, HELP, INS, DEL and END don't do anything at READY yet, but
+  programs can read them.
+- The eight program lights stay off for now.
 
 ## Two boards: the video chip
 
@@ -176,6 +202,8 @@ The packets themselves are described in `firmware/link/nblink.h`.
 | `firmware/main/pico/main.c` | Platform hooks: USB text, the drives, timing |
 | `firmware/main/pico/link.c` | Main chip side of the SPI link |
 | `firmware/main/pico/sdcard.c` | The SD card over SPI1 (FatFs `disk_*` functions) |
+| `firmware/main/pico/kbdpins.c` | The four wires to the keyboard |
+| `firmware/main/keyboard/keyboard.c` | Keyboard scanning, debouncing and what each key types |
 | `firmware/main/drive/drive.c` | `ROM:` and `SD:` names, `LOAD`/`SAVE`/`DIR`, messages |
 | `firmware/main/drive/sdfs.c` | Files on the card through FatFs |
 | `firmware/main/third_party/fatfs` | FatFs by ChaN (BSD-style licence), our `ffconf.h` |
@@ -187,7 +215,8 @@ The packets themselves are described in `firmware/link/nblink.h`.
 | `firmware/video/pico/i2s.pio` | I2S sound out with a PIO state machine |
 
 On the main chip, core 1 runs BASIC on a 32 KB stack. Core 0 runs the HDMI scanline
-interrupt (top priority, one board only) and USB. On the video chip, core 0 runs HDMI and
+interrupt (top priority, one board only) and USB, and reads the keyboard 500 times a
+second in between. On the video chip, core 0 runs HDMI and
 core 1 unpacks commands, draws and keeps the sound buffer full; commands arrive by DMA
 into a 32 KB ring buffer. The full 320x240 bitmap stays in memory (75 KB); each output line
 is drawn just before it is sent, with sprites and text added on top, so no second

@@ -12,6 +12,7 @@
  *   natebit-sdl game.bas         run a program, then stay at READY
  *
  * Keys: ESC stops a running program, F11 or Alt+Enter toggles full screen.
+ * F1 to F4 are the START, SELECT, OPTION and HELP keys.
  * Arrow keys and Space (or Z) act as joystick 1, so games work without a pad.
  */
 #include <SDL.h>
@@ -21,6 +22,7 @@
 #include <string.h>
 
 #include "../firmware/main/basic/nb.h"
+#include "../firmware/main/keyboard/keyboard.h"
 #include "../firmware/video/vchip.h"
 #include "../firmware/video/vsound.h"
 #include "host.h"
@@ -28,9 +30,6 @@
 #define KEYQ 256
 #define MAX_PADS 4
 #define SCALE 3
-
-/* KEY() and INKEY$ codes for keys that aren't letters */
-enum { KC_UP = 128, KC_DOWN, KC_LEFT, KC_RIGHT };
 
 typedef struct {
     SDL_mutex *lock;
@@ -272,6 +271,21 @@ static int key_code(SDL_Keycode sym) {
     case SDLK_DOWN: return KC_DOWN;
     case SDLK_LEFT: return KC_LEFT;
     case SDLK_RIGHT: return KC_RIGHT;
+    case SDLK_TAB: return KC_TAB;
+    case SDLK_END: return KC_END;
+    case SDLK_INSERT: return KC_INS;
+    case SDLK_DELETE: return KC_DEL;
+    case SDLK_F1: return KC_START;
+    case SDLK_F2: return KC_SELECT;
+    case SDLK_F3: return KC_OPTION;
+    case SDLK_F4: return KC_HELP;
+    case SDLK_LSHIFT:
+    case SDLK_RSHIFT: return KC_SHIFT;
+    case SDLK_LCTRL:
+    case SDLK_RCTRL: return KC_CTRL;
+    case SDLK_LALT:
+    case SDLK_RALT: return KC_ALT;
+    case SDLK_CAPSLOCK: return KC_CAPS;
     default: return -1;
     }
 }
@@ -422,7 +436,7 @@ int main(int argc, char **argv) {
                 if (k >= 0 && k < 256) e->held[k] = true;
                 if (sym == SDLK_ESCAPE) e->brk = true;
                 /* printable keys arrive as SDL_TEXTINPUT; the rest go here */
-                if (k == 13 || k == 8 || k == 27 || k >= 128) push_key(e, k);
+                if ((k > 0 && k < 32) || (k >= KC_UP && k < KC_SHIFT)) push_key(e, k);
                 break;
             }
             case SDL_KEYUP: {
