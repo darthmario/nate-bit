@@ -766,6 +766,13 @@ static int statement(NbVM *vm, int id, NbValue *a, int argc) {
     case ST_STOPMUSIC:
         if (h->sound) h->sound(h, NB_S_STOP, ia, 0, NULL, 0);
         return 0;
+    case ST_LIGHTS:
+        if (ia[0] < 0 || ia[0] > 255) {
+            rt_error(vm, "LIGHTS 255 turns all eight on.", "LIGHTS goes from 0 to 255");
+            return 1;
+        }
+        if (h->lights) h->lights(h, (uint8_t)ia[0]);
+        return 0;
     case ST_WAIT: {
         double s = nb_tod(a[0]);
         if (s < 0) s = 0;

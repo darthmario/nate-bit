@@ -55,6 +55,8 @@ static const NbKeyword kws[] = {
     /* sound */
     STM("VOLUME", ST_VOLUME, 1, 1, "n"),
     STM("STOPMUSIC", ST_STOPMUSIC, 0, 0, ""),
+    /* the lights above the keyboard */
+    STM("LIGHTS", ST_LIGHTS, 1, 1, "n"),
     /* timing */
     STM("WAIT", ST_WAIT, 1, 1, "n"),
     STM("FRAME", ST_FRAME, 0, 0, ""),

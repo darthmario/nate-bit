@@ -1,0 +1,2 @@
+ok
+Oops! LIGHTS goes from 0 to 255 on line 8. LIGHTS 255 turns all eight on.

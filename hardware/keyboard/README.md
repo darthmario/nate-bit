@@ -37,7 +37,7 @@ Everything goes on the printed side of the board. Only the stabilizer screws are
 
 Three 74HC595 chips drive the 14 columns and the eight lights. One 74HC165 reads the 6 rows. A diode at each key lets any number of keys be held at once, which matters for games.
 
-| J1 pin | Name | Direction | Suggested main chip pin |
+| J1 pin | Name | Direction | Main chip pin |
 | --- | --- | --- | --- |
 | 1 | 3V3 | power, 3.3 V only | 3V3 |
 | 2 | GND | | GND |
@@ -46,7 +46,7 @@ Three 74HC595 chips drive the 14 columns and the eight lights. One 74HC165 reads
 | 5 | LATCH | to the keyboard | GP22 |
 | 6 | MISO | from the keyboard | GP26 |
 
-The pins are a suggestion. They are free in both the one-board and two-board wiring in [`docs/pico2.md`](../../docs/pico2.md). They aren't the chip's fixed SPI pins, so use PIO or plain GPIO. Don't share these wires with the SD card, because the keyboard always drives MISO.
+These are the pins the firmware uses (`firmware/main/pico/kbdpins.c`). They are free in both the one-board and two-board wiring in [`docs/pico2.md`](../../docs/pico2.md). They aren't the chip's fixed SPI pins, so the firmware moves the bits itself. Don't share these wires with the SD card, because the keyboard always drives MISO.
 
 One transfer is 24 bits, most significant bit first, with LATCH high. Data changes while SCK is low and is read on the rising edge. 1 MHz is plenty. After the 24 bits, pulse LATCH low and high again.
 
@@ -60,7 +60,7 @@ The LATCH pulse stores the rows just before it switches to the new column. So th
 
 [`matrix.csv`](matrix.csv) gives the row and column of every key. The lights show a random pattern until the main chip sends its first transfer.
 
-There is no key for four symbols, so the firmware makes them from FN combinations: `` ` `` is FN+ESC, `~` is FN+SHIFT+ESC, `\` is FN+/ and `|` is FN+SHIFT+/. These combinations are proposed.
+There is no key for four symbols, so the firmware makes them from FN combinations: `` ` `` is FN+ESC, `~` is FN+SHIFT+ESC, `\` is FN+/ and `|` is FN+SHIFT+/. The key map is in `firmware/main/keyboard/keyboard.c`.
 
 ## Changing it
 

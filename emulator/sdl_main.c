@@ -3,7 +3,8 @@
  * Copyright (C) 2026 The Nate-bit authors
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * A window showing the 320x240 screen, with sound and controllers. BASIC
+ * A window showing the 320x240 screen, with sound and controllers, and the
+ * eight program lights below it (not in full screen). BASIC
  * runs on its own thread, the way it runs on its own chip on the real
  * machine; this thread plays the part of the video chip, drawing 60 frames
  * a second and reading the keyboard and gamepads.
@@ -12,6 +13,7 @@
  *   natebit-sdl game.bas         run a program, then stay at READY
  *
  * Keys: ESC stops a running program, F11 or Alt+Enter toggles full screen.
+ * F1 to F4 are the START, SELECT, OPTION and HELP keys.
  * Arrow keys and Space (or Z) act as joystick 1, so games work without a pad.
  */
 #include <SDL.h>
@@ -21,6 +23,7 @@
 #include <string.h>
 
 #include "../firmware/main/basic/nb.h"
+#include "../firmware/main/keyboard/keyboard.h"
 #include "../firmware/video/vchip.h"
 #include "../firmware/video/vsound.h"
 #include "host.h"
@@ -28,9 +31,7 @@
 #define KEYQ 256
 #define MAX_PADS 4
 #define SCALE 3
-
-/* KEY() and INKEY$ codes for keys that aren't letters */
-enum { KC_UP = 128, KC_DOWN, KC_LEFT, KC_RIGHT };
+#define LIGHTS_H 12 /* the strip under the screen with the program lights */
 
 typedef struct {
     SDL_mutex *lock;
@@ -43,6 +44,7 @@ typedef struct {
     bool held[256];
     uint8_t pad[MAX_PADS]; /* JOY bits per port */
     SDL_GameController *pads[MAX_PADS];
+    uint8_t lights; /* bit 7 is the leftmost */
     bool brk, quit;
     uint32_t frame;
     Uint32 start;
@@ -172,6 +174,13 @@ static int32_t e_input(NbHal *h, int cmd, int32_t arg) {
     return r;
 }
 
+static void e_lights(NbHal *h, uint8_t bits) {
+    Emu *e = h->user;
+    SDL_LockMutex(e->lock);
+    e->lights = bits;
+    SDL_UnlockMutex(e->lock);
+}
+
 static void e_wait(NbHal *h, int frames) {
     Emu *e = h->user;
     SDL_LockMutex(e->lock);
@@ -210,6 +219,7 @@ static int basic_thread(void *arg) {
         .video_query = e_query,
         .sound = e_sound,
         .input = e_input,
+        .lights = e_lights,
         .wait_frames = e_wait,
         .millis = e_millis,
         .read_file = e_read_file,
@@ -272,6 +282,21 @@ static int key_code(SDL_Keycode sym) {
     case SDLK_DOWN: return KC_DOWN;
     case SDLK_LEFT: return KC_LEFT;
     case SDLK_RIGHT: return KC_RIGHT;
+    case SDLK_TAB: return KC_TAB;
+    case SDLK_END: return KC_END;
+    case SDLK_INSERT: return KC_INS;
+    case SDLK_DELETE: return KC_DEL;
+    case SDLK_F1: return KC_START;
+    case SDLK_F2: return KC_SELECT;
+    case SDLK_F3: return KC_OPTION;
+    case SDLK_F4: return KC_HELP;
+    case SDLK_LSHIFT:
+    case SDLK_RSHIFT: return KC_SHIFT;
+    case SDLK_LCTRL:
+    case SDLK_RCTRL: return KC_CTRL;
+    case SDLK_LALT:
+    case SDLK_RALT: return KC_ALT;
+    case SDLK_CAPSLOCK: return KC_CAPS;
     default: return -1;
     }
 }
@@ -351,12 +376,12 @@ int main(int argc, char **argv) {
     e->start = SDL_GetTicks();
 
     SDL_Window *win = SDL_CreateWindow("Nate-bit", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-                                       VCHIP_W * SCALE, VCHIP_H * SCALE, SDL_WINDOW_RESIZABLE);
+                                       VCHIP_W * SCALE, (VCHIP_H + LIGHTS_H) * SCALE, SDL_WINDOW_RESIZABLE);
     SDL_Renderer *ren = win ? SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC) : NULL;
     if (win && !ren) ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_SOFTWARE);
     SDL_Texture *tex = NULL;
     if (ren) {
-        SDL_RenderSetLogicalSize(ren, VCHIP_W, VCHIP_H);
+        SDL_RenderSetLogicalSize(ren, VCHIP_W, VCHIP_H + LIGHTS_H);
         SDL_RenderSetIntegerScale(ren, SDL_TRUE);
         tex = SDL_CreateTexture(ren, SDL_PIXELFORMAT_RGB888, SDL_TEXTUREACCESS_STREAMING, VCHIP_W, VCHIP_H);
     } else {
@@ -415,6 +440,8 @@ int main(int argc, char **argv) {
                     if (win && !ev.key.repeat) {
                         bool fs = SDL_GetWindowFlags(win) & SDL_WINDOW_FULLSCREEN_DESKTOP;
                         SDL_SetWindowFullscreen(win, fs ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP);
+                        /* full screen has no lights, so the picture can be bigger */
+                        if (ren) SDL_RenderSetLogicalSize(ren, VCHIP_W, VCHIP_H + (fs ? LIGHTS_H : 0));
                     }
                     break;
                 }
@@ -422,7 +449,7 @@ int main(int argc, char **argv) {
                 if (k >= 0 && k < 256) e->held[k] = true;
                 if (sym == SDLK_ESCAPE) e->brk = true;
                 /* printable keys arrive as SDL_TEXTINPUT; the rest go here */
-                if (k == 13 || k == 8 || k == 27 || k >= 128) push_key(e, k);
+                if ((k > 0 && k < 32) || (k >= KC_UP && k < KC_SHIFT)) push_key(e, k);
                 break;
             }
             case SDL_KEYUP: {
@@ -439,6 +466,7 @@ int main(int argc, char **argv) {
         e->frame++;
         e->video.frame++;
         vchip_render(&e->video, pixels);
+        uint8_t lights = e->lights;
         SDL_CondBroadcast(e->tick);
         SDL_UnlockMutex(e->lock);
 
@@ -446,7 +474,15 @@ int main(int argc, char **argv) {
             SDL_UpdateTexture(tex, NULL, pixels, VCHIP_W * 4);
             SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
             SDL_RenderClear(ren);
-            SDL_RenderCopy(ren, tex, NULL, NULL);
+            SDL_Rect screen = {0, 0, VCHIP_W, VCHIP_H};
+            SDL_RenderCopy(ren, tex, NULL, &screen);
+            /* in full screen these fall below the picture and don't show */
+            for (int i = 0; i < 8; i++) {
+                SDL_Rect light = {VCHIP_W / 2 - 60 + i * 16, VCHIP_H + 3, 8, 6};
+                if (lights >> (7 - i) & 1) SDL_SetRenderDrawColor(ren, 255, 60, 40, 255);
+                else SDL_SetRenderDrawColor(ren, 60, 20, 20, 255);
+                SDL_RenderFillRect(ren, &light);
+            }
             SDL_RenderPresent(ren);
         }
         if (max_frames >= 0 && ++frames >= max_frames) {

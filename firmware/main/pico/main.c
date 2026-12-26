@@ -12,9 +12,10 @@
  * POINT are answered at once. If not, this chip makes the HDMI signal
  * itself from core 0, without sound, so one Pico 2 is enough to start.
  *
- * To start with, the keyboard is a terminal on a computer connected by
- * USB, and text goes both there and to the screen. Programs are saved on
- * an SD card wired to SPI1 (pico/sdcard.c).
+ * Keys come from the keyboard board (pico/kbdpins.c) and from a terminal on
+ * a computer connected by USB, whichever is there, or both at once. Text
+ * goes both to USB and to the screen. Programs are saved on an SD card
+ * wired to SPI1 (pico/sdcard.c).
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,10 +25,13 @@
 #include "../basic/nb.h"
 #include "../../link/nblink.h"
 #include "../../video/vchip.h"
+#include "../keyboard/keyboard.h"
 #include "dvi.h"
+#include "kbdpins.h"
 #include "link.h"
 #include "pico/multicore.h"
 #include "pico/stdlib.h"
+#include "pico/util/queue.h"
 #include "drive.h"
 #include "romfs.h"
 #include "sdcard.h"
@@ -50,6 +54,17 @@ static void screen_cursor(bool on) {
 
 static uint32_t frame_count(void) { return linked ? link_frame_count() : dvi_frame_count(); }
 
+/* the keyboard board, read by core 0; its keys cross to BASIC on core 1
+ * through typed_keys */
+#define KEY_REPEAT 0x100 /* added to the code of a held key typing again */
+static Keyboard keyboard;
+static queue_t typed_keys;
+
+static void on_key(void *ctx, int code, bool repeat) {
+    int k = repeat ? code | KEY_REPEAT : code;
+    queue_try_add(&typed_keys, &k); /* full: drop it */
+}
+
 /* keys read while looking for ESC, kept for INKEY$ */
 #define KEYQ 64
 static int keyq[KEYQ];
@@ -70,13 +85,24 @@ static int pop_key(void) {
     return k;
 }
 
-/* move waiting USB characters into the queue; true if ESC or Ctrl-C came */
+/* the next key from the keyboard board or USB, or -1 */
+static int read_key(void) {
+    int k;
+    if (queue_try_remove(&typed_keys, &k)) return k;
+    k = getchar_timeout_us(0);
+    return k == PICO_ERROR_TIMEOUT ? -1 : k;
+}
+
+/* move waiting keys into the queue; true if ESC, BRK or Ctrl-C came */
 static bool poll_keys(void) {
     bool brk = false;
     int c;
-    while ((c = getchar_timeout_us(0)) != PICO_ERROR_TIMEOUT) {
-        if (c == 27 || c == 3) brk = true;
-        else push_key(c);
+    while ((c = read_key()) >= 0) {
+        if (c == KC_ESC || c == KC_BREAK) brk = true;
+        /* a held key only types again once the program has caught up, so
+         * it doesn't carry on after you let go */
+        else if (!(c & KEY_REPEAT)) push_key(c);
+        else if (khead == ktail) push_key(c & 0xff);
     }
     return brk;
 }
@@ -92,8 +118,13 @@ static bool p_read_line(NbHal *h, char *buf, size_t cap) {
     screen_cursor(true);
     for (;;) {
         int c = pop_key();
-        if (c < 0) c = getchar_timeout_us(10000);
-        if (c == PICO_ERROR_TIMEOUT || c < 0) continue;
+        /* one at a time, so text pasted over USB waits its turn */
+        if (c < 0) c = read_key();
+        if (c < 0) {
+            sleep_ms(1);
+            continue;
+        }
+        c &= 0xff;
         if (c == '\r' || c == '\n') break;
         if (c == 8 || c == 127) {
             if (len > 0) {
@@ -140,6 +171,18 @@ static int32_t p_query(NbHal *h, int cmd, const int32_t *a, int n) {
     return vchip_query(&video, cmd, a, n);
 }
 
+/* until the controller ports come with the main board, the keyboard is
+ * joystick 1 */
+static int32_t p_input(NbHal *h, int cmd, int32_t arg) {
+    if (cmd == NB_I_KEY) return kbd_held(&keyboard, arg) ? -1 : 0;
+    uint8_t bits = arg <= 1 ? kbd_joy(&keyboard) : 0;
+    if (cmd == NB_I_JOY) return bits;
+    if (cmd == NB_I_BUTTON) return (bits & 16) ? -1 : 0;
+    return 0;
+}
+
+static void p_lights(NbHal *h, uint8_t bits) { keyboard.lights = bits; }
+
 static void p_wait(NbHal *h, int frames) {
     while (frames-- > 0) {
         uint32_t f = frame_count();
@@ -178,7 +221,8 @@ static void basic_main(void) {
         .break_requested = p_break,
         .video = p_video,
         .video_query = p_query,
-        .input = NULL, /* controller ports come with the main board */
+        .input = p_input,
+        .lights = p_lights,
         .sound = p_sound, /* only with the video chip, which has the DAC */
         .wait_frames = p_wait,
         .millis = p_millis,
@@ -189,6 +233,7 @@ static void basic_main(void) {
     NbRepl *repl = nb_repl_new(&hal);
     /* on USB only, to help when checking the wiring */
     printf(linked ? "(video chip found)\n" : "(no video chip: HDMI from this board, no sound)\n");
+    printf(keyboard.connected ? "(keyboard found)\n" : "(no keyboard: type here)\n");
     nb_repl_banner(repl);
     char line[256];
     for (;;) {
@@ -203,6 +248,10 @@ int main(void) {
     vchip_init(&video);
     sdcard_setup();
     drives.sd = sdfs_disk();
+    queue_init(&typed_keys, sizeof(int), 32);
+    kbdpins_setup();
+    kbd_init(&keyboard, kbdpins_transfer, on_key, NULL);
+    kbd_scan(&keyboard);
     linked = link_detect();
     if (linked) {
         link_start();
@@ -211,5 +260,12 @@ int main(void) {
     }
     multicore_launch_core1_with_stack(basic_main, basic_stack, sizeof basic_stack);
     if (!linked) dvi_start(&video);
-    for (;;) __wfi();
+    /* a scan takes about 0.4 ms. With no keyboard it stops after one
+     * transfer, and one plugged in later is picked up. */
+    absolute_time_t next = get_absolute_time();
+    for (;;) {
+        kbd_scan(&keyboard);
+        next = delayed_by_ms(next, KBD_SCAN_MS);
+        sleep_until(next);
+    }
 }

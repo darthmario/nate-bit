@@ -31,8 +31,8 @@ or fitted yet.
 
 ## Symbols without their own key
 
-Four symbols are typed with FN. These combinations are the current proposal. They live in the keyboard firmware, which
-is not written yet, and they don't affect the caps.
+Four symbols are typed with FN. They live in the keyboard firmware
+(`firmware/main/keyboard/keyboard.c`), so they can change without affecting the caps.
 
 | Symbol | Keys |
 | --- | --- |

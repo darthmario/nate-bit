@@ -14,7 +14,7 @@ ROMFS_OBJ := build/romfs.o
 
 SRC := $(BASIC_SRC) $(VIDEO_SRC) $(TERM_SRC)
 OBJ := $(patsubst %.c,build/%.o,$(SRC)) $(ROMFS_OBJ)
-HDR := $(wildcard firmware/main/basic/*.h) $(wildcard firmware/main/drive/*.h) $(wildcard firmware/video/*.h)
+HDR := $(wildcard firmware/main/basic/*.h) $(wildcard firmware/main/drive/*.h) $(wildcard firmware/main/keyboard/*.h) $(wildcard firmware/video/*.h)
 
 # FatFs, for the SD card test (the Pico build uses the same files)
 FATFS_DIR := firmware/main/third_party/fatfs
@@ -71,10 +71,15 @@ build/link_test: tests/unit/link_test.c firmware/link/nblink.c firmware/link/nbl
 	@mkdir -p build
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ tests/unit/link_test.c firmware/link/nblink.c $(VIDEO_SRC) $(LDLIBS)
 
-test: build/natebit build/vchip_test build/link_test build/sd_test
+build/keyboard_test: tests/unit/keyboard_test.c firmware/main/keyboard/keyboard.c $(HDR)
+	@mkdir -p build
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ tests/unit/keyboard_test.c firmware/main/keyboard/keyboard.c $(LDLIBS)
+
+test: build/natebit build/vchip_test build/link_test build/sd_test build/keyboard_test
 	build/vchip_test
 	build/link_test
 	build/sd_test
+	build/keyboard_test
 	sh tests/run_tests.sh build/natebit
 	@if [ -x build/natebit-sdl ]; then sh tests/sdl_smoke.sh build/natebit-sdl; fi
 
