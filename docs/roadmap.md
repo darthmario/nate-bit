@@ -34,8 +34,8 @@ Where the project stands as of 2026-12-26. Update this page when something chang
 **Hardware**
 
 - Main circuit board, with both chips, HDMI, sound, SD card, optional extra memory (PSRAM) and the keyboard connector
-- Controller ports, built in, and USB ports for gamepads and keyboards. A custom Intellivision-style
-  controller is at the ideas stage: see [Custom controller](controller.md), which has proposed wiring for the ports
+- Controller ports, built in, and USB ports for gamepads and keyboards. [Custom controller](controller.md) has
+  proposed wiring for the built-in ports
 - Speaker, headphone jack and the case's back panel openings
 
 **BASIC**
@@ -52,6 +52,13 @@ Where the project stands as of 2026-12-26. Update this page when something chang
 - Start-up screen: a picture menu of games, or READY, chosen in Settings
 - Safe updates that keep the previous firmware as a backup
 - A graphical desktop. See the look agreed so far in [Decisions](decisions.md)
+
+## Someday
+
+Ideas that are written down but parked. The general computer comes first.
+
+- A custom Intellivision-style controller with a touchscreen for overlays. [Custom controller](controller.md) has the design so far,
+  the scope and the open questions. Its direction is chosen: 9-pin for Intellivision mode, USB for overlays
 
 ## The original plan
 

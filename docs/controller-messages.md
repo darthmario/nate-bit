@@ -4,7 +4,7 @@ A draft of what the [custom controller](controller.md) and a computer say to eac
 2026-12-27.
 
 > [!IMPORTANT]
-> This is a proposal. No code uses it yet and nothing has been tested. Change it here first, so both sides stay the same.
+> This is a proposal for a someday idea, parked on 2026-12-27. No code uses it yet and nothing has been tested. Change it here first, so both sides stay the same.
 
 ## The basics
 

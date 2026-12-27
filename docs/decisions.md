@@ -14,6 +14,8 @@ replaces, so the history stays readable.
 | 2026-12-10 | Our own full-size keyboard | It should be a real computer to type on, in one unit |
 | 2026-12-10 | Open source | Other people should be able to build one |
 | 2026-12-20 | Room for optional extra memory (PSRAM) on the first main board | Adding it later would need a new board. Builders can leave it off |
+| 2026-12-27 | If we support the [custom controller](controller.md), use its 9-pin plug for Intellivision mode and USB for overlays | It can only send through the 9-pin plug, and it already has USB |
+| 2026-12-27 | Leave the custom controller for someday | The general computer comes first |
 
 ## BASIC
 

@@ -5,8 +5,13 @@ Written 2026-12-26. Updated 2026-12-27 with exact port wiring and a [draft of th
 
 The controller has its own repository, [IntvPro](https://github.com/darthmario/IntvPro).
 
+> [!NOTE]
+> **Parked on 2026-12-27.** This is a someday idea. The general computer comes first. The [scope](#scope-if-this-is-picked-up-again)
+> says what the work would involve.
+
 > [!IMPORTANT]
-> Nothing here is built, tested or decided. The controller is being designed separately, and the computer's main board,
+> Nothing here is built or tested. The one thing decided is the direction: the 9-pin plug for Intellivision mode, and USB for a
+> two-way Nate-bit mode. The controller is being designed separately, and the computer's main board,
 > where the controller ports go, hasn't been designed yet. Everything under **Proposal** is a suggestion to argue with.
 > The [open questions](#open-questions) are at the end.
 
@@ -158,7 +163,9 @@ For Intellivision signals, look at pins 6, 7 and 8:
 For Intellivision signals, pins 2, 4, 1 and 3 are up, down, left and right for `JOY`, so each of its eight directions covers two disc positions. Any side
 button is fire. USB should give the same results, so games can't tell the difference.
 
-## Proposal: a Nate-bit mode over USB
+## Chosen direction: a Nate-bit mode over USB
+
+Chosen on 2026-12-27. The details below are still proposals.
 
 In this mode the controller stops imitating switches and talks to the computer in messages.
 
@@ -251,8 +258,8 @@ Some of these now have answers. The numbers haven't changed.
 
 **About the connection**
 
-11. Do we want the Nate-bit mode at all?
-12. Is USB the right connection for it? Both this note and the controller's own notes suggest yes.
+11. Do we want the Nate-bit mode at all? **Yes**, chosen 2026-12-27.
+12. Is USB the right connection for it? **Yes**, chosen 2026-12-27. The 9-pin plug stays for Intellivision mode.
 13. Is it right for the controller to switch modes when the computer says HELLO?
 14. Is it fine that Atari-style sticks needing port power won't work?
 
@@ -266,7 +273,28 @@ Some of these now have answers. The numbers haven't changed.
 
 20. Which USB choice should the computer use: a second port, or the chip's own?
 
-Questions 11 and 12 affect the most, so start there.
+The [scope](#scope-if-this-is-picked-up-again) says which of these matter first.
+
+## Scope, if this is picked up again
+
+**Already decided:** the 9-pin plug for Intellivision mode, and USB for the two-way Nate-bit mode.
+
+**Decide before starting:** question 14 before step 2, question 13 before step 3, questions 15 to 19 before step 5, and question 20 before
+step 6.
+
+| Step | What it involves | Needs |
+| --- | --- | --- |
+| 1. Ports on a breadboard | Wire one port, write the code that reads it, and connect it to `JOY` and `BUTTON` | A Pico 2, the port parts, an Atari joystick or jumper wires |
+| 2. Ports on the main board | Add both ports to the board design | Step 1 working, question 14, and the main board design started |
+| 3. Controller over USB | The controller's own firmware sends report 1 and answers HELLO, tested on a Mac or PC | Question 13, the controller working in Intellivision mode, and an opening for its USB port |
+| 4. Emulator support | The emulator reads the controller and sends it labels | Step 3 |
+| 5. BASIC keywords | Choose and add words for the keypad, 16 directions and overlays | Step 4, to try them out, and questions 15 to 19 |
+| 6. USB on the Nate-bit | Get a USB port for controllers working while BASIC runs | A choice for question 20 |
+
+Steps 1 and 2 are useful without the custom controller, because they give the computer working joystick ports. Step 6 also helps with
+ordinary USB gamepads and keyboards. It's the least certain step.
+
+**Not included:** whole pictures, using the touchscreen as a second screen, and wireless.
 
 ## What to test first
 
