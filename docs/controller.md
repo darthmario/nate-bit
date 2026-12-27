@@ -1,7 +1,9 @@
 # Custom controller
 
 Ideas for a custom Intellivision-style controller that would work with the Nate-bit computer and with older machines.
-Written 2026-12-26. Updated the same day with answers from the controller's own design notes.
+Written 2026-12-26. Updated 2026-12-27 with exact port wiring and a [draft of the USB messages](controller-messages.md).
+
+The controller has its own repository, [IntvPro](https://github.com/darthmario/IntvPro).
 
 > [!IMPORTANT]
 > Nothing here is built, tested or decided. The controller is being designed separately, and the computer's main board,
@@ -96,56 +98,97 @@ The controller's optocouplers already do the first two: they can only pull a wir
 
 ## Proposal: the Nate-bit's ports
 
-One port could accept three things: this controller, a plain Atari joystick and an original Intellivision II controller.
-
-- Pin 5 is ground. Pin 7 carries **no power**, because Intellivision keys 2, 5, 8 and 0 and two of the side-button signals
-  would short it to ground.
-- The other eight pins are inputs held at 3.3 V.
-- The computer grounds pin 8 for a moment to look for an Atari joystick, then releases it to look for an Intellivision
-  controller.
+One port could accept three things: this controller in Intellivision mode, a plain Atari joystick and an original
+Intellivision II controller.
 
 The catch is that Atari-style sticks that draw power from the port, such as some rapid-fire ones, won't work.
 
-The main chip has five free pins: GP0, GP6, GP7, GP27 and GP28. Two ports need 16 wires, so most would go through a small
-input chip on GP6 and GP7, with pin 9 of each port going straight to GP27 and GP28. [Pins](pins.md) has the full list.
+### Wiring for each port
 
-## Proposal: a Nate-bit mode
+| Pin | Connects to |
+| --- | --- |
+| 1, 2, 3, 4, 6, 7, 9 | An input, held at 3.3 V by a 10k resistor, through a 220 ohm resistor |
+| 5 | Ground |
+| 8 | An input like the others, plus a transistor that can ground it |
+
+- **No pin carries power.** Intellivision keys 2, 5, 8 and 0 and two of the side-button signals would short pin 7 to ground.
+- **The computer's connector has pins** and the cable's has holes, as on the older machines. Check this against a real
+  Intellivision II before buying connectors.
+- The 220 ohm resistors limit the current if someone plugs in the wrong thing. They also go between pin 8 and its transistor.
+
+### Reading the ports
+
+Two ports make 16 inputs. Two 74HC165 chips in a chain can read them all. The keyboard already uses that kind of chip, and
+these can share its clock and latch wires.
+
+| Main chip | Goes to |
+| --- | --- |
+| GP20 (shared with the keyboard) | Clock on both 74HC165 chips |
+| GP22 (shared with the keyboard) | Load on both 74HC165 chips |
+| GP6 | Data from the second 74HC165 |
+| GP7 | The "Atari check": a 4.7k resistor to the base of each of two 2N3904 transistors, one for each port's pin 8 |
+
+The ports need their own data wire because the keyboard always drives GP26. This replaces the earlier idea of an input chip on
+GP6 and GP7 with pin 9 going straight to the main chip. It leaves GP0, GP27 and GP28 free.
+
+The two ports must have separate transistors. Sharing one would join their pin 8 wires.
+
+### Telling the controllers apart
+
+Read each port three times: with the Atari check off, on, then off again.
+
+| Low with the check off | Low with the check on | It means |
+| --- | --- | --- |
+| Nothing, both times | Only pin 8 | Nothing pressed |
+| Nothing, both times | Pin 8 and others | Atari joystick. Ignore pin 8 and use the Atari column above |
+| Something | Anything | Intellivision signals. Use the check-off reading |
+
+The third reading matters. If an Intellivision direction is pressed between the first two, it would look like an Atari
+joystick for a moment. Only believe a result that comes out the same several times in a row.
+
+For Intellivision signals, look at pins 6, 7 and 8:
+
+- **None low:** pins 1, 2, 3, 4 and 9 give the disc direction.
+- **Two low:** a side button, and the other pins give the disc direction.
+- **One low**, with exactly one of pins 1 to 4 and not pin 9: a keypad key.
+- **Anything else:** several things pressed at once. Keep the last good answer.
+
+### What BASIC sees
+
+For Intellivision signals, pins 2, 4, 1 and 3 are up, down, left and right for `JOY`, so each of its eight directions covers two disc positions. Any side
+button is fire. USB should give the same results, so games can't tell the difference.
+
+## Proposal: a Nate-bit mode over USB
 
 In this mode the controller stops imitating switches and talks to the computer in messages.
 
-- The disc, all 12 keys and the side buttons can be used at once.
-- Information can go **both ways**. The touchscreen needs that.
+- The disc, a keypad key and the side buttons can be used at once.
+- Information goes **both ways**, which the touchscreen needs.
+- It works with a Mac or PC too, so the controller can be tested before the Nate-bit can use it. The emulator could support it.
+- The controller can run from USB power while it's plugged in.
 
-The controller would send the disc direction (0 for none, or 1 to 16), the keypad keys, the side buttons, any touches and
-maybe the battery level. The computer would send anything about the overlay.
+[Controller USB messages](controller-messages.md) has the draft format. The controller should switch to this mode when the computer
+says HELLO, not just because a cable is plugged in, so charging or programming it doesn't change anything.
 
-### Suggested: use USB
+**On the computer.** The main chip's own USB port is used for typing and loading firmware. So there are two choices:
 
-Use the 9-pin port for Intellivision mode, and a USB cable for Nate-bit mode. The controller's Pico already has USB, and
-[USB ports for gamepads](roadmap.md) are already planned for the computer.
+| Choice | Good | Bad |
+| --- | --- | --- |
+| A second USB port on GP27 and GP28, using [Pico-PIO-USB](https://github.com/sekigon-gonnoc/Pico-PIO-USB) | The first port keeps working as it does now | Uses two free pins and some of the chip's time. Not tried alongside BASIC and HDMI |
+| Turn the chip's own port into the controller port | Uses no pins | Typing and loading firmware over USB need another way |
 
-- It goes both ways and is much faster than a serial wire.
-- The controller could also show up as an ordinary gamepad, so simple games need nothing special.
-- It uses none of the main chip's few free pins.
+The first looks better to start with. Either way, more than one socket needs a USB hub chip on the main board.
 
-What it needs:
+**On the controller:**
 
-- The Nate-bit has to act as a USB host. That isn't built yet.
-- The controller's shell needs an opening for the Pico's USB port. Its only opening now is for charging.
+- The shell needs an opening for the Pico's USB port. Its only opening now is for charging.
 - USB joins the controller's ground to the computer's. The 9-pin side stays isolated, but don't plug it into a second machine
   at the same time until someone has checked that.
 - USB also brings 5 V into a controller that has its own battery. The design has a diode meant to keep that away from the
   battery, but it hasn't been tested. Check it before plugging in USB with the battery connected.
 
-### Earlier idea: messages on pin 9
-
-The first version of this note put the messages on pin 9, at 115,200 bits a second, with asking and answering sharing the wire.
-It doesn't suit the controller as designed:
-
-- **It can't hear the computer.** All eight optocouplers send outwards only. Listening would need another isolated part, and
-  probably power from the port.
-- **It's probably too fast.** Each bit lasts about 9 microseconds, and the controller's optocouplers (LTV-847) are a slow
-  type. Nobody has measured them.
+**Why not messages on pin 9?** That was the first idea. The controller's optocouplers only send outwards, so it couldn't hear the
+computer, and they're probably too slow. Nobody has measured them.
 
 ## The touchscreen: what the computer could do with it
 
@@ -158,19 +201,18 @@ From easiest to hardest:
 | 3. Send a whole picture | The full image | Custom artwork kept with the game |
 | 4. Use it as a second screen | Updates while the game runs | Maps, inventories, scores, drawing with a finger |
 
-Whole pictures are slow over a serial wire, which is one more reason to use USB. As an example, for a 320x240 screen in 16-bit colour:
+Whole pictures are the slow part. These are for the controller's 480x320 screen, using the draft USB messages at their fastest,
+64,000 bytes a second:
 
-| Sent | Size | At 115,200 bits/s | At 1,000,000 bits/s |
-| --- | --- | --- | --- |
-| 12 text labels with colours | about 200 bytes | 0.02 s | 0.002 s |
-| 12 icons, 32x32, 256 colours | 12 KB | 1.1 s | 0.12 s |
-| Full picture | 154 KB | 13 s | 1.5 s |
+| Sent | Size | Time |
+| --- | --- | --- |
+| 12 text labels with colours | 13 messages | about 0.1 s, waiting for each answer |
+| 12 icons, 32x32, 256 colours | 12 KB | 0.2 s |
+| Full picture, 16-bit colour | 307 KB | 4.8 s |
 
-The controller's screen is bigger. A full 480x320 picture is about 307 KB, which takes about 27 s or 3 s at those speeds.
+These are calculated, not measured.
 
-These leave out message overhead, and nobody has checked that 1,000,000 bits a second works over a real controller cable.
-
-**Suggested start:** ideas 1 and 2. They're quick to send, and a game could change its labels while running. A picture sent once at
+**Suggested start:** ideas 1 and 2, which the draft messages cover, apart from icons. They're quick to send, and a game could change its labels while running. A picture sent once at
 the start of a game could come later. Button presses must still get through while a picture is being sent.
 
 Games should stay playable without this controller. The emulator and keyboard could offer the same 12 keys.
@@ -210,8 +252,8 @@ Some of these now have answers. The numbers haven't changed.
 **About the connection**
 
 11. Do we want the Nate-bit mode at all?
-12. Is USB the right connection for it? This note now suggests yes.
-13. Should the controller switch modes by itself when USB is plugged in, or only from its own menu?
+12. Is USB the right connection for it? Both this note and the controller's own notes suggest yes.
+13. Is it right for the controller to switch modes when the computer says HELLO?
 14. Is it fine that Atari-style sticks needing port power won't work?
 
 **About overlays on the computer**
@@ -222,10 +264,18 @@ Some of these now have answers. The numbers haven't changed.
 18. Can two controllers show different overlays?
 19. What should the BASIC keywords be called?
 
-Questions 11 and 12 now affect the most, so start there. After that, the next step is an exact message format that both sides
-can be built to.
+20. Which USB choice should the computer use: a second port, or the chip's own?
+
+Questions 11 and 12 affect the most, so start there.
+
+## What to test first
+
+1. **Port wiring:** build one port on a breadboard with a Pico 2. Try the controller's optocoupler board or jumper wires before
+   a real controller.
+2. **USB messages:** plug the controller's Pico into a computer and check report 1, then HELLO and LABEL. No battery connected yet.
+3. **USB on the Nate-bit:** try Pico-PIO-USB while BASIC is running.
 
 ## See also
 
-[Pins](pins.md) · [Roadmap](roadmap.md) · [How it works](how-it-works.md) · [BASIC reference](basic-reference.md) ·
+[Controller USB messages](controller-messages.md) · [Pins](pins.md) · [Roadmap](roadmap.md) · [How it works](how-it-works.md) · [BASIC reference](basic-reference.md) ·
 [Nate-bit notes](home.md)

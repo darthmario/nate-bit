@@ -35,7 +35,7 @@ Where the project stands as of 2026-12-26. Update this page when something chang
 
 - Main circuit board, with both chips, HDMI, sound, SD card, optional extra memory (PSRAM) and the keyboard connector
 - Controller ports, built in, and USB ports for gamepads and keyboards. A custom Intellivision-style
-  controller is at the ideas stage: see [Custom controller](controller.md)
+  controller is at the ideas stage: see [Custom controller](controller.md), which has proposed wiring for the ports
 - Speaker, headphone jack and the case's back panel openings
 
 **BASIC**

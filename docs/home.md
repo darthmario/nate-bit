@@ -29,6 +29,7 @@ games and music. They are plain Markdown, so they read the same on GitHub and in
 - [BASIC on a Pico 2](pico2.md): wiring, flashing, the SD card, the keyboard and the video chip
 - [First power-on](first-power-on.md): the order to test things in
 - [Custom controller](controller.md): ideas and open questions for an Intellivision-style controller with a touchscreen
+- [Controller USB messages](controller-messages.md): a draft of how that controller and a computer would talk
 
 **BASIC**
 

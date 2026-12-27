@@ -44,7 +44,8 @@ These are set in `firmware/video/pico/main.c`, with HDMI in `firmware/video/pico
 ## Not decided
 
 The controller ports have no pins yet. When they get some, add them here. The case leaves room for one DE-9 socket on each
-side. [Custom controller](controller.md) has a proposal, not yet agreed.
+side. [Custom controller](controller.md) has a proposal, not yet
+agreed: GP6 and GP7 for the ports, sharing the keyboard's clock and latch, and maybe GP27 and GP28 for USB.
 
 ## See also
 
