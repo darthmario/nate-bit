@@ -1,7 +1,7 @@
 # Custom controller
 
 Ideas for a custom Intellivision-style controller that would work with the Nate-bit computer and with older machines.
-Written 2026-12-26.
+Written 2026-12-26. Updated the same day with answers from the controller's own design notes.
 
 > [!IMPORTANT]
 > Nothing here is built, tested or decided. The controller is being designed separately, and the computer's main board,
@@ -21,8 +21,13 @@ each side. There is no controller port code yet. [How it works](how-it-works.md)
 - A setting on the controller picks which machine it's plugged into, because machines use the pins differently.
 - It has its own battery, so it doesn't need power from the computer.
 - It has a touchscreen display for Intellivision overlays, the cards that show what each keypad key does in a game.
+- Its chip is a Raspberry Pi Pico (RP2040), which runs at 3.3 V. The current design leaves one pin spare.
+- The screen is a 3.5-inch ILI9488, 480x320, that senses one touch at a time. The keypad is drawn on it.
+- Overlay pictures are kept on a microSD card inside the controller.
+- Each of the port's eight signal wires goes through its own **optocoupler**, a part that passes a signal by light. The
+  controller's electronics never touch the port.
 
-We don't know yet which chip it uses, or the size and type of the screen.
+This is the design so far. The electronics haven't been tested yet.
 
 ## How the older machines use the port
 
@@ -80,9 +85,14 @@ These apply to every machine it plugs into.
 - **Only pull signal wires low. Never drive them high.** Use transistors or open-drain outputs. Two chips can then never
   fight over a wire.
 - **Expect 5 V on the wires.** Older machines hold them at 5 V, so a 3.3 V chip needs protection on any pin it connects.
-- **Share ground through the cable**, even with a battery. Without it the signals mean nothing.
+- **Carry the computer's ground through the cable**, even with a battery. Without it the signals mean nothing. In this
+  controller, that ground goes only to the output side of the optocouplers. It must **not** be joined to the Pico's ground,
+  because that would undo the isolation.
 - **Use a different cable for each kind of machine.** Ground is pin 5 on the Intellivision and pin 8 on Atari-style ports, and
-  software can't easily move it. The Nate-bit mode below can use the Intellivision cable.
+  software can't easily move it. The Nate-bit's port can use the Intellivision cable.
+- **Leave pin 7 unconnected in an Atari-style cable.** Those ports put +5 V on it, and the controller could short it to ground.
+
+The controller's optocouplers already do the first two: they can only pull a wire low, and they keep 5 V away from the Pico.
 
 ## Proposal: the Nate-bit's ports
 
@@ -101,19 +111,41 @@ input chip on GP6 and GP7, with pin 9 of each port going straight to GP27 and GP
 
 ## Proposal: a Nate-bit mode
 
-In this mode the controller stops imitating switches and talks to the computer in short messages on pin 9.
+In this mode the controller stops imitating switches and talks to the computer in messages.
 
 - The disc, all 12 keys and the side buttons can be used at once.
-- The computer asks about 60 times a second and the controller answers. Asking and answering share the one wire, so
-  information can go **both ways**. The touchscreen needs that.
-- Each message has a check value, so the computer can't mistake an ordinary Intellivision controller for this one.
-- If the controller hears the computer asking, it might switch to this mode by itself.
+- Information can go **both ways**. The touchscreen needs that.
 
 The controller would send the disc direction (0 for none, or 1 to 16), the keypad keys, the side buttons, any touches and
-maybe the battery level. The computer would send its requests and anything about the overlay.
+maybe the battery level. The computer would send anything about the overlay.
 
-A plain serial format at 115,200 bits a second is a sensible start. A question and answer of about 14 bytes takes about
-1.2 ms. Separate wires for each direction would also work, but would use more of the main chip's few free pins.
+### Suggested: use USB
+
+Use the 9-pin port for Intellivision mode, and a USB cable for Nate-bit mode. The controller's Pico already has USB, and
+[USB ports for gamepads](roadmap.md) are already planned for the computer.
+
+- It goes both ways and is much faster than a serial wire.
+- The controller could also show up as an ordinary gamepad, so simple games need nothing special.
+- It uses none of the main chip's few free pins.
+
+What it needs:
+
+- The Nate-bit has to act as a USB host. That isn't built yet.
+- The controller's shell needs an opening for the Pico's USB port. Its only opening now is for charging.
+- USB joins the controller's ground to the computer's. The 9-pin side stays isolated, but don't plug it into a second machine
+  at the same time until someone has checked that.
+- USB also brings 5 V into a controller that has its own battery. The design has a diode meant to keep that away from the
+  battery, but it hasn't been tested. Check it before plugging in USB with the battery connected.
+
+### Earlier idea: messages on pin 9
+
+The first version of this note put the messages on pin 9, at 115,200 bits a second, with asking and answering sharing the wire.
+It doesn't suit the controller as designed:
+
+- **It can't hear the computer.** All eight optocouplers send outwards only. Listening would need another isolated part, and
+  probably power from the port.
+- **It's probably too fast.** Each bit lasts about 9 microseconds, and the controller's optocouplers (LTV-847) are a slow
+  type. Nobody has measured them.
 
 ## The touchscreen: what the computer could do with it
 
@@ -126,13 +158,15 @@ From easiest to hardest:
 | 3. Send a whole picture | The full image | Custom artwork kept with the game |
 | 4. Use it as a second screen | Updates while the game runs | Maps, inventories, scores, drawing with a finger |
 
-Whole pictures are slow over this kind of wire. As an example, for a 320x240 screen in 16-bit colour:
+Whole pictures are slow over a serial wire, which is one more reason to use USB. As an example, for a 320x240 screen in 16-bit colour:
 
 | Sent | Size | At 115,200 bits/s | At 1,000,000 bits/s |
 | --- | --- | --- | --- |
 | 12 text labels with colours | about 200 bytes | 0.02 s | 0.002 s |
 | 12 icons, 32x32, 256 colours | 12 KB | 1.1 s | 0.12 s |
 | Full picture | 154 KB | 13 s | 1.5 s |
+
+The controller's screen is bigger. A full 480x320 picture is about 307 KB, which takes about 27 s or 3 s at those speeds.
 
 These leave out message overhead, and nobody has checked that 1,000,000 bits a second works over a real controller cable.
 
@@ -156,24 +190,28 @@ D = DISC(1)
 
 ## Open questions
 
+Some of these now have answers. The numbers haven't changed.
+
 **About the controller**
 
-1. Which chip does it use, and does it run at 3.3 V or 5 V?
-2. What are the screen's size, resolution and colours, and can it sense more than one touch?
-3. Is the keypad drawn on the touchscreen, or are there real keys as well?
-4. Does it show overlay pictures, hold printed overlays, or both?
-5. Where are overlay pictures stored, how much room is there, and how do they get onto it?
-6. Does the disc sense all 16 directions?
-7. How many side buttons are there, and does each need its own signal?
-8. Which machines should it support? Each one needs its pinout checked.
-9. Is it always wired, or could it be wireless too?
-10. How is the battery charged and protected? This matters more if a young child will use it.
+| Question | Answer so far |
+| --- | --- |
+| 1. Which chip does it use, and at what voltage? | Raspberry Pi Pico (RP2040), 3.3 V |
+| 2. What is the screen, and can it sense more than one touch? | 3.5-inch ILI9488, 480x320, one touch at a time |
+| 3. Is the keypad drawn on the touchscreen, or are there real keys? | Drawn on the touchscreen |
+| 4. Does it show overlay pictures, hold printed overlays, or both? | Pictures only |
+| 5. Where are overlay pictures stored, and how do they get there? | On a microSD card. **Open:** the file format, and whether the computer can add to it |
+| 6. Does the disc sense all 16 directions? | It's meant to, using an analog stick. Not tested |
+| 7. How many side buttons are there? | Three separate signals, like the original |
+| 8. Which machines should it support? | Intellivision II first, then perhaps the Atari-style family. Each pinout needs checking |
+| 9. Is it always wired? | Yes for now. A Pico W could make wireless possible later |
+| 10. How is the battery charged and protected? | A TP4056 lithium charging board with its own USB socket. **Open:** nobody qualified has checked it, which matters more if a young child will use it |
 
 **About the connection**
 
 11. Do we want the Nate-bit mode at all?
-12. Is one shared wire enough, or is the touchscreen worth a faster connection such as USB?
-13. Should the controller switch modes by itself, or only from its own menu?
+12. Is USB the right connection for it? This note now suggests yes.
+13. Should the controller switch modes by itself when USB is plugged in, or only from its own menu?
 14. Is it fine that Atari-style sticks needing port power won't work?
 
 **About overlays on the computer**
@@ -184,8 +222,8 @@ D = DISC(1)
 18. Can two controllers show different overlays?
 19. What should the BASIC keywords be called?
 
-The answers to 1, 2, 3 and 11 affect the most, so start there. After that, the next step is an exact wiring table and message
-format that both sides can be built to.
+Questions 11 and 12 now affect the most, so start there. After that, the next step is an exact message format that both sides
+can be built to.
 
 ## See also
 
