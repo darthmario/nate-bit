@@ -19,7 +19,7 @@
 #define HOT(f) f
 #endif
 
-/* The built-in friends, 16x16. Letters pick colours from the palette:
+/* The built-in friends, 16x16, drawn by Casey. Letters pick colours from the palette:
  * . clear, k black, w white, r red, o orange, y yellow, g green, b blue,
  * n brown, p pink, e grey. */
 static const char *const sprite_art[NB_IMG_COUNT][16] = {

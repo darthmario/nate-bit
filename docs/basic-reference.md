@@ -148,8 +148,8 @@ Changing colours 0 to 15 with `PALETTE` also changes the built-in sprites that u
 
 ## Sprites
 
-The built-in pictures are `CAT`, `DOG`, `STAR`, `HEART` and `BALL`, each 16 x 16. A sprite's position is its top left
-corner.
+The built-in pictures are `CAT`, `DOG`, `STAR`, `HEART` and `BALL`, each 16 x 16. Casey drew them. A sprite's
+position is its top left corner.
 
 | Plain English | Classic | What it does |
 | --- | --- | --- |
