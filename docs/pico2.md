@@ -221,6 +221,7 @@ The packets themselves are described in `firmware/link/nblink.h`.
 | `firmware/main/pico/link.c` | Main chip side of the SPI link |
 | `firmware/main/pico/sdcard.c` | The SD card over SPI1 (FatFs `disk_*` functions) |
 | `firmware/main/pico/kbdpins.c` | The four wires to the keyboard |
+| `firmware/main/pico/usbtext.c` | Text to and from a terminal over USB. Only core 0 may use the USB port |
 | `firmware/main/keyboard/keyboard.c` | Keyboard scanning, debouncing and what each key types |
 | `firmware/main/drive/drive.c` | `ROM:` and `SD:` names, `LOAD`/`SAVE`/`DIR`, messages |
 | `firmware/main/drive/sdfs.c` | Files on the card through FatFs |

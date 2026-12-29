@@ -35,6 +35,7 @@ add_executable(natebit
     pico/link.c
     pico/sdcard.c
     pico/kbdpins.c
+    pico/usbtext.c
     keyboard/keyboard.c
     drive/drive.c
     drive/sdfs.c
