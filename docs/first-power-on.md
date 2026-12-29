@@ -5,20 +5,20 @@ Wiring tables, flashing and card formatting are in [BASIC on a Pico 2](pico2.md)
 [Pins](pins.md).
 
 > [!NOTE]
-> Nobody has done this yet. If a step is wrong or missing, fix this page.
+> Step 1 has passed on a real board. Nobody has done the rest yet. If a step is wrong or missing, fix this page.
 
 Turn the power off before you change any wires.
 
 ## 1. One Pico 2, USB only
 
-- [ ] Flash `natebit.uf2`
-- [ ] Open a serial terminal to the Pico ([how, on Windows, Mac and Linux](pico2.md#opening-a-serial-terminal)): it greets
+- [x] Flash `natebit.uf2`
+- [x] Open a serial terminal to the Pico ([how, on Windows, Mac and Linux](pico2.md#opening-a-serial-terminal)): it greets
       you with `READY.`
-- [ ] Type `PRINT 2 + 2` and get 4
-- [ ] Type `DIR` and see `catch`, `guess` and `hello` on `ROM:`
-- [ ] Type `RUN "guess"` and play a round
+- [x] Type `PRINT 2 + 2` and get 4
+- [x] Type `DIR` and see `catch`, `guess` and `hello` on `ROM:`
+- [x] Type `RUN "guess"` and play a round
 
-This needs no screen, card or wiring. If it works, BASIC works.
+This needs no screen, card or wiring. If it works, BASIC works. It passed on a Pico 2 W on 29 December 2026.
 
 ## 2. Add the SD card
 

@@ -8,12 +8,13 @@ Where the project stands as of 2026-12-26. Update this page when something chang
 | --- | --- | --- |
 | Nate-bit BASIC | [Desktop prototype](basic-prototype.md) | Automatic tests on Linux and macOS |
 | Emulator with graphics, sound and controllers | [Desktop prototype](basic-prototype.md) | Automatic tests |
+| BASIC on a Pico 2 W, typing over USB | [BASIC on a Pico 2](pico2.md) | On a real board, 29 December 2026 |
 
 ## Written, waiting for real hardware
 
 | Part | Where | Tested how |
 | --- | --- | --- |
-| BASIC and HDMI on a Pico 2 | [BASIC on a Pico 2](pico2.md) | It builds |
+| HDMI from the main chip | [BASIC on a Pico 2](pico2.md) | It builds |
 | Video and sound chip | [BASIC on a Pico 2](pico2.md) | The link's packet code is tested on a computer |
 | SD card | [BASIC on a Pico 2](pico2.md) | File code tested against a pretend card |
 | Keyboard firmware and program lights | [BASIC on a Pico 2](pico2.md) | Tested against a pretend keyboard |
@@ -66,7 +67,7 @@ Other notes mention step numbers. These are the steps:
 
 1. Desktop prototype of BASIC: done
 2. Desktop emulator: done
-3. Main chip on a Pico 2: written, not tried on hardware
+3. Main chip on a Pico 2: BASIC runs on a real board over USB. HDMI not tried yet
 4. Video chip on a second Pico 2: written, not tried on hardware. Tiles are not started
 5. Sound: music, effects and DAC output written, not tried on hardware. Recorded samples are not started
 6. Storage and start-up: SD card and `ROM:` drive written. The menu and safe updates are not started

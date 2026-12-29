@@ -14,7 +14,8 @@ You can build it two ways:
 The main chip checks for the video chip at power-on, so the same `natebit.uf2` works
 either way.
 
-**Status: builds, not yet tried on real hardware.** The HDMI code follows the
+**Status: BASIC runs on a real Pico 2 W, typing over USB.** The HDMI picture, video chip,
+sound, SD card and keyboard have not been tried on real hardware yet. The HDMI code follows the
 Raspberry Pi `dvi_out_hstx_encoder` example closely, the line renderer is checked
 against the desktop renderer, and the link between the chips is checked by `make test`
 (the desktop tests run the same packet code the chips do). The first power-on may still
