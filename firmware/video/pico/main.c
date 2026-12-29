@@ -156,7 +156,6 @@ static void audio_top_up(void) {
 
 static void work(void) {
     audio_start();
-    uint32_t last_report = 0;
     for (;;) {
         uint32_t head = ring_head(), tail = ring_tail;
         if (head != tail) {
@@ -167,12 +166,6 @@ static void work(void) {
             ring_tail = (tail + n) & (RING_SIZE - 1);
         }
         audio_top_up();
-        /* a word now and then on USB helps when checking the wiring */
-        uint32_t now = to_ms_since_boot(get_absolute_time());
-        if (now - last_report > 5000) {
-            last_report = now;
-            printf("nate-bit video: %lu packets, %lu bad\n", (unsigned long)rx.packets, (unsigned long)rx.errors);
-        }
     }
 }
 
@@ -196,5 +189,15 @@ int main(void) {
     multicore_launch_core1(work);
     dvi_on_vblank(on_vblank);
     dvi_start(&video);
-    for (;;) __wfi();
+    uint32_t last_report = 0;
+    for (;;) {
+        __wfi();
+        /* a word now and then on USB helps when checking the wiring.
+         * Only core 0 may use USB: see usbtext.c in the main chip's firmware */
+        uint32_t now = to_ms_since_boot(get_absolute_time());
+        if (now - last_report > 5000) {
+            last_report = now;
+            printf("nate-bit video: %lu packets, %lu bad\n", (unsigned long)rx.packets, (unsigned long)rx.errors);
+        }
+    }
 }

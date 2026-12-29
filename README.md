@@ -33,7 +33,8 @@ The notes also open as an [Obsidian](https://obsidian.md) vault: choose **Open f
 Nate-bit BASIC runs on a computer today, in an emulator window with graphics, sound and
 controllers, or in a terminal. It also builds for the real chips: one Raspberry Pi Pico 2 with HDMI out, or two
 Pico 2s with the second one as the video and sound chip
-([docs/pico2.md](docs/pico2.md)). Neither has been tried on hardware yet. See
+([docs/pico2.md](docs/pico2.md)). BASIC runs on a real Pico 2 W over USB; the picture, sound, SD card and keyboard
+haven't been tried on hardware yet. See
 [docs/basic-prototype.md](docs/basic-prototype.md) for what works, and
 [docs/design.md](docs/design.md) for the overall design.
 

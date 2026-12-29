@@ -14,7 +14,8 @@ You can build it two ways:
 The main chip checks for the video chip at power-on, so the same `natebit.uf2` works
 either way.
 
-**Status: builds, not yet tried on real hardware.** The HDMI code follows the
+**Status: BASIC runs on a real Pico 2 W, typing over USB.** The HDMI picture, video chip,
+sound, SD card and keyboard have not been tried on real hardware yet. The HDMI code follows the
 Raspberry Pi `dvi_out_hstx_encoder` example closely, the line renderer is checked
 against the desktop renderer, and the link between the chips is checked by `make test`
 (the desktop tests run the same packet code the chips do). The first power-on may still
@@ -22,7 +23,8 @@ need fixes.
 
 ## What you need
 
-- A Raspberry Pi Pico 2 (RP2350). A Pico 2 W also works.
+- A Raspberry Pi Pico 2 (RP2350). A Pico 2 W works too, with the same
+  firmware: none of our pins are the ones its wireless chip uses, and the wireless stays off.
 - An HDMI connector on GPIO 12 to 19. The easiest is the
   [Pico DVI Sock](https://github.com/Wren6991/Pico-DVI-Sock), soldered onto the back of the
   Pico 2. Any HDMI breakout wired the same way works, with about 270 ohm resistors in
@@ -63,11 +65,28 @@ cmake --build build/pico-video
    drive called `RP2350`.
 2. Drag `natebit.uf2` onto it. The Pico restarts into Nate-bit BASIC and the monitor
    shows the blue READY screen.
-3. Open a serial terminal to the Pico's USB port, for example
-   `screen /dev/tty.usbmodem* 115200` on a Mac or `minicom -D /dev/ttyACM0` on Linux.
-   Whatever you type appears on the HDMI screen and in the terminal.
+3. [Open a serial terminal](#opening-a-serial-terminal) to the Pico's USB port. It greets you with
+   `READY.` Whatever you type appears on the HDMI screen and in the terminal.
 4. Try `DIR`, then `RUN "catch"` or `RUN "hello"`. **ESC** or **Ctrl-C** stops a program.
 5. With an SD card in: type a program, `SAVE "rocket"`, then `NEW` and `LOAD "rocket"`.
+
+### Opening a serial terminal
+
+**Windows 10 or 11** (no driver needed):
+
+1. Install [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+2. With the Pico plugged in and running BASIC, open Device Manager and expand **Ports (COM & LPT)**. The Pico is the
+   **USB Serial Device (COM*n*)** that goes away when you unplug it.
+3. In PuTTY, stay on the **Session** page it opens with. Under **Connection type** choose **Serial**, put that name
+   (such as `COM3`) in **Serial line** and 115200 in **Speed**, and click **Open**. If **Open** does nothing, the
+   connection type is still SSH: the separate **Serial** page further down the list doesn't change it.
+
+**Mac:** `screen /dev/tty.usbmodem* 115200`
+
+**Linux:** `minicom -D /dev/ttyACM0`
+
+If the window stays blank, type `PRINT 2 + 2` and press Enter. Enter on its own only moves down a line. Unplugging the
+Pico closes the connection, so open the terminal again afterwards.
 
 ## What works and what doesn't yet
 
@@ -203,6 +222,7 @@ The packets themselves are described in `firmware/link/nblink.h`.
 | `firmware/main/pico/link.c` | Main chip side of the SPI link |
 | `firmware/main/pico/sdcard.c` | The SD card over SPI1 (FatFs `disk_*` functions) |
 | `firmware/main/pico/kbdpins.c` | The four wires to the keyboard |
+| `firmware/main/pico/usbtext.c` | Text to and from a terminal over USB. Only core 0 may use the USB port |
 | `firmware/main/keyboard/keyboard.c` | Keyboard scanning, debouncing and what each key types |
 | `firmware/main/drive/drive.c` | `ROM:` and `SD:` names, `LOAD`/`SAVE`/`DIR`, messages |
 | `firmware/main/drive/sdfs.c` | Files on the card through FatFs |

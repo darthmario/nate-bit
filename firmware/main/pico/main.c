@@ -36,6 +36,7 @@
 #include "romfs.h"
 #include "sdcard.h"
 #include "sdfs.h"
+#include "usbtext.h"
 
 /* the screen: the one shown, or a copy of the video chip's when linked */
 static VChip video;
@@ -89,8 +90,7 @@ static int pop_key(void) {
 static int read_key(void) {
     int k;
     if (queue_try_remove(&typed_keys, &k)) return k;
-    k = getchar_timeout_us(0);
-    return k == PICO_ERROR_TIMEOUT ? -1 : k;
+    return usbtext_read();
 }
 
 /* move waiting keys into the queue; true if ESC, BRK or Ctrl-C came */
@@ -109,14 +109,34 @@ static bool poll_keys(void) {
 
 static void p_write(NbHal *h, const char *s, size_t n) {
     screen_text(s, n);
-    fwrite(s, 1, n, stdout);
+    usbtext_write(s, n);
+}
+
+/* The power-on greeting goes by before a terminal can be open, so greet each
+ * one as it connects, on USB only. Not while a program runs or asks for INPUT. */
+static bool at_ready; /* waiting for a line at the READY prompt */
+
+static void usb_say(const char *s) { usbtext_write(s, strlen(s)); }
+
+static void greet_terminal(const char *typed, size_t len) {
+    static bool was_open;
+    bool open = usbtext_open();
+    if (open && !was_open && at_ready) {
+        sleep_ms(100); /* let the terminal get going */
+        usb_say("\nNATE-BIT BASIC " NB_VERSION "\n");
+        usb_say(linked ? "(video chip found)\n" : "(no video chip: HDMI from this board, no sound)\n");
+        usb_say(keyboard.connected ? "(keyboard found)\n" : "(no keyboard: type here)\n");
+        usb_say("\nREADY.\n");
+        usbtext_write(typed, len);
+    }
+    was_open = open;
 }
 
 static bool p_read_line(NbHal *h, char *buf, size_t cap) {
     size_t len = 0;
-    fflush(stdout);
     screen_cursor(true);
     for (;;) {
+        greet_terminal(buf, len);
         int c = pop_key();
         /* one at a time, so text pasted over USB waits its turn */
         if (c < 0) c = read_key();
@@ -130,15 +150,13 @@ static bool p_read_line(NbHal *h, char *buf, size_t cap) {
             if (len > 0) {
                 len--;
                 screen_text("\b", 1);
-                fputs("\b \b", stdout);
-                fflush(stdout);
+                usb_say("\b \b");
             }
         } else if (c >= 32 && c < 127 && len + 1 < cap) {
             char ch = (char)c;
             buf[len++] = ch;
             screen_text(&ch, 1);
-            putchar(ch);
-            fflush(stdout);
+            usbtext_write(&ch, 1);
         }
     }
     screen_cursor(false);
@@ -231,13 +249,12 @@ static void basic_main(void) {
         .dir = p_dir,
     };
     NbRepl *repl = nb_repl_new(&hal);
-    /* on USB only, to help when checking the wiring */
-    printf(linked ? "(video chip found)\n" : "(no video chip: HDMI from this board, no sound)\n");
-    printf(keyboard.connected ? "(keyboard found)\n" : "(no keyboard: type here)\n");
     nb_repl_banner(repl);
     char line[256];
     for (;;) {
+        at_ready = true;
         p_read_line(&hal, line, sizeof line);
+        at_ready = false;
         if (!nb_repl_line(repl, line))
             p_write(&hal, "There's nowhere to go! Just switch me off.\nREADY.\n", 50);
     }
@@ -245,6 +262,7 @@ static void basic_main(void) {
 
 int main(void) {
     stdio_init_all();
+    usbtext_init();
     vchip_init(&video);
     sdcard_setup();
     drives.sd = sdfs_disk();
@@ -266,6 +284,10 @@ int main(void) {
     for (;;) {
         kbd_scan(&keyboard);
         next = delayed_by_ms(next, KBD_SCAN_MS);
-        sleep_until(next);
+        /* and the USB port, which only this core may use */
+        do {
+            usbtext_poll();
+            sleep_us(100);
+        } while (!time_reached(next));
     }
 }
