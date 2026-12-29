@@ -12,7 +12,8 @@ Turn the power off before you change any wires.
 ## 1. One Pico 2, USB only
 
 - [ ] Flash `natebit.uf2`
-- [ ] Open a serial terminal to the Pico and press Enter: you should see `READY.`
+- [ ] Open a serial terminal to the Pico ([how, on Windows, Mac and Linux](pico2.md#opening-a-serial-terminal)): it greets
+      you with `READY.`
 - [ ] Type `PRINT 2 + 2` and get 4
 - [ ] Type `DIR` and see `catch`, `guess` and `hello` on `ROM:`
 - [ ] Type `RUN "guess"` and play a round
@@ -25,7 +26,7 @@ This needs no screen, card or wiring. If it works, BASIC works.
 - [ ] Wire the card breakout to the main chip
 - [ ] Type `10 PRINT "HELLO"`, then `SAVE "test"`
 - [ ] Type `NEW`, then `LOAD "test"`, then `RUN`
-- [ ] Unplug the Pico, plug it back in and `LOAD "test"` again
+- [ ] Unplug the Pico, plug it back in, open the terminal again and `LOAD "test"` again
 - [ ] Put the card in a computer and open `test.bas`
 
 If you get "There's no SD card in the slot.", check the four signal wires, the power and that the wires are short.

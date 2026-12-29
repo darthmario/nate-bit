@@ -30,6 +30,7 @@
 #include "kbdpins.h"
 #include "link.h"
 #include "pico/multicore.h"
+#include "pico/stdio_usb.h"
 #include "pico/stdlib.h"
 #include "pico/util/queue.h"
 #include "drive.h"
@@ -112,11 +113,30 @@ static void p_write(NbHal *h, const char *s, size_t n) {
     fwrite(s, 1, n, stdout);
 }
 
+/* The power-on greeting goes by before a terminal can be open, so greet each
+ * one as it connects, on USB only. Not while a program runs or asks for INPUT. */
+static bool at_ready; /* waiting for a line at the READY prompt */
+
+static void greet_terminal(const char *typed, size_t len) {
+    static bool was_open;
+    bool open = stdio_usb_connected();
+    if (open && !was_open && at_ready) {
+        sleep_ms(100); /* let the terminal get going */
+        printf("\nNATE-BIT BASIC " NB_VERSION "\n");
+        printf(linked ? "(video chip found)\n" : "(no video chip: HDMI from this board, no sound)\n");
+        printf(keyboard.connected ? "(keyboard found)\n" : "(no keyboard: type here)\n");
+        printf("\nREADY.\n%.*s", (int)len, typed);
+        fflush(stdout);
+    }
+    was_open = open;
+}
+
 static bool p_read_line(NbHal *h, char *buf, size_t cap) {
     size_t len = 0;
     fflush(stdout);
     screen_cursor(true);
     for (;;) {
+        greet_terminal(buf, len);
         int c = pop_key();
         /* one at a time, so text pasted over USB waits its turn */
         if (c < 0) c = read_key();
@@ -231,13 +251,12 @@ static void basic_main(void) {
         .dir = p_dir,
     };
     NbRepl *repl = nb_repl_new(&hal);
-    /* on USB only, to help when checking the wiring */
-    printf(linked ? "(video chip found)\n" : "(no video chip: HDMI from this board, no sound)\n");
-    printf(keyboard.connected ? "(keyboard found)\n" : "(no keyboard: type here)\n");
     nb_repl_banner(repl);
     char line[256];
     for (;;) {
+        at_ready = true;
         p_read_line(&hal, line, sizeof line);
+        at_ready = false;
         if (!nb_repl_line(repl, line))
             p_write(&hal, "There's nowhere to go! Just switch me off.\nREADY.\n", 50);
     }
