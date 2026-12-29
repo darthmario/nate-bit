@@ -45,6 +45,10 @@ build/natebit-sdl rom-drive/demos/catch.bas
 build/natebit rom-drive/demos/hello.bas    # terminal version
 ```
 
+## Credits
+
+The built-in sprites (cat, dog, star, heart and ball) were drawn by Casey.
+
 ## License
 
 GPL-3.0. See [LICENSE](LICENSE).
