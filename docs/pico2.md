@@ -76,8 +76,9 @@ cmake --build build/pico-video
 1. Install [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
 2. With the Pico plugged in and running BASIC, open Device Manager and expand **Ports (COM & LPT)**. The Pico is the
    **USB Serial Device (COM*n*)** that goes away when you unplug it.
-3. In PuTTY choose **Serial**, put that name (such as `COM3`) in **Serial line** and 115200 in **Speed**, and click
-   **Open**.
+3. In PuTTY, stay on the **Session** page it opens with. Under **Connection type** choose **Serial**, put that name
+   (such as `COM3`) in **Serial line** and 115200 in **Speed**, and click **Open**. If **Open** does nothing, the
+   connection type is still SSH: the separate **Serial** page further down the list doesn't change it.
 
 **Mac:** `screen /dev/tty.usbmodem* 115200`
 
