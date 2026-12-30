@@ -58,6 +58,15 @@ target_include_directories(natebit PRIVATE
 target_compile_definitions(natebit PRIVATE
     NATEBIT_PICO=1
 )
+# 126 MHz instead of the usual 150. The HDMI output's pixel clock is a fifth of
+# it, and 640x480 at 60 Hz needs 25.2 MHz; at 150 the picture ran at 71 Hz.
+# 12 MHz crystal * 105 = 1260 MHz, / 5 / 2 = 126 MHz
+target_compile_definitions(natebit PRIVATE
+    SYS_CLK_HZ=126000000
+    PLL_SYS_VCO_FREQ_HZ=1260000000
+    PLL_SYS_POSTDIV1=5
+    PLL_SYS_POSTDIV2=2
+)
 target_compile_options(natebit PRIVATE -Wall -Wno-unused-parameter)
 
 target_link_libraries(natebit

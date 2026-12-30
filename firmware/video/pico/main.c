@@ -189,15 +189,19 @@ int main(void) {
     multicore_launch_core1(work);
     dvi_on_vblank(on_vblank);
     dvi_start(&video);
-    uint32_t last_report = 0;
+    uint32_t last_report = 0, last_frames = 0;
     for (;;) {
         __wfi();
         /* a word now and then on USB helps when checking the wiring.
          * Only core 0 may use USB: see usbtext.c in the main chip's firmware */
         uint32_t now = to_ms_since_boot(get_absolute_time());
         if (now - last_report > 5000) {
+            uint32_t f = dvi_frame_count();
+            uint32_t hz10 = (f - last_frames) * 10000 / (now - last_report); /* tenths of a frame a second */
             last_report = now;
-            printf("nate-bit video: %lu packets, %lu bad\n", (unsigned long)rx.packets, (unsigned long)rx.errors);
+            last_frames = f;
+            printf("nate-bit video: %lu packets, %lu bad, screen at %lu.%lu Hz\n", (unsigned long)rx.packets,
+                   (unsigned long)rx.errors, (unsigned long)(hz10 / 10), (unsigned long)(hz10 % 10));
         }
     }
 }

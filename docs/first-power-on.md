@@ -47,6 +47,9 @@ There's no joystick over USB serial, so you can watch `catch` but not steer it u
 
 ## 4. Add the video chip
 
+No screen yet? Skip step 3 and the lines here about HDMI. The sound works without a screen, and the video chip's serial
+port says every five seconds how many packets came in and how fast the picture runs, which should be 60.0 Hz.
+
 - [ ] Flash `natebit-video.uf2` on the second Pico 2
 - [ ] Move the HDMI connector to it and power it alone: it should say it's waiting for the main chip
 - [ ] Turn off, wire the two boards together and power both

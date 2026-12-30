@@ -192,8 +192,8 @@ Wire the two boards like this, with short wires (under 15 cm):
 | GP5 | <- | GP5 | BUSY: "wait, I'm catching up" |
 | GND | -- | GND | |
 
-Power both from the same supply, or join their VSYS pins and power through one USB
-port. The data only goes one way. The main chip keeps its own copy of the screen, so
+For testing, plug each board into its own USB port on the same computer or hub, and don't join their VSYS pins. With only
+one USB cable, join the VSYS pins and power both boards through it. The data only goes one way. The main chip keeps its own copy of the screen, so
 `SPRITEX`, `HIT` and `POINT` don't need an answer from the video chip, and VSYNC keeps
 `FRAME` and `WAIT` in step with the picture.
 
