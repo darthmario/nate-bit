@@ -77,8 +77,7 @@ static uint32_t vactive_line[] = {
     HSTX_CMD_TMDS | MODE_H_ACTIVE_PIXELS,
 };
 
-#define DMACH_PING 0
-#define DMACH_PONG 1
+static uint dma_ping_ch, dma_pong_ch; /* the two channels, whichever were free */
 
 static VChip *screen;
 static uint32_t palette[256];
@@ -94,7 +93,7 @@ uint32_t dvi_frame_count(void) { return frames; }
 void dvi_on_vblank(void (*fn)(void)) { vblank_fn = fn; }
 
 static void __scratch_x("") dma_irq_handler(void) {
-    uint ch_num = dma_pong ? DMACH_PONG : DMACH_PING;
+    uint ch_num = dma_pong ? dma_pong_ch : dma_ping_ch;
     dma_channel_hw_t *ch = &dma_hw->ch[ch_num];
     dma_hw->intr = 1u << ch_num;
     dma_pong = !dma_pong;
@@ -151,6 +150,7 @@ void dvi_start(VChip *s) {
         2 << HSTX_CTRL_EXPAND_SHIFT_ENC_N_SHIFTS_LSB | 16 << HSTX_CTRL_EXPAND_SHIFT_ENC_SHIFT_LSB |
         1 << HSTX_CTRL_EXPAND_SHIFT_RAW_N_SHIFTS_LSB | 0 << HSTX_CTRL_EXPAND_SHIFT_RAW_SHIFT_LSB;
 
+    /* the clock comes from clk_sys, 126 MHz: see CMakeLists.txt */
     /* clock period of 5 cycles, pop from the expander every 5 cycles,
      * shift out 2 bits per cycle */
     hstx_ctrl_hw->csr = 0;
@@ -169,24 +169,24 @@ void dvi_start(VChip *s) {
     }
     for (int i = 12; i <= 19; ++i) gpio_set_function(i, 0); /* HSTX */
 
-    dma_channel_claim(DMACH_PING);
-    dma_channel_claim(DMACH_PONG);
-    dma_channel_config c = dma_channel_get_default_config(DMACH_PING);
-    channel_config_set_chain_to(&c, DMACH_PONG);
+    dma_ping_ch = (uint)dma_claim_unused_channel(true);
+    dma_pong_ch = (uint)dma_claim_unused_channel(true);
+    dma_channel_config c = dma_channel_get_default_config(dma_ping_ch);
+    channel_config_set_chain_to(&c, dma_pong_ch);
     channel_config_set_dreq(&c, DREQ_HSTX);
-    dma_channel_configure(DMACH_PING, &c, &hstx_fifo_hw->fifo, vblank_line_vsync_off,
+    dma_channel_configure(dma_ping_ch, &c, &hstx_fifo_hw->fifo, vblank_line_vsync_off,
                           count_of(vblank_line_vsync_off), false);
-    c = dma_channel_get_default_config(DMACH_PONG);
-    channel_config_set_chain_to(&c, DMACH_PING);
+    c = dma_channel_get_default_config(dma_pong_ch);
+    channel_config_set_chain_to(&c, dma_ping_ch);
     channel_config_set_dreq(&c, DREQ_HSTX);
-    dma_channel_configure(DMACH_PONG, &c, &hstx_fifo_hw->fifo, vblank_line_vsync_off,
+    dma_channel_configure(dma_pong_ch, &c, &hstx_fifo_hw->fifo, vblank_line_vsync_off,
                           count_of(vblank_line_vsync_off), false);
 
-    dma_hw->ints0 = (1u << DMACH_PING) | (1u << DMACH_PONG);
-    dma_hw->inte0 = (1u << DMACH_PING) | (1u << DMACH_PONG);
+    dma_hw->ints0 = (1u << dma_ping_ch) | (1u << dma_pong_ch);
+    dma_hw->inte0 = (1u << dma_ping_ch) | (1u << dma_pong_ch);
     irq_set_exclusive_handler(DMA_IRQ_0, dma_irq_handler);
     irq_set_priority(DMA_IRQ_0, 0); /* ahead of USB, so lines are never late */
     irq_set_enabled(DMA_IRQ_0, true);
     bus_ctrl_hw->priority = BUSCTRL_BUS_PRIORITY_DMA_W_BITS | BUSCTRL_BUS_PRIORITY_DMA_R_BITS;
-    dma_channel_start(DMACH_PING);
+    dma_channel_start(dma_ping_ch);
 }

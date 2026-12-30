@@ -14,8 +14,8 @@ You can build it two ways:
 The main chip checks for the video chip at power-on, so the same `natebit.uf2` works
 either way.
 
-**Status: BASIC runs on a real Pico 2 W, typing over USB.** The HDMI picture, video chip,
-sound, SD card and keyboard have not been tried on real hardware yet. The HDMI code follows the
+**Status: BASIC runs on a real Pico 2 W, typing over USB and saving to an
+SD card.** The HDMI picture, video chip, sound and keyboard have not been tried on real hardware yet. The HDMI code follows the
 Raspberry Pi `dvi_out_hstx_encoder` example closely, the line renderer is checked
 against the desktop renderer, and the link between the chips is checked by `make test`
 (the desktop tests run the same packet code the chips do). The first power-on may still
@@ -116,8 +116,8 @@ and edit them on a computer. The card goes on the **main chip**, on SPI1:
 
 Use a breakout that runs at 3.3 V, such as the Adafruit microSD breakout "3V only"
 (product 4682) or the SparkFun microSD Transflash breakout (BOB-00544). The cheap
-blue modules with a 5 V regulator on board need 5 V on VCC (take it from VBUS) and
-are less reliable at 3.3 V, so avoid them if you can. Keep the wires short; the card
+blue modules with a 5 V regulator on board work too, but only with VCC on VBUS (5 V,
+pin 40). On 3V3 the card isn't found. Keep the wires short; the card
 runs at 12.5 MHz.
 
 The card has to be formatted as **FAT32**. Cards up to 32 GB come that way. Bigger
@@ -145,7 +145,8 @@ The code is `firmware/main/pico/sdcard.c` (talking to the card over SPI),
 `firmware/main/third_party/fatfs`) and `firmware/main/drive/drive.c` (drive names,
 `DIR` and the messages, shared with the emulator). `make test` checks the last two
 against a FAT32 disk in memory, including a full card, a locked card and swapping
-cards. The SPI part is the only piece that needs real hardware to check.
+cards. The SPI part can only be
+checked on real hardware, and it works there.
 
 ## The keyboard
 
@@ -191,8 +192,8 @@ Wire the two boards like this, with short wires (under 15 cm):
 | GP5 | <- | GP5 | BUSY: "wait, I'm catching up" |
 | GND | -- | GND | |
 
-Power both from the same supply, or join their VSYS pins and power through one USB
-port. The data only goes one way. The main chip keeps its own copy of the screen, so
+For testing, plug each board into its own USB port on the same computer or hub, and don't join their VSYS pins. With only
+one USB cable, join the VSYS pins and power both boards through it. The data only goes one way. The main chip keeps its own copy of the screen, so
 `SPRITEX`, `HIT` and `POINT` don't need an answer from the video chip, and VSYNC keeps
 `FRAME` and `WAIT` in step with the picture.
 

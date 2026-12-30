@@ -23,7 +23,7 @@
 #define PIN_VSYNC 4
 #define PIN_BUSY 5
 
-/* the video chip's SPI can follow at most a twelfth of its 150 MHz clock */
+/* the video chip's SPI can follow at most a twelfth of its 126 MHz clock */
 #define LINK_HZ (8 * 1000 * 1000)
 
 static volatile uint32_t frames;

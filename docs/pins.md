@@ -4,7 +4,7 @@ Every pin the firmware uses, on both Pico 2 boards. Check here before you connec
 printed on the Pico's pinout, not the physical pin numbers.
 
 > [!NOTE]
-> This wiring comes from the firmware and hasn't been tried on real hardware yet. The full tables, with what connects to
+> This wiring comes from the firmware. Only the SD card pins have been tried on real hardware so far. The full tables, with what connects to
 > each pin at the other end, are in [BASIC on a Pico 2](pico2.md).
 
 ## Main chip
