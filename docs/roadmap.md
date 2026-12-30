@@ -34,7 +34,8 @@ Where the project stands as of 2026-12-26. Update this page when something chang
 
 **Hardware**
 
-- Main circuit board, with both chips, HDMI, sound, SD card, optional extra memory (PSRAM) and the keyboard connector
+- Main circuit board, with both chips, HDMI, sound, SD card, optional extra memory (PSRAM), the keyboard connector
+  and wireless. [Wi-Fi](wifi.md) lists what wireless needs
 - Controller ports, built in, and USB ports for gamepads and keyboards. [Custom controller](controller.md) has
   proposed wiring for the built-in ports
 - Speaker, headphone jack and the case's back panel openings
@@ -53,6 +54,17 @@ Where the project stands as of 2026-12-26. Update this page when something chang
 - Start-up screen: a picture menu of games, or READY, chosen in Settings
 - Safe updates that keep the previous firmware as a backup
 - A graphical desktop. See the look agreed so far in [Decisions](decisions.md)
+
+**Wi-Fi**
+
+After the picture and sound work. [Wi-Fi](wifi.md) has the details. The Pico 2 W has the
+hardware for it, but the firmware doesn't use it yet:
+
+- Join a home network and set the clock
+- Load games over Wi-Fi
+- Work with Home Assistant, so programs can use lights and sensors at home
+- Filtered internet access, through a proxy server at home
+- Bluetooth keyboards and controllers, later
 
 ## Someday
 

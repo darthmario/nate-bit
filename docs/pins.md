@@ -20,6 +20,8 @@ printed on the Pico's pinout, not the physical pin numbers.
 **Free on a Pico 2:** GP0, GP6, GP7, GP27 and GP28. With a separate video chip, the main chip doesn't use GP12 to GP19
 either, but keep them free if the one-board setup should still work.
 
+**Keep for wireless:** GP23, GP24, GP25 and GP29. The Pico 2 W's wireless chip uses them. See [Wi-Fi](wifi.md).
+
 GP27 and GP28 can also read analog voltages.
 
 ## Video chip
